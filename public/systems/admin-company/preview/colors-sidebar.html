@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Colors" name="Sidebar Theme" subtitle="Dark sidebar token roles" viewport="700x130" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sidebar Theme</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 20px; background: #fff; font-family: var(--font-body); }
+  .row { display: flex; gap: 12px; }
+  .swatch { flex: 1; border-radius: 4px; padding: 12px; min-height: 70px; display: flex; flex-direction: column; justify-content: space-between; }
+  .swatch .name { font-weight: 700; font-size: 12px; }
+  .swatch .hex { font-family: var(--font-mono); font-size: 11px; opacity: 0.85; margin-top: 2px; }
+  .label { font-size: 11px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.05em; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="swatch" style="background:#343a40;color:#c2c7d0"><div class="label">bg</div><div class="name" style="color:#fff">sidebar</div><div class="hex">#343a40</div></div>
+    <div class="swatch" style="background:#494e53;color:#c2c7d0"><div class="label">hover</div><div class="name" style="color:#fff">hover-bg</div><div class="hex">#494e53</div></div>
+    <div class="swatch" style="background:#007bff;color:#fff"><div class="label">active</div><div class="name">active-bg</div><div class="hex">#007bff</div></div>
+    <div class="swatch" style="background:#343a40;color:#c2c7d0"><div class="label">text</div><div class="name" style="color:#c2c7d0">text</div><div class="hex">#c2c7d0</div></div>
+    <div class="swatch" style="background:#3f474e;color:#fff"><div class="label">search</div><div class="name">search-bg</div><div class="hex">#3f474e</div></div>
+  </div>
+</body>
+</html>

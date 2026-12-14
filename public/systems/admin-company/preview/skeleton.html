@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Skeleton" subtitle="Loading placeholders — shimmer over --skeleton tokens" viewport="700x260" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Skeleton</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 20px; background: #fff; font-family: var(--font-body); color: #212529; }
+  .label { font-size: 12px; color: #6c757d; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 10px; }
+  /* Base skeleton block + shimmer sweep using --skeleton tokens */
+  .sk {
+    background: var(--skeleton-bg);
+    border-radius: var(--skeleton-radius);
+    position: relative;
+    overflow: hidden;
+  }
+  .sk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, var(--skeleton-shine), transparent);
+    animation: sk-shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes sk-shimmer { 100% { transform: translateX(100%); } }
+  .sk-line { height: 12px; margin-bottom: 10px; }
+  .sk-title { height: 16px; width: 40%; margin-bottom: 14px; }
+  .sk-circle { width: 48px; height: 48px; border-radius: 50%; }
+  .sk-btn { height: 32px; width: 96px; border-radius: var(--radius); }
+
+  .demo { display: flex; gap: 16px; align-items: flex-start; max-width: 560px; }
+  .demo .body { flex: 1; }
+  .w-90 { width: 90%; } .w-75 { width: 75%; } .w-60 { width: 60%; }
+  .card-demo { border: 1px solid var(--border-color); border-radius: var(--radius); padding: 16px; max-width: 560px; box-shadow: var(--shadow-card); }
+</style>
+</head>
+<body>
+  <div class="label">List item — avatar + text lines</div>
+  <div class="demo" style="margin-bottom: 22px;">
+    <div class="sk sk-circle"></div>
+    <div class="body">
+      <div class="sk sk-title"></div>
+      <div class="sk sk-line w-90"></div>
+      <div class="sk sk-line w-75"></div>
+      <div class="sk sk-line w-60" style="margin-bottom:0;"></div>
+    </div>
+  </div>
+
+  <div class="label">Card — title, paragraph, action</div>
+  <div class="card-demo">
+    <div class="sk sk-title"></div>
+    <div class="sk sk-line w-90"></div>
+    <div class="sk sk-line"></div>
+    <div class="sk sk-line w-75" style="margin-bottom:16px;"></div>
+    <div class="sk sk-btn"></div>
+  </div>
+</body>
+</html>

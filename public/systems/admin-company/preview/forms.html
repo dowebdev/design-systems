@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Form Controls" subtitle="Inputs, selects, checks, radios" viewport="700x200" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forms</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 20px; background: #fff; font-family: var(--font-body); color:#212529; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { display:block; margin-bottom: 4px; font-size: 14px; font-weight: 400; color:#212529; }
+  .form-control { display:block; width: 100%; box-sizing: border-box; padding: 0.375rem 0.75rem; font-size:1rem; line-height:1.5; color:#495057; background:#fff; border:1px solid #ced4da; border-radius:0.25rem; }
+  .form-control:focus { outline: none; border-color:#80bdff; box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25); }
+  .check { display:flex; align-items:center; gap:6px; margin-top:8px; }
+</style>
+</head>
+<body>
+  <div class="form-row">
+    <div>
+      <label>Email</label>
+      <input class="form-control" placeholder="you@adminlte.io">
+      <div class="check"><input type="checkbox" id="c1" checked><label for="c1" style="margin:0">Remember me</label></div>
+    </div>
+    <div>
+      <label>Role</label>
+      <select class="form-control"><option>Administrator</option><option>Editor</option></select>
+      <div class="check"><input type="radio" name="r" id="r1" checked><label for="r1" style="margin:0">Active</label> <input type="radio" name="r" id="r2" style="margin-left:10px"><label for="r2" style="margin:0">Disabled</label></div>
+    </div>
+  </div>
+</body>
+</html>

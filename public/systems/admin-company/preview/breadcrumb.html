@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Breadcrumb" subtitle="Path trail — uses --breadcrumb tokens" viewport="700x120" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Breadcrumb</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 24px; background: #fff; font-family: var(--font-body); }
+  .breadcrumb { display: flex; align-items: center; font-size: var(--breadcrumb-font-size); gap: 6px; margin-bottom: 16px; }
+  .breadcrumb a { color: var(--breadcrumb-link); cursor: pointer; }
+  .breadcrumb .sep { color: var(--breadcrumb-text); }
+  .breadcrumb .current { color: var(--breadcrumb-text); }
+</style>
+</head>
+<body>
+  <nav class="breadcrumb">
+    <a><i class="fas fa-home"></i> 홈</a>
+    <span class="sep">/</span>
+    <a>회원 관리</a>
+    <span class="sep">/</span>
+    <span class="current">회원 상세</span>
+  </nav>
+  <nav class="breadcrumb">
+    <a>Home</a>
+    <span class="sep">/</span>
+    <a>Settings</a>
+    <span class="sep">/</span>
+    <span class="current">Profile</span>
+  </nav>
+</body>
+</html>

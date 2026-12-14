@@ -1,0 +1,42 @@
+/* SnowUI — Tailwind v4 (@theme directive)
+   Drop this into your main stylesheet. Pair with colors_and_type.css. */
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Themed */
+  --color-brand:       rgb(var(--brand));
+  --color-brand-hover: rgb(var(--brand-hover));
+  --color-bg1:         rgb(var(--bg1));
+  --color-bg2:         rgb(var(--bg2));
+  --color-bg4:         #EDEEFC;
+  --color-bg5:         rgb(var(--bg5));
+
+  /* Fixed */
+  --color-purple:      #C9B3ED;
+  --color-indigo:      #9F9FF8;
+  --color-cyan:        #A1E3CB;
+  --color-mint:        #95A4FC;
+  --color-blue-soft:   #CBDDFF;
+  --color-green-soft:  #BAEDBD;
+  --color-orange-soft: #FFE5A0;
+  --color-red-soft:    #FFA5A5;
+  --color-yellow:      #F1B44C;
+  --color-hero:        #E5ECF6;
+
+  /* Radii */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+  --radius-2xl: 24px;
+
+  /* Animations */
+  --animate-slide-in-from-top:    slide-in-from-top 0.3s ease-out;
+  --animate-slide-in-from-right:  slide-in-from-right 0.3s ease-out;
+  --animate-slide-in-from-left:   slide-in-from-left 0.3s ease-out;
+  --animate-slide-in-from-bottom: slide-in-from-bottom 0.3s ease-out;
+}

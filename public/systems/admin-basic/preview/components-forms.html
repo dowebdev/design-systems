@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Form Fields" subtitle="Inputs, focus, toggle, checkboxes" viewport="600x280" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-page);font-family:var(--font-sans);}
+  .grid{display:flex;flex-direction:column;gap:10px;}
+  .field{border:1px solid rgba(28,28,28,0.1);border-radius:8px;padding:8px 12px;background:#fff;}
+  .label{font-size:10px;color:rgba(28,28,28,0.4);}
+  .input{font-size:14px;color:rgba(28,28,28,0.4);margin-top:2px;display:flex;justify-content:space-between;align-items:center;}
+  .row{display:flex;gap:10px;}
+  .row > .field{flex:1;}
+  .focus{border-color:#1C1C1C;}
+  .toggle{width:32px;height:18px;border-radius:80px;background:#1C1C1C;position:relative;}
+  .toggle::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:2px;right:2px;}
+  .check{width:16px;height:16px;border-radius:4px;background:#1C1C1C;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;}
+  .uncheck{width:16px;height:16px;border-radius:4px;border:1.5px solid rgba(28,28,28,0.3);}
+</style></head><body>
+<div class="grid">
+  <div class="field"><div class="label">Title</div><div class="input">Text</div></div>
+  <div class="field focus"><div class="label" style="color:#1C1C1C">Title</div><div class="input" style="color:#1C1C1C">Focused</div></div>
+  <div class="field"><div class="label">Title</div><div class="input"><span style="display:flex;gap:8px;align-items:center;color:#1C1C1C"><span class="toggle"></span>Allowed</span></div></div>
+  <div class="field"><div class="label">Title</div><div class="input" style="color:#1C1C1C;gap:16px;justify-content:flex-start"><span style="display:flex;gap:6px;align-items:center"><span class="uncheck"></span>Text</span><span style="display:flex;gap:6px;align-items:center"><span class="check">✓</span>Text</span></div></div>
+</div>
+</body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Buttons" subtitle="Primary / secondary / outline / ghost" viewport="720x220" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-page);}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;}
+  .h{font-family:var(--font-mono);font-size:11px;color:var(--fg3);margin-bottom:6px;}
+  button{font-family:var(--font-sans);font-size:14px;line-height:20px;border-radius:8px;padding:4px 12px;border:0;cursor:pointer;}
+  .b-primary{background:#1C1C1C;color:#fff;}
+  .b-secondary{background:#E5ECF6;color:#1C1C1C;}
+  .b-outline{background:transparent;color:#1C1C1C;box-shadow:inset 0 0 0 1px rgba(28,28,28,0.2);}
+  .b-ghost{background:transparent;color:#1C1C1C;}
+  .b-primary:hover{background:linear-gradient(rgba(255,255,255,0.2),rgba(255,255,255,0.2)),#1C1C1C;}
+</style></head><body>
+<div class="h">Primary · Secondary · Outline · Ghost — small / medium / large</div>
+<div class="row">
+  <button class="b-primary" style="font-size:12px;padding:2px 8px">Button</button>
+  <button class="b-primary">Button</button>
+  <button class="b-primary" style="font-size:14px;padding:8px 16px">Button</button>
+</div>
+<div class="row">
+  <button class="b-secondary" style="font-size:12px;padding:2px 8px">Button</button>
+  <button class="b-secondary">Button</button>
+  <button class="b-secondary" style="font-size:14px;padding:8px 16px">Button</button>
+</div>
+<div class="row">
+  <button class="b-outline" style="font-size:12px;padding:2px 8px">Button</button>
+  <button class="b-outline">Button</button>
+  <button class="b-outline" style="font-size:14px;padding:8px 16px">Button</button>
+</div>
+<div class="row">
+  <button class="b-ghost" style="font-size:12px;padding:2px 8px">Button</button>
+  <button class="b-ghost">Button</button>
+  <button class="b-ghost" style="font-size:14px;padding:8px 16px">Button</button>
+</div>
+</body></html>

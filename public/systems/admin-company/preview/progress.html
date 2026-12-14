@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Progress Bars" subtitle="Default + small heights" viewport="700x200" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Progress Bars</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 22px; background: #fff; font-family: var(--font-body); }
+  .progress { display: flex; height: 1rem; overflow: hidden; background:#e9ecef; border-radius: 0.25rem; margin-bottom: 8px; }
+  .progress-sm { height: 0.5rem; }
+  .progress-bar { background:#007bff; transition: width .6s ease; }
+  .label { font-size: 12px; color:#6c757d; display:flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <div class="label"><span>Storage</span><span>40%</span></div>
+  <div class="progress"><div class="progress-bar" style="width:40%"></div></div>
+  <div class="label"><span>Uploads</span><span>72%</span></div>
+  <div class="progress"><div class="progress-bar" style="width:72%; background:#28a745"></div></div>
+  <div class="label"><span>Errors</span><span>12%</span></div>
+  <div class="progress progress-sm"><div class="progress-bar" style="width:12%; background:#dc3545"></div></div>
+  <div class="label"><span>Pending</span><span>56%</span></div>
+  <div class="progress progress-sm"><div class="progress-bar" style="width:56%; background:#ffc107"></div></div>
+</body>
+</html>

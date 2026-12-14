@@ -1,0 +1,397 @@
+/* ─────────────────────────────────────────────
+   SnowUI Design System — colors_and_type.css
+   Single source of truth for tokens.
+   Both light + dark modes. Use [data-theme="light|dark"] on <html>.
+   Aligned with the official SnowUI spec
+   (snowui.byewind.com / SnowUI Community Figma file).
+   ───────────────────────────────────────────── */
+
+/* Pretendard — brand font (uploaded by user, replacing Inter substitute) */
+@font-face { font-family: "Pretendard"; font-weight: 100; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Thin.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 200; font-style: normal; font-display: swap; src: url("fonts/Pretendard-ExtraLight.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 300; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Light.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Regular.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Medium.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/Pretendard-SemiBold.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Bold.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/Pretendard-ExtraBold.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 900; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Black.otf") format("opentype"); }
+
+:root {
+  /* ─────────────────────────────────────────────
+     THEME VARIABLES (light mode defaults)
+     These flip in dark mode; use them everywhere.
+     ───────────────────────────────────────────── */
+
+  /* RGB triplets so consumers can do `rgb(var(--black) / 0.4)` */
+  --black:        0, 0, 0;
+  --white:        255, 255, 255;
+  --brand:        0, 0, 0;            /* pure black in light mode */
+  --brand-hover:  102, 102, 102;      /* #666 */
+  --bg1:          255, 255, 255;      /* main page bg */
+  --bg2:          249, 249, 250;      /* sub bg, sidebar, content well */
+  --bg5:          255, 255, 255;      /* secondary bg */
+
+  /* Computed colors (use these, not the triplets directly) */
+  --color-black:       rgb(var(--black));
+  --color-white:       rgb(var(--white));
+  --color-brand:       rgb(var(--brand));
+  --color-brand-hover: rgb(var(--brand-hover));
+  --color-bg1:         rgb(var(--bg1));
+  --color-bg2:         rgb(var(--bg2));
+  --color-bg4:         #EDEEFC;       /* fixed — Primary/Light tint */
+  --color-bg5:         rgb(var(--bg5));
+
+  /* ─── Black scale (alpha) — primary semantic ramp ─── */
+  /* Spec uses bg-black/4 (active), /5 (hover), /10 (border),
+     /20 (placeholder), /40 (secondary text), /80 (body). */
+  --black-4:   rgba(0,0,0,0.04);
+  --black-5:   rgba(0,0,0,0.05);
+  --black-10:  rgba(0,0,0,0.10);
+  --black-20:  rgba(0,0,0,0.20);
+  --black-40:  rgba(0,0,0,0.40);
+  --black-70:  rgba(0,0,0,0.70);
+  --black-80:  rgba(0,0,0,0.80);
+  --black-100: rgba(0,0,0,1);
+
+  /* ─── White scale (alpha) ─── */
+  --white-4:   rgba(255,255,255,0.04);
+  --white-5:   rgba(255,255,255,0.05);
+  --white-10:  rgba(255,255,255,0.10);
+  --white-20:  rgba(255,255,255,0.20);
+  --white-40:  rgba(255,255,255,0.40);
+  --white-80:  rgba(255,255,255,0.80);
+
+  /* ─────────────────────────────────────────────
+     COLOR STYLES (fixed — do NOT flip in dark mode)
+     Used for charts, tags, accents.
+     ───────────────────────────────────────────── */
+
+  /* Primary */
+  --color-purple:      #C9B3ED;       /* Primary/Purple */
+  --color-indigo:      #9F9FF8;       /* Primary/Blue (Indigo) */
+  --color-light:       #EDEEFC;       /* Primary/Light */
+
+  /* Secondary — chart & accent palette */
+  --color-cyan:        #A1E3CB;
+  --color-mint:        #95A4FC;
+  --color-purple-a:    #C9B3ED;
+  --color-purple-b:    #E5ECF6;
+  --color-blue-a:      #A8C5DA;
+  --color-blue-b:      #CBDDFF;
+  --color-blue-soft:   #CBDDFF;       /* alias */
+  --color-green-a:     #A1E3CB;
+  --color-green-b:     #BAEDBD;
+  --color-green-soft:  #BAEDBD;       /* alias */
+  --color-orange-soft: #FFE5A0;
+  --color-red-soft:    #FFA5A5;
+  --color-yellow:      #F1B44C;
+
+  /* Additional chart fixed colors */
+  --color-indigo-a:    #C6C7F8;       /* Pastel Indigo — bar charts, donut */
+  --color-sky:         #B1E3FF;       /* Pastel Sky — donut email segment */
+
+  /* Hero metric pad — iconic SnowUI pale steel-blue */
+  --color-hero:        #E5ECF6;
+
+  /* ─── Gradients ─── */
+  --gradient-light-blue: linear-gradient(135deg, rgba(203,221,255,0.5) 0%, rgba(215,208,255,0.2) 100%);
+  --gradient-light-circle: radial-gradient(circle, #FFFFFF 0%, rgba(0,0,0,0.10) 100%);
+
+  /* ─── System / semantic ─── */
+  --color-error:  #EF4444;            /* errors (red-500) */
+  --color-info:   #1E40AF;            /* link / info (blue-800) */
+  --color-border: #E5E7EB;            /* gray-200 */
+
+  /* ─── Status colors (dashboard status pills) ─── */
+  --status-info:    #8A8CD9;          /* In Progress */
+  --status-success: #4AA785;          /* Complete */
+  --status-pending: #59A8D4;          /* Pending */
+  --status-warning: #FFC555;          /* Approved */
+  --status-error:   rgba(0,0,0,0.40); /* Rejected — muted */
+
+  /* ─────────────────────────────────────────────
+     SEMANTIC SURFACES + TEXT
+     (Convenience aliases on top of the theme vars
+     above, so existing kit code keeps working.)
+     ───────────────────────────────────────────── */
+  --bg-page:   var(--color-bg1);
+  --bg-canvas: var(--color-bg2);
+  --bg-panel:  var(--color-bg2);
+  --bg-elev:   var(--color-bg5);
+  --bg-inset:  var(--color-bg2);
+  --bg-hover:  rgba(0,0,0,0.05);      /* black/5 — hover */
+  --bg-active: rgba(0,0,0,0.04);      /* black/4 — active */
+  --bg-press:  rgba(0,0,0,0.10);
+
+  --fg1: rgba(0,0,0,1);               /* primary text */
+  --fg2: rgba(0,0,0,0.80);            /* body */
+  --fg3: rgba(0,0,0,0.40);            /* secondary, placeholder */
+  --fg-disabled: rgba(0,0,0,0.20);
+  --fg-on-brand: var(--color-white);
+  --fg-link:     var(--color-info);
+
+  --hero-bg: var(--color-hero);
+
+  /* Card surfaces — theme-flippable */
+  --card-bg-a: #E3F5FF;
+  --card-bg-b: #E5ECF6;
+  --card-bg-c: #F9F9FA;               /* neutral metric card */
+  --card-fg:       rgba(0,0,0,1);
+  --card-fg-sub:   rgba(0,0,0,0.80);
+  --card-fg-muted: rgba(0,0,0,0.40);
+  --accent-icon-fg: rgba(0,0,0,0.80);
+  --accent-bg-purple: #C6C7F8;        /* icon bg — flips in dark */
+  --selection-bg: #EDEEFC;
+
+  /* Borders / strokes */
+  --border-subtle:  rgba(0,0,0,0.05);
+  --border-default: rgba(0,0,0,0.10);
+  --border-strong:  rgba(0,0,0,0.40);
+  --border-focus:   var(--color-brand);
+
+  /* ─────────────────────────────────────────────
+     TYPOGRAPHY
+     9 named text styles per the spec.
+     ───────────────────────────────────────────── */
+  --font-sans:    "Pretendard", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Pretendard", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Type ramp (px) */
+  --text-xs:    12px;     /* caption */
+  --text-sm:    14px;     /* body */
+  --text-base:  16px;
+  --text-lg:    18px;     /* h2 */
+  --text-2xl:   24px;     /* h1 */
+  --text-5xl:   48px;     /* display */
+
+  /* Line heights (unitless multipliers, per spec) */
+  --lh-display: 1.0;      /* 48 */
+  --lh-h1:      1.33;     /* 24 */
+  --lh-h2:      1.55;     /* 18 */
+  --lh-body:    1.43;     /* 14 */
+  --lh-caption: 1.5;      /* 12 */
+
+  /* Weights — Medium 500 is REQUIRED (active menu items, etc.) */
+  --font-light:    300;
+  --font-regular:  400;
+  --font-medium:   500;
+  --font-semibold: 600;
+  --font-bold:     700;
+
+  /* Letter spacing */
+  --tracking-normal: 0;
+  --tracking-tight:  -0.025em;
+
+  /* ─────────────────────────────────────────────
+     SPACING — 4-multiple scale, 12 stops max
+     ───────────────────────────────────────────── */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-20: 80px;
+
+  /* Aliases kept for back-compat with existing kit code */
+  --sp-1: var(--space-1);
+  --sp-2: var(--space-2);
+  --sp-3: var(--space-3);
+  --sp-4: var(--space-4);
+  --sp-5: var(--space-5);
+  --sp-6: var(--space-6);
+  --sp-7: var(--space-7);
+  --sp-8: var(--space-8);
+  --sp-10: var(--space-10);
+  --sp-12: var(--space-12);
+
+  /* ─────────────────────────────────────────────
+     ICON SIZES
+     ───────────────────────────────────────────── */
+  --icon-16: 16px;
+  --icon-20: 20px;        /* default menu icon */
+  --icon-24: 24px;        /* topbar */
+  --icon-28: 28px;
+  --icon-32: 32px;
+  --icon-48: 48px;
+  --icon-80: 80px;
+
+  /* ─────────────────────────────────────────────
+     RADII
+     ───────────────────────────────────────────── */
+  --radius-sm:   4px;     /* tags, small badges */
+  --radius-md:   8px;     /* buttons, inputs, cards (default) */
+  --radius-lg:   12px;    /* large cards */
+  --radius-xl:   16px;    /* modals, large containers */
+  --radius-2xl:  24px;    /* special cards / shells */
+  --radius-full: 9999px;  /* pill, avatars */
+
+  /* Aliases kept for back-compat */
+  --r-1: var(--radius-sm);
+  --r-2: var(--radius-md);
+  --r-3: var(--radius-xl);
+  --r-4: 20px;
+  --r-5: var(--radius-2xl);
+  --r-6: 40px;
+  --r-pill: var(--radius-full);
+
+  /* ─────────────────────────────────────────────
+     EFFECTS — shadows + blurs
+     ───────────────────────────────────────────── */
+  --blur-20: 20px;        /* BG Blur 20 — modal backdrop, header glass */
+  --blur-40: 40px;        /* BG Blur 40 — large area blur */
+
+  --shadow-sm: 0 1px 3px 0 rgba(0,0,0,0.10), 0 1px 2px -1px rgba(0,0,0,0.10);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.10), 0 4px 6px -4px rgba(0,0,0,0.10);
+
+  /* Aliases */
+  --sh-rim:     inset 0 0 0 1px rgba(0,0,0,0.05);
+  --sh-pop:     var(--shadow-lg);
+  --sh-overlay: 0 12px 32px rgba(0,0,0,0.18);
+
+  /* ─────────────────────────────────────────────
+     MOTION
+     ───────────────────────────────────────────── */
+  --ease-in-out:    cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-snap:      cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast:   150ms;
+  --duration-normal: 200ms;
+  --duration-slow:   300ms;
+
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+}
+
+/* ─────────────────────────────────────────────
+   DARK MODE
+   Per-spec: Black/White flip; brand → indigo.
+   ───────────────────────────────────────────── */
+[data-theme="dark"] {
+  --black:        255, 255, 255;
+  --white:        0, 0, 0;
+  --brand:        159, 159, 248;     /* #9F9FF8 */
+  --brand-hover:  95, 95, 149;       /* #5F5F95 */
+  --bg1:          42, 42, 42;        /* #2A2A2A */
+  --bg2:          255, 255, 255;
+  --bg5:          229, 229, 229;
+
+  --color-black:       rgb(var(--black));
+  --color-white:       rgb(var(--white));
+  --color-brand:       rgb(var(--brand));
+  --color-brand-hover: rgb(var(--brand-hover));
+  --color-bg1:         rgb(var(--bg1));
+  --color-bg2:         rgb(var(--bg2));
+  --color-bg5:         rgb(var(--bg5));
+
+  /* Reverse the alpha ramps so opacity-based UI keeps working */
+  --black-4:  rgba(255,255,255,0.04);
+  --black-5:  rgba(255,255,255,0.05);
+  --black-10: rgba(255,255,255,0.10);
+  --black-20: rgba(255,255,255,0.20);
+  --black-40: rgba(255,255,255,0.40);
+  --black-70: rgba(255,255,255,0.70);
+  --black-80: rgba(255,255,255,0.80);
+  --black-100: rgba(255,255,255,1);
+
+  --bg-page:    var(--color-bg1);
+  --bg-canvas:  var(--color-bg1);
+  --bg-panel:   rgba(255,255,255,0.05);
+  --bg-elev:    #232325;
+  --bg-inset:   rgba(255,255,255,0.04);
+  --bg-hover:   rgba(255,255,255,0.05);
+  --bg-active:  rgba(255,255,255,0.04);
+  --bg-press:   rgba(255,255,255,0.10);
+
+  --fg1:        rgba(255,255,255,1);
+  --fg2:        rgba(255,255,255,0.80);
+  --fg3:        rgba(255,255,255,0.40);
+  --fg-disabled:rgba(255,255,255,0.20);
+  --fg-on-brand:#1C1C1C;
+
+  --border-subtle:  rgba(255,255,255,0.05);
+  --border-default: rgba(255,255,255,0.10);
+  --border-strong:  rgba(255,255,255,0.40);
+  --border-focus:   var(--color-brand);
+
+  --hero-bg: rgba(255,255,255,0.06);
+
+  --card-bg-a: rgba(159,159,248,0.08);
+  --card-bg-b: rgba(255,255,255,0.06);
+  --card-bg-c: rgba(255,255,255,0.04);
+  --card-fg:       rgba(255,255,255,1);
+  --card-fg-sub:   rgba(255,255,255,0.80);
+  --card-fg-muted: rgba(255,255,255,0.40);
+  --accent-icon-fg: rgba(255,255,255,0.80);
+  --accent-bg-purple: rgba(159,159,248,0.15);
+  --selection-bg: rgba(159,159,248,0.2);
+
+  --sh-rim:    inset 0 0 0 1px rgba(255,255,255,0.05);
+  --sh-pop:    0 4px 20px rgba(0,0,0,0.45);
+}
+
+/* System dark mode auto-apply (only if user hasn't forced light) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --black: 255, 255, 255;
+    --white: 0, 0, 0;
+    --brand: 159, 159, 248;
+    --brand-hover: 95, 95, 149;
+    --bg1: 42, 42, 42;
+    --bg2: 255, 255, 255;
+    --bg5: 229, 229, 229;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   ELEMENT DEFAULTS + TEXT-STYLE HELPER CLASSES
+   The 9 official text styles — use as classnames.
+   ───────────────────────────────────────────── */
+html, body {
+  background: var(--bg-page);
+  color: var(--fg1);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display — 48 / 600 / 1.0, often -0.025em */
+.t-display    { font: var(--font-semibold) var(--text-5xl)/var(--lh-display) var(--font-display); letter-spacing: var(--tracking-tight); }
+/* H1 — 24 / 600 / 1.33 */
+.t-h1         { font: var(--font-semibold) var(--text-2xl)/var(--lh-h1) var(--font-sans); }
+.t-h1-regular { font: var(--font-regular)  var(--text-2xl)/var(--lh-h1) var(--font-sans); }
+/* H2 — 18 / 600 / 1.55 */
+.t-h2         { font: var(--font-semibold) var(--text-lg)/var(--lh-h2) var(--font-sans); }
+.t-h2-regular { font: var(--font-regular)  var(--text-lg)/var(--lh-h2) var(--font-sans); }
+/* Body — 14 / 1.43 */
+.t-body-strong { font: var(--font-semibold) var(--text-sm)/var(--lh-body) var(--font-sans); }
+.t-body        { font: var(--font-regular)  var(--text-sm)/var(--lh-body) var(--font-sans); }
+/* Caption — 12 / 1.5 */
+.t-caption-strong { font: var(--font-semibold) var(--text-xs)/var(--lh-caption) var(--font-sans); }
+.t-caption        { font: var(--font-regular)  var(--text-xs)/var(--lh-caption) var(--font-sans); }
+
+h1 { font: var(--font-semibold) var(--text-2xl)/var(--lh-h1) var(--font-sans); margin: 0; }
+h2 { font: var(--font-semibold) var(--text-lg)/var(--lh-h2) var(--font-sans); margin: 0; }
+h3 { font: var(--font-semibold) var(--text-sm)/var(--lh-body) var(--font-sans); margin: 0; }
+h4, h5 { font: var(--font-semibold) var(--text-sm)/var(--lh-body) var(--font-sans); margin: 0; }
+p, li { font: var(--font-regular) var(--text-sm)/var(--lh-body) var(--font-sans); color: var(--fg1); margin: 0; }
+small, .text-xs { font: var(--font-regular) var(--text-xs)/var(--lh-caption) var(--font-sans); color: var(--fg3); }
+code, kbd, .mono { font-family: var(--font-mono); font-size: 13px; }
+
+a { color: var(--fg-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+::selection { background: var(--selection-bg); color: var(--fg1); }
+
+/* Glass effect helper */
+.bg-blur-20 { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background: rgba(var(--white), 0.6); }
+.bg-blur-40 { backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); background: rgba(var(--white), 0.4); }

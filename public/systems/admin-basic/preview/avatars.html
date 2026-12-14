@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-page);font-family:var(--font-sans);}
+  .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+  .av{border-radius:80px;background-size:cover;background-position:center;background-color:rgba(28,28,28,0.04);}
+  .av.s24{width:24px;height:24px;}
+  .av.s32{width:32px;height:32px;}
+  .av.s40{width:40px;height:40px;}
+  .av.s64{width:64px;height:64px;}
+  .stack{display:flex;}
+  .stack .av{box-shadow:0 0 0 2px var(--bg-page);margin-left:-8px;}
+  .stack .av:first-child{margin-left:0;}
+  .row-with-name{display:inline-flex;gap:8px;align-items:center;font-size:14px;}
+  .meta{font-size:11px;color:var(--fg3);font-family:var(--font-mono);width:80px;}
+</style></head><body>
+<div class="row" style="margin-bottom:14px"><span class="meta">sizes</span>
+  <div class="av s24" style="background-image:url(../assets/avatars/female-14.png)"></div>
+  <div class="av s32" style="background-image:url(../assets/avatars/byewind.png)"></div>
+  <div class="av s40" style="background-image:url(../assets/avatars/c9f57ed632bb.png)"></div>
+  <div class="av s64" style="background-image:url(../assets/avatars/d01e02251bd2.png)"></div>
+</div>
+<div class="row" style="margin-bottom:14px"><span class="meta">stack</span>
+  <div class="stack">
+    <div class="av s32" style="background-image:url(../assets/avatars/female-14.png)"></div>
+    <div class="av s32" style="background-image:url(../assets/avatars/byewind.png)"></div>
+    <div class="av s32" style="background-image:url(../assets/avatars/c9f57ed632bb.png)"></div>
+    <div class="av s32" style="background-image:url(../assets/avatars/d01e02251bd2.png)"></div>
+  </div>
+</div>
+<div class="row"><span class="meta">with name</span>
+  <span class="row-with-name"><span class="av s24" style="background-image:url(../assets/avatars/female-14.png)"></span>Natali Craig</span>
+  <span class="row-with-name"><span class="av s24" style="background-image:url(../assets/avatars/byewind.png)"></span>ByeWind</span>
+</div>
+</body></html>

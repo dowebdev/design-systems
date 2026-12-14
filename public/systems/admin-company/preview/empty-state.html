@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Empty State" subtitle="No-data placeholder — uses --empty tokens" viewport="700x260" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Empty State</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; background: #fff; font-family: var(--font-body); color: #212529; }
+  .empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 40px 20px; text-align: center; }
+  .empty i { font-size: 22px; color: #fff; }
+  .empty .icon-badge { width: 56px; height: 56px; border-radius: 50%; background: var(--empty-icon-color); display: flex; align-items: center; justify-content: center; }
+  .empty .msg { font-size: var(--empty-text-size); color: var(--empty-text-color); }
+  .empty .btn { margin-top: 4px; background: #007bff; color: #fff; border: 0; padding: 0.375rem 0.9rem; border-radius: var(--radius); font-family: inherit; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+  <div class="empty">
+    <div class="icon-badge"><i class="fas fa-inbox"></i></div>
+    <div class="msg">표시할 데이터가 없습니다</div>
+    <button class="btn"><i class="fas fa-plus"></i> 새 항목 추가</button>
+  </div>
+</body>
+</html>

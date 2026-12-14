@@ -1,0 +1,289 @@
+/* AdminLTE v3 — Design Tokens
+ * Bootstrap 4 base + AdminLTE additions.
+ */
+
+:root {
+  /* ─── Semantic colors ─────────────────────────────── */
+  --primary: #007bff;
+  --secondary: #6c757d;
+  --success: #28a745;
+  --info: #17a2b8;
+  --warning: #ffc107;
+  --danger: #dc3545;
+  --light: #f8f9fa;
+  --dark: #343a40;
+
+  /* hover/active darkened variants (Bootstrap default ~ -7.5% / -10%) */
+  --primary-hover: #0069d9;
+  --primary-active: #0062cc;
+  --success-hover: #218838;
+  --danger-hover: #c82333;
+  --info-hover: #138496;
+  --warning-hover: #e0a800;
+
+  /* ─── Extended palette ───────────────────────────── */
+  --blue: #007bff;
+  --indigo: #6610f2;
+  --purple: #6f42c1;
+  --pink: #e83e8c;
+  --red: #dc3545;
+  --orange: #fd7e14;
+  --yellow: #ffc107;
+  --green: #28a745;
+  --teal: #20c997;
+  --cyan: #17a2b8;
+  --lightblue: #3c8dbc;
+  --navy: #001f3f;
+  --olive: #3d9970;
+  --lime: #01ff70;
+  --fuchsia: #f012be;
+  --maroon: #d81b60;
+
+  /* ─── Grays (Bootstrap 4 scale) ─────────────────── */
+  --white: #ffffff;
+  --gray-100: #f8f9fa;
+  --gray-200: #e9ecef;
+  --gray-300: #dee2e6;
+  --gray-400: #ced4da;
+  --gray-500: #adb5bd;
+  --gray-600: #6c757d;
+  --gray-700: #495057;
+  --gray-800: #343a40;
+  --gray-900: #212529;
+  --black: #000000;
+
+  /* ─── Sidebar (dark) ────────────────────────────── */
+  --sidebar-bg: #343a40;
+  --sidebar-hover-bg: #494e53;
+  --sidebar-text: #c2c7d0;
+  --sidebar-text-muted: #d0d4db;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.9);
+  --sidebar-active-text: #343a40;
+  --sidebar-divider: #4b545c;
+  --sidebar-search-bg: #3f474e;
+  --sidebar-search-border: #56606a;
+  --sidebar-item-radius: 0.25rem;    /* 4px */
+  --sidebar-item-margin: 2px 8px;
+  --sidebar-scrollbar-width: 6px;
+  --sidebar-scrollbar-thumb: #4b545c;
+
+  /* ─── App surfaces ──────────────────────────────── */
+  --app-bg: #f4f6f9;          /* main wrapper bg */
+  --content-bg: #ffffff;      /* card surface */
+  --navbar-bg: #ffffff;       /* navbar-light */
+  --navbar-border: #dee2e6;
+  --footer-bg: #ffffff;
+  --footer-border: #dee2e6;
+
+  /* ─── Text ──────────────────────────────────────── */
+  --text-body: #212529;
+  --text-muted: #6c757d;
+  --text-heading: #1f2d3d;
+  --text-link: #007bff;
+  --text-link-hover: #0056b3;
+
+  /* ─── Borders ───────────────────────────────────── */
+  --border-color: #dee2e6;
+  --border-color-light: #e9ecef;
+  --input-border: #ced4da;
+  --input-focus-border: #80bdff;
+
+  /* ─── Type ──────────────────────────────────────── */
+  --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Consolas", "Liberation Mono", Menlo, monospace;
+  --font-icon: "Font Awesome 6 Free", "Font Awesome 5 Free";  /* vendored locally — see fonts/fontawesome.css + fonts/fa-*.woff2 */
+
+  --fs-base: 16px;          /* 1rem — body text */
+  --fs-ui: 14px;            /* UI 컴포넌트 기준 (관리자 화면) */
+  --fs-h1: 1.5rem;          /* 24px — compact admin */
+  --fs-h2: 1.25rem;         /* 20px */
+  --fs-h3: 1.125rem;        /* 18px */
+  --fs-h4: 1rem;            /* 16px */
+  --fs-h5: 0.875rem;        /* 14px */
+  --fs-h6: 0.8125rem;       /* 13px */
+  --fs-sm: 0.875rem;        /* 14px */
+  --fs-xs: 0.75rem;         /* 12px */
+  --fs-lg: 1.25rem;
+
+  --fw-light: 300;       /* @kind font */
+  --fw-regular: 400;     /* @kind font */
+  --fw-semibold: 600;    /* @kind font */
+  --fw-bold: 700;        /* @kind font */
+
+  --lh-base: 1.5;        /* @kind other */
+  --lh-tight: 1.2;       /* @kind other */
+  --lh-heading: 1.2;     /* @kind other */
+
+  /* ─── Spacing (Bootstrap 4 spacers) ─────────────── */
+  --sp-0: 0;         /* @kind spacing */
+  --sp-1: 0.25rem;   /* 4 */
+  --sp-2: 0.5rem;    /* 8 */
+  --sp-3: 1rem;      /* 16 */
+  --sp-4: 1.5rem;    /* 24 */
+  --sp-5: 3rem;      /* 48 */
+
+  /* ─── Radii ─────────────────────────────────────── */
+  --radius-sm: 0.2rem;       /* 3.2px */
+  --radius: 0.25rem;         /* 4px — default */
+  --radius-lg: 0.3rem;       /* 4.8px */
+  --radius-pill: 50rem;
+  --radius-circle: 50%;
+
+  /* ─── Shadows ───────────────────────────────────── */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow: 0 0 1px rgba(0, 0, 0, 0.125), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+  --shadow-xl: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+  --shadow-card: 0 0 1px rgba(0, 0, 0, 0.125), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-navbar: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+  /* ─── Layout ────────────────────────────────────── */
+  --sidebar-width: 250px;
+  --sidebar-collapsed-width: 4.6rem;
+  --navbar-height: 57px;
+  --footer-height: 50px;
+  --drawer-width: 720px;     /* 필드 7개 이상 폼 (embedded, destroyOnClose) */
+
+  /* ─── Table ─────────────────────────────────────── */
+  --table-cell-padding: 8px 12px;
+  --table-header-bg: #f8f9fa;
+  --table-header-weight: 600;            /* @kind font */
+  --table-header-border: 2px solid #dee2e6;  /* @kind other */
+  --table-row-border: 1px solid #dee2e6;     /* @kind other */
+  --table-stripe-bg: #fafafa;
+  --table-hover-bg: #f8f9fa;
+
+  /* ─── Tag / Badge ───────────────────────────────── */
+  --tag-font-size: 12px;
+  --tag-font-weight: 700;    /* @kind font */
+  --tag-padding: 3px 8px;
+  --tag-radius: 0.25rem;
+  --tag-default-bg: #6c757d;
+  --tag-default-text: #ffffff;
+
+  /* Tag/Badge — soft variant (light bg + dark text, weight 400) */
+  --tag-soft-font-weight: 500;    /* @kind font */
+  --tag-soft-primary-bg: #e7f1ff;
+  --tag-soft-primary-text: #004085;
+  --tag-soft-secondary-bg: #e9ecef;
+  --tag-soft-secondary-text: #383d41;
+  --tag-soft-success-bg: #e8f5e9;
+  --tag-soft-success-text: #155724;
+  --tag-soft-info-bg: #e0f7fa;
+  --tag-soft-info-text: #0c5460;
+  --tag-soft-warning-bg: #fff8e1;
+  --tag-soft-warning-text: #856404;
+  --tag-soft-danger-bg: #fde8e8;
+  --tag-soft-danger-text: #721c24;
+  --tag-soft-dark-bg: #d6d8db;
+  --tag-soft-dark-text: #1b1e21;
+
+  /* ─── Form ──────────────────────────────────────── */
+  --form-item-margin-bottom: 12px;
+  --form-label-padding-bottom: 2px;
+  --form-max-width: 560px;
+
+  /* ─── Toggle / Switch ──────────────────── */
+  --toggle-width: 36px;
+  --toggle-height: 20px;
+  --toggle-radius: 10px;
+  --toggle-thumb-size: 16px;
+  --toggle-thumb-offset: 2px;
+  --toggle-bg: #ced4da;
+  --toggle-bg-checked: #007bff;
+  --toggle-bg-disabled: #e9ecef;
+  --toggle-thumb-bg: #ffffff;
+  --toggle-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --toggle-transition: 0.2s ease;    /* @kind other */
+
+  /* ─── Modal ─────────────────────────────────────── */
+  --modal-width: 480px;
+  --modal-radius: 0.25rem;
+  --modal-header-padding: 16px 20px;
+  --modal-body-padding: 4px 20px 20px;
+  --modal-footer-padding: 12px 20px;
+  --modal-title-size: 1.125rem;
+  --modal-title-weight: 600;  /* @kind font */
+
+  /* ─── Pagination ────────────────────────────────── */
+  --pagination-border: 1px solid #dee2e6;  /* @kind other */
+  --pagination-radius: 0.25rem;
+  --pagination-active-bg: #007bff;
+  --pagination-active-text: #ffffff;
+  --pagination-hover-bg: #e9ecef;
+
+  /* ─── Button ────────────────────────────────────── */
+  --btn-padding: 0.375rem 0.75rem;
+  --btn-padding-sm: 0.25rem 0.5rem;
+  --btn-font-size: var(--fs-ui);
+  --btn-font-size-sm: 0.875rem;
+  --btn-radius: 0.25rem;
+  --btn-radius-sm: 0.2rem;
+  --btn-font-weight: 400;  /* @kind font */
+
+  /* ─── 검사 상태 버튼 (Inspection status) ─────────────
+   * Outline by default (border+text = color); hover fills solid + white text.
+   * CSS-in-JS 오버라이드 시 `.ant-btn.insp-btn-*:not(:disabled):hover` 우선순위 필요. */
+  --insp-pass: #52c41a;      /* 합격 */
+  --insp-fail: #ff4d4f;      /* 불합격 */
+  --insp-pending: #8c8c8c;   /* 대기/보류 */
+
+  /* ─── Tooltip ────────────────────────── */
+  --tooltip-bg: #212529;
+  --tooltip-text: #ffffff;
+  --tooltip-font-size: 12px;
+  --tooltip-padding: 4px 8px;
+  --tooltip-radius: 0.25rem;
+
+  /* ─── Skeleton ─────────────────────── */
+  --skeleton-bg: #e9ecef;
+  --skeleton-shine: #f8f9fa;
+  --skeleton-radius: 0.25rem;
+
+  /* ─── Dropdown ─────────────────────── */
+  --dropdown-bg: #ffffff;
+  --dropdown-border: 1px solid rgba(0, 0, 0, 0.15);   /* @kind other */
+  --dropdown-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --dropdown-radius: 0.25rem;
+  --dropdown-item-padding: 6px 16px;
+  --dropdown-item-hover-bg: #f8f9fa;
+  --dropdown-item-active-bg: #007bff;
+  --dropdown-item-active-text: #ffffff;
+  --dropdown-divider: #e9ecef;
+
+  /* ─── Breadcrumb ──────────────────── */
+  --breadcrumb-font-size: 14px;
+  --breadcrumb-text: #6c757d;
+  --breadcrumb-link: #007bff;
+  --breadcrumb-separator: "/";    /* @kind other */
+
+  /* ─── Search Toolbar ───────────────── */
+  --toolbar-gap: 8px;
+  --toolbar-margin-bottom: 16px;
+
+  /* ─── Empty State ────────────────── */
+  --empty-icon-size: 48px;
+  --empty-icon-color: #adb5bd;
+  --empty-text-color: #6c757d;
+  --empty-text-size: 14px;
+}
+
+/* ─── Element semantic mappings ─────────────────── */
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--text-body);
+  background-color: var(--app-bg);
+}
+h1, .h1 { font-size: var(--fs-h1); font-weight: var(--fw-semibold); line-height: var(--lh-heading); color: var(--text-heading); margin: 0 0 0.5rem; }
+h2, .h2 { font-size: var(--fs-h2); font-weight: var(--fw-semibold); line-height: var(--lh-heading); color: var(--text-heading); margin: 0 0 0.5rem; }
+h3, .h3 { font-size: var(--fs-h3); font-weight: var(--fw-semibold); line-height: var(--lh-heading); color: var(--text-heading); margin: 0 0 0.5rem; }
+h4, .h4 { font-size: var(--fs-h4); font-weight: var(--fw-semibold); line-height: var(--lh-heading); color: var(--text-heading); margin: 0 0 0.5rem; }
+h5, .h5 { font-size: var(--fs-h5); font-weight: var(--fw-semibold); line-height: var(--lh-heading); color: var(--text-heading); margin: 0 0 0.5rem; }
+h6, .h6 { font-size: var(--fs-h6); font-weight: var(--fw-semibold); line-height: var(--lh-heading); color: var(--text-heading); margin: 0 0 0.5rem; }
+small, .small { font-size: var(--fs-sm); }
+code { font-family: var(--font-mono); font-size: 87.5%; color: #e83e8c; }
+a { color: var(--text-link); text-decoration: none; }
+a:hover { color: var(--text-link-hover); text-decoration: underline; }

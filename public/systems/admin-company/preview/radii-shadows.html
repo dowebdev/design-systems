@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Spacing" name="Radii & Shadows" subtitle="Border radii + elevation" viewport="700x280" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Radii & Shadows</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 24px; background: #fff; font-family: var(--font-body); color: #212529; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .tile { background: #fff; padding: 18px; min-height: 70px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+  .name { font-weight: 700; font-size: 12px; }
+  .hex { font-family: var(--font-mono); font-size: 11px; color: #6c757d; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="tile" style="border:1px solid #dee2e6;border-radius:0.2rem"><div class="name">radius-sm</div><div class="hex">0.2rem</div></div>
+    <div class="tile" style="border:1px solid #dee2e6;border-radius:0.25rem"><div class="name">radius</div><div class="hex">0.25rem</div></div>
+    <div class="tile" style="border:1px solid #dee2e6;border-radius:0.3rem"><div class="name">radius-lg</div><div class="hex">0.3rem</div></div>
+    <div class="tile" style="border:1px solid #dee2e6;border-radius:50rem"><div class="name">pill</div><div class="hex">50rem</div></div>
+    <div class="tile" style="box-shadow:0 1px 3px rgba(0,0,0,0.12),0 1px 2px rgba(0,0,0,0.24);border-radius:4px"><div class="name">shadow-sm</div><div class="hex">subtle</div></div>
+    <div class="tile" style="box-shadow:0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2);border-radius:4px"><div class="name">shadow-card</div><div class="hex">card default</div></div>
+    <div class="tile" style="box-shadow:0 3px 6px rgba(0,0,0,.16),0 3px 6px rgba(0,0,0,.23);border-radius:4px"><div class="name">shadow-md</div><div class="hex">elevated</div></div>
+    <div class="tile" style="box-shadow:0 14px 28px rgba(0,0,0,.25),0 10px 10px rgba(0,0,0,.22);border-radius:4px"><div class="name">shadow-xl</div><div class="hex">modal/sidebar</div></div>
+  </div>
+</body>
+</html>

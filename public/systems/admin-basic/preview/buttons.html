@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-page);font-family:var(--font-sans);}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:center;}
+  button{font:400 14px/20px var(--font-sans);border-radius:8px;padding:4px 12px;cursor:pointer;border:none;}
+  .primary{background:#1C1C1C;color:#fff;}
+  .primary.hover{background:linear-gradient(rgba(255,255,255,0.2),rgba(255,255,255,0.2)),#1C1C1C;}
+  .secondary{background:rgba(28,28,28,0.05);color:#1C1C1C;}
+  .secondary.hover{background:rgba(28,28,28,0.1);}
+  .outline{background:transparent;color:#1C1C1C;box-shadow:inset 0 0 0 1px rgba(28,28,28,0.2);}
+  .outline.hover{background:rgba(28,28,28,0.05);}
+  .ghost{background:transparent;color:#1C1C1C;}
+  .ghost.hover{background:rgba(28,28,28,0.05);}
+  .meta{font-family:var(--font-mono);font-size:11px;color:var(--fg3);}
+</style></head><body>
+<div class="grid">
+  <button class="primary">Primary</button>
+  <button class="primary hover">Hover</button>
+  <button class="primary" style="opacity:0.4">Disabled</button>
+  <span class="meta">— ink #1C1C1C</span>
+  <button class="secondary">Secondary</button>
+  <button class="secondary hover">Hover</button>
+  <button class="secondary" style="opacity:0.4">Disabled</button>
+  <span class="meta">— black/5</span>
+  <button class="outline">Outline</button>
+  <button class="outline hover">Hover</button>
+  <button class="outline" style="opacity:0.4">Disabled</button>
+  <span class="meta">— black/20 stroke</span>
+  <button class="ghost">Ghost</button>
+  <button class="ghost hover">Hover</button>
+  <button class="ghost" style="opacity:0.4">Disabled</button>
+  <span class="meta">— transparent</span>
+</div>
+</body></html>

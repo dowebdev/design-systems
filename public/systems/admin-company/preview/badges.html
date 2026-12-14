@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Badges" subtitle="Solid, pill, and soft variants" viewport="700x280" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Badges</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 22px; background: #fff; font-family: var(--font-body); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 0.25em 0.4em; font-size: 75%; font-weight: 700; line-height: 1; text-align: center; vertical-align: baseline; border-radius: 0.25rem; color:#fff; }
+  .badge-pill { border-radius: 10rem; padding-right: 0.6em; padding-left: 0.6em; }
+  .badge-primary { background:#007bff; }
+  .badge-secondary { background:#6c757d; }
+  .badge-success { background:#28a745; }
+  .badge-info { background:#17a2b8; }
+  .badge-warning { background:#ffc107; color:#1f2d3d; }
+  .badge-danger { background:#dc3545; }
+  .badge-dark { background:#343a40; }
+  /* Soft — light bg + dark text, weight 500 (matches --tag-soft-* tokens) */
+  .badge-soft { display: inline-block; padding: 0.25em 0.5em; font-size: 75%; font-weight: var(--tag-soft-font-weight); line-height: 1; border-radius: 0.25rem; }
+  .soft-primary { background: var(--tag-soft-primary-bg); color: var(--tag-soft-primary-text); }
+  .soft-secondary { background: var(--tag-soft-secondary-bg); color: var(--tag-soft-secondary-text); }
+  .soft-success { background: var(--tag-soft-success-bg); color: var(--tag-soft-success-text); }
+  .soft-info { background: var(--tag-soft-info-bg); color: var(--tag-soft-info-text); }
+  .soft-warning { background: var(--tag-soft-warning-bg); color: var(--tag-soft-warning-text); }
+  .soft-danger { background: var(--tag-soft-danger-bg); color: var(--tag-soft-danger-text); }
+  .soft-dark { background: var(--tag-soft-dark-bg); color: var(--tag-soft-dark-text); }
+  h5 { margin: 0 0 8px; font-size: 18px; font-weight: 400; }
+</style>
+</head>
+<body>
+  <h5>Standard <span class="badge badge-primary">7</span> <span class="badge badge-success">New</span></h5>
+  <div class="row">
+    <span class="badge badge-primary">Primary</span>
+    <span class="badge badge-secondary">Secondary</span>
+    <span class="badge badge-success">Success</span>
+    <span class="badge badge-info">Info</span>
+    <span class="badge badge-warning">Warning</span>
+    <span class="badge badge-danger">Danger</span>
+    <span class="badge badge-dark">Dark</span>
+  </div>
+  <h5 style="margin-top:14px">Pill</h5>
+  <div class="row">
+    <span class="badge badge-pill badge-primary">12</span>
+    <span class="badge badge-pill badge-success">New</span>
+    <span class="badge badge-pill badge-warning">3</span>
+    <span class="badge badge-pill badge-danger">99+</span>
+  </div>
+  <h5 style="margin-top:14px">Soft</h5>
+  <div class="row">
+    <span class="badge-soft soft-primary">Primary</span>
+    <span class="badge-soft soft-secondary">Secondary</span>
+    <span class="badge-soft soft-success">Success</span>
+    <span class="badge-soft soft-info">Info</span>
+    <span class="badge-soft soft-warning">Warning</span>
+    <span class="badge-soft soft-danger">Danger</span>
+    <span class="badge-soft soft-dark">Dark</span>
+  </div>
+</body>
+</html>

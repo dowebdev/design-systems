@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- @dsCard group="Colors" name="Status Colors" subtitle="In Progress, Complete, Pending, Approved, Rejected" viewport="540x240" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:20px;background:var(--bg-page);}
+  .row{display:flex;gap:14px;align-items:center;margin-bottom:10px;}
+  .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+  .name{font-size:13px;font-weight:600;color:var(--fg1);width:100px;}
+  .hex{font-family:var(--font-mono);font-size:11px;color:var(--fg3);}
+  .desc{font-size:12px;color:var(--fg2);}
+</style></head><body>
+<div class="row"><div class="dot" style="background:#8A8CD9"></div><div class="name" style="color:#8A8CD9">In Progress</div><div class="hex">#8A8CD9</div><div class="desc">— periwinkle, work in flight</div></div>
+<div class="row"><div class="dot" style="background:#4AA785"></div><div class="name" style="color:#4AA785">Complete</div><div class="hex">#4AA785</div><div class="desc">— forest mint, finished</div></div>
+<div class="row"><div class="dot" style="background:#59A8D4"></div><div class="name" style="color:#59A8D4">Pending</div><div class="hex">#59A8D4</div><div class="desc">— clear blue, awaiting</div></div>
+<div class="row"><div class="dot" style="background:#FFC555"></div><div class="name" style="color:#FFC555">Approved</div><div class="hex">#FFC555</div><div class="desc">— warm yellow, OK to ship</div></div>
+<div class="row"><div class="dot" style="background:rgba(28,28,28,0.4)"></div><div class="name" style="color:rgba(28,28,28,0.4)">Rejected</div><div class="hex">muted text</div><div class="desc">— no color, just dim</div></div>
+</body></html>

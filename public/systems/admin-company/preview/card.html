@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Card" subtitle="card-header / body / footer with primary accent" viewport="700x200" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cards</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 20px; background: #f4f6f9; font-family: var(--font-body); }
+  .card { background: #fff; border: 0; border-radius: 0.25rem; box-shadow: 0 0 1px rgba(0,0,0,.125), 0 1px 3px rgba(0,0,0,.2); margin-bottom: 12px; }
+  .card-header { padding: 0.75rem 1.25rem; border-bottom: 1px solid rgba(0,0,0,.125); display: flex; align-items: center; justify-content: space-between; }
+  .card-title { font-size: 1.1rem; font-weight: 400; margin: 0; color:#1f2d3d; }
+  .card-body { padding: 1.25rem; color:#212529; }
+  .card-footer { padding: 0.75rem 1.25rem; background: #f8f9fa; border-top: 1px solid rgba(0,0,0,.125); }
+  .card-tools { display:flex; gap:8px; color:#6c757d; }
+  .card-primary { border-top: 3px solid #007bff; }
+</style>
+</head>
+<body>
+  <div class="card card-primary">
+    <div class="card-header">
+      <h3 class="card-title">Card Title</h3>
+      <div class="card-tools"><span>−</span><span>×</span></div>
+    </div>
+    <div class="card-body">Card body — neutral surface for content. The top accent bar is the variant color.</div>
+    <div class="card-footer">Footer · 14px muted</div>
+  </div>
+</body>
+</html>

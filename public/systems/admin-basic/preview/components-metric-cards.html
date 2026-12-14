@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Metric Cards" subtitle="Hero KPI cards on pale steel-blue" viewport="960x160" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-page);font-family:var(--font-sans);color:var(--fg1);}
+  .row{display:flex;gap:24px;align-items:center;}
+  .stat{flex:1;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;}
+  .label{font-size:14px;font-weight:600;color:var(--card-fg);}
+  .num{font-size:24px;font-weight:600;color:var(--card-fg);display:flex;align-items:baseline;justify-content:space-between;}
+  .delta{font-size:12px;font-weight:400;color:var(--card-fg-sub);}
+  .delta.down{color:var(--card-fg-muted);}
+  .up::after{content:' ↗';}
+  .down::after{content:' ↘';}
+</style></head><body>
+<div class="row">
+  <div class="stat" style="background:var(--card-bg-a)"><div class="label">Views</div><div class="num">7,265<span class="delta up">+11.01%</span></div></div>
+  <div class="stat" style="background:var(--card-bg-b)"><div class="label">Visits</div><div class="num">3,671<span class="delta down">−0.03%</span></div></div>
+  <div class="stat" style="background:var(--card-bg-a)"><div class="label">New Users</div><div class="num">256<span class="delta up">+15.03%</span></div></div>
+  <div class="stat" style="background:var(--card-bg-b)"><div class="label">Active Users</div><div class="num">2,318<span class="delta up">+6.08%</span></div></div>
+</div>
+</body></html>

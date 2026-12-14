@@ -1,0 +1,5 @@
+/* AdminLTE Design System — single entry point.
+ * Import this one file and you get fonts + all design tokens.
+ */
+@import url("./fonts/fonts.css");
+@import url("./colors_and_type.css");

@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Badges & Tags" subtitle="Status pills, counts, dots" viewport="720x200" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-page);font-family:var(--font-sans);font-size:12px;}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+  .h{font-family:var(--font-mono);font-size:11px;color:var(--fg3);margin-bottom:6px;width:100%;}
+  .tag{background:rgba(28,28,28,0.05);border-radius:6px;padding:2px 8px;color:#1C1C1C;}
+  .tag-dot{display:flex;align-items:center;gap:6px;background:rgba(28,28,28,0.05);border-radius:6px;padding:2px 8px;}
+  .dot{width:6px;height:6px;border-radius:50%;}
+  .count{background:#C6C7F8;color:#1C1C1C;border-radius:80px;padding:1px 8px;font-weight:600;font-size:11px;}
+  .ghost{padding:2px 8px;color:#1C1C1C;}
+</style></head><body>
+<div class="row"><div class="h">Tag</div>
+  <span class="tag">Text</span>
+  <span class="tag-dot"><span class="dot" style="background:#8A8CD9"></span>In Progress</span>
+  <span class="tag-dot"><span class="dot" style="background:#4AA785"></span>Complete</span>
+  <span class="tag-dot"><span class="dot" style="background:#59A8D4"></span>Pending</span>
+  <span class="tag-dot"><span class="dot" style="background:#FFC555"></span>Approved</span>
+  <span class="tag-dot"><span class="dot" style="background:rgba(28,28,28,0.4)"></span>Rejected</span>
+</div>
+<div class="row"><div class="h">Count</div>
+  <span class="count">12</span>
+  <span class="count">99+</span>
+  <span class="count" style="background:#1C1C1C;color:#fff">3</span>
+</div>
+<div class="row"><div class="h">Dot</div>
+  <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#1C1C1C;"></span>
+</div>
+</body></html>

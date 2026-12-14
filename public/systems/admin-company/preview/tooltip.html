@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Tooltip" subtitle="Dark tooltip with arrow — uses --tooltip tokens" viewport="700x200" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tooltip</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 24px; background: #fff; font-family: var(--font-body); color: #212529; }
+  .row { display: flex; gap: 56px; align-items: center; justify-content: center; padding-top: 30px; }
+  .anchor { position: relative; }
+  .btn { border: 1px solid #ced4da; background: #fff; padding: 0.375rem 0.75rem; border-radius: var(--radius); font-family: inherit; font-size: 14px; color: #495057; }
+  .tip {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    background: var(--tooltip-bg); color: var(--tooltip-text);
+    font-size: var(--tooltip-font-size); padding: var(--tooltip-padding);
+    border-radius: var(--tooltip-radius); white-space: nowrap;
+  }
+  .tip.top { bottom: calc(100% + 8px); }
+  .tip.bottom { top: calc(100% + 8px); }
+  .tip::after { content: ""; position: absolute; left: 50%; margin-left: -5px; border: 5px solid transparent; }
+  .tip.top::after { top: 100%; border-top-color: var(--tooltip-bg); }
+  .tip.bottom::after { bottom: 100%; border-bottom-color: var(--tooltip-bg); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="anchor"><div class="tip top">위쪽 툴팁입니다</div><button class="btn">Hover (top)</button></div>
+    <div class="anchor"><button class="btn">Hover (bottom)</button><div class="tip bottom">Tooltip on bottom</div></div>
+  </div>
+</body>
+</html>

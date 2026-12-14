@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- @dsCard group="UI Kit — Dashboard" name="Dashboard UI Kit" subtitle="Default / eCommerce / Order List — clickable" viewport="1440x1024" -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnowUI — Dashboard</title>
+  <link rel="stylesheet" href="../../colors_and_type.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="components/Sidebar.jsx"></script>
+  <script type="text/babel" src="components/Topbar.jsx"></script>
+  <script type="text/babel" src="components/MetricCards.jsx"></script>
+  <script type="text/babel" src="components/RevenueChart.jsx"></script>
+  <script type="text/babel" src="components/ProjectionsChart.jsx"></script>
+  <script type="text/babel" src="components/SalesDonut.jsx"></script>
+  <script type="text/babel" src="components/TopProducts.jsx"></script>
+  <script type="text/babel" src="components/RevenueByLocation.jsx"></script>
+  <script type="text/babel" src="components/NotificationsPanel.jsx"></script>
+  <script type="text/babel" src="components/OrderTable.jsx"></script>
+  <script type="text/babel" src="components/TableToolbar.jsx"></script>
+  <script type="text/babel" src="components/Pagination.jsx"></script>
+
+  <script type="text/babel">
+    function App() {
+      const [view, setView] = React.useState("default"); // default | ecommerce | orders
+      const [showRail, setShowRail] = React.useState(true);
+      const [collapsed, setCollapsed] = React.useState(false);
+      const [theme, setTheme] = React.useState("light");
+
+      React.useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+
+      const headerTitle = view === "orders" ? "Order List"
+                         : view === "ecommerce" ? "eCommerce" : "Default";
+
+      const sidebarKey = view === "orders" ? "default" : view;
+
+      return (
+        <div className={`s-app ${(!showRail || view === "orders") ? "no-rail" : ""} ${collapsed ? "is-collapsed" : ""}`}
+             data-screen-label={`SnowUI / ${headerTitle}`}>
+          <Sidebar activeKey={sidebarKey} collapsed={collapsed} onNavigate={(k) => {
+            if (k === "default") setView("default");
+            else if (k === "ecommerce") setView("ecommerce");
+          }} />
+
+          <div className="s-main">
+            <Topbar
+              title={headerTitle}
+              onToggleSidebar={() => setCollapsed((c) => !c)}
+              onToggleNotifications={() => setShowRail((s) => !s)}
+              onToggleTheme={() => setTheme((t) => t === "light" ? "dark" : "light")} />
+
+            {view === "default" ? <DefaultPage /> : null}
+            {view === "ecommerce" ? <EcommercePage /> : null}
+            {view === "orders" ? <OrdersPage onBack={() => setView("default")} /> : null}
+
+            {/* small in-page nav between the three view options */}
+            <div className="s-content" style={{ paddingTop: 0 }}>
+              <div style={{ display: "flex", gap: 8, color: "var(--fg3)", fontSize: 12 }}>
+                <button className="s-icon-btn" style={{ width: "auto", padding: "4px 10px", background: view==="default"?"var(--bg-hover)":"transparent" }} onClick={() => setView("default")}>Default</button>
+                <button className="s-icon-btn" style={{ width: "auto", padding: "4px 10px", background: view==="ecommerce"?"var(--bg-hover)":"transparent" }} onClick={() => setView("ecommerce")}>eCommerce</button>
+                <button className="s-icon-btn" style={{ width: "auto", padding: "4px 10px", background: view==="orders"?"var(--bg-hover)":"transparent" }} onClick={() => setView("orders")}>Order List</button>
+              </div>
+            </div>
+          </div>
+
+          {showRail && view !== "orders" ? <NotificationsPanel /> : null}
+        </div>
+      );
+    }
+
+    function DefaultPage() {
+      return (
+        <div className="s-content">
+          <div className="s-page-title">eCommerce</div>
+          <div className="s-grid-top">
+            <MetricCards />
+            <RevenueChart />
+          </div>
+          <div className="s-grid-bot">
+            <ProjectionsChart />
+            <RevenueByLocation />
+          </div>
+          <div className="s-grid-bot">
+            <TopProducts />
+            <SalesDonut />
+          </div>
+        </div>
+      );
+    }
+
+    function EcommercePage() {
+      return (
+        <div className="s-content">
+          <div className="s-page-title">eCommerce</div>
+          <div className="s-grid-top">
+            <MetricCards />
+            <ProjectionsChart />
+          </div>
+          <div className="s-grid-trio">
+            <RevenueChart />
+            <RevenueByLocation />
+            <SalesDonut />
+          </div>
+          <TopProducts />
+        </div>
+      );
+    }
+
+    function OrdersPage() {
+      return (
+        <div className="s-content">
+          <div className="s-page-title">Order List</div>
+          <OrderTable />
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

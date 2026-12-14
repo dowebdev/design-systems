@@ -1,0 +1,66 @@
+---
+import { url } from '../lib/systems';
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <title>{title ? `${title} · Design Systems` : 'Design Systems'}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <a class="brand" href={url('/')}>Design Systems</a>
+    </header>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --paper: light-dark(#ffffff, #141517);
+    --panel: light-dark(#f6f7f8, #1c1d20);
+    --rule: light-dark(#e4e6ea, #2c2e33);
+    --ink: light-dark(#17181a, #ecedee);
+    --muted: light-dark(#666b73, #9aa0a8);
+    --accent: light-dark(#2f5bea, #8aa4ff);
+    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.65 Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 20px; margin: 40px 0 12px; scroll-margin-top: 72px; }
+  h3 { font-size: 16px; margin: 28px 0 8px; scroll-margin-top: 72px; }
+  code, pre { font-family: var(--mono); font-size: 13px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 12px; top: 12px; z-index: 10; background: var(--paper); padding: 8px 12px; }
+  .site-header {
+    position: sticky; top: 0; z-index: 5; height: 56px; padding: 0 24px;
+    display: flex; align-items: center;
+    background: var(--paper); border-bottom: 1px solid var(--rule);
+  }
+  .brand { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); margin: 0 0 24px; max-width: 64ch; }
+
+  /* 번들 Markdown 본문 */
+  .prose { max-width: 78ch; overflow-wrap: anywhere; }
+  .prose table { border-collapse: collapse; display: block; overflow-x: auto; margin: 16px 0; font-size: 14px; }
+  .prose :is(th, td) { border: 1px solid var(--rule); padding: 6px 10px; text-align: left; vertical-align: top; }
+  .prose th { background: var(--panel); }
+  .prose pre { padding: 14px 16px; border-radius: 8px; overflow-x: auto; border: 1px solid var(--rule); }
+  .prose :not(pre) > code { background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+  .prose blockquote { margin: 16px 0; padding: 2px 16px; border-left: 3px solid var(--rule); color: var(--muted); }
+  .prose li { margin: 4px 0; }
+</style>

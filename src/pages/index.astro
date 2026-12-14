@@ -1,16 +1,69 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import { systems, slugify, url } from '../lib/systems';
+
+const types = [...new Set(systems.map((s) => s.type))];
+// 카드 상단 색 띠: 토큰 중 #hex 색만 앞에서 8개
+const swatches = (s: (typeof systems)[number]) =>
+  [...new Set(s.tokens.filter((t) => t.kind === 'color' && /^#[0-9a-f]{3,8}$/i.test(t.value)).map((t) => t.value))].slice(0, 8);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <main id="main">
+    <h1>Design Systems</h1>
+    <p class="lead">유형별로 모아 둔 디자인 시스템입니다. 하나를 골라 미리보기, 토큰, 적용 가이드를 확인하세요.</p>
+
+    {types.length > 1 && (
+      <nav class="types" aria-label="유형">
+        {types.map((t) => <a href={`#type-${slugify(t) || t}`}>{t}</a>)}
+      </nav>
+    )}
+
+    {types.map((type) => (
+      <section aria-labelledby={`type-${slugify(type) || type}`}>
+        <h2 id={`type-${slugify(type) || type}`}>
+          {type} <span class="count">{systems.filter((s) => s.type === type).length}</span>
+        </h2>
+        <ul class="grid">
+          {systems.filter((s) => s.type === type).map((s) => (
+            <li class="card">
+              <div class="swatches" aria-hidden="true">
+                {swatches(s).map((c) => <span style={`background:${c}`} />)}
+              </div>
+              <div class="body">
+                <h3><a href={url(`/${s.slug}/`)}>{s.name}</a></h3>
+                <p>{s.summary}</p>
+                <dl>
+                  {Object.entries(s.facts).map(([k, v]) => (
+                    <div><dt>{k}</dt><dd>{v}</dd></div>
+                  ))}
+                </dl>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+</Layout>
+
+<style>
+  main { max-width: 1080px; margin: 0 auto; padding: 48px 24px 96px; }
+  .types { display: flex; gap: 8px; flex-wrap: wrap; }
+  .types a { padding: 4px 12px; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; color: var(--ink); font-size: 14px; }
+  .count { color: var(--muted); font-weight: 400; font-size: 15px; margin-left: 4px; }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+  .card { position: relative; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--paper); transition: border-color 0.15s; }
+  .card:hover, .card:focus-within { border-color: var(--accent); }
+  .swatches { display: flex; height: 56px; }
+  .swatches span { flex: 1; }
+  .body { padding: 18px 20px 20px; }
+  .body h3 { margin: 0 0 6px; font-size: 18px; }
+  .body h3 a { color: var(--ink); text-decoration: none; }
+  /* 카드 전체를 링크로 */
+  .body h3 a::after { content: ''; position: absolute; inset: 0; }
+  .body p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; font-size: 13px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+</style>

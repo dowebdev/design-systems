@@ -1,4 +1,4 @@
-# design-system-atlas
+# design-systems
 
 여러 유형의 디자인 시스템을 모아 미리보기·토큰·가이드를 보여 주는 정적 사이트입니다.
 

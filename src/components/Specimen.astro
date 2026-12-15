@@ -1,0 +1,93 @@
+---
+import { Code } from 'astro:components';
+import { source, url, type Card } from '../lib/catalog';
+
+const { slug, card } = Astro.props as { slug: string; card: Card };
+const src = url(`/catalog/${slug}/${card.path}`);
+// 화면 전체 예제는 높이를 고정하고, 나머지는 내용 높이에 맞춘다
+const screen = card.width >= 1200;
+---
+
+<section class="specimen" data-specimen aria-labelledby={card.id}>
+  <header>
+    <div>
+      <h2 id={card.id}><a href={`#${card.id}`}>{card.name}</a></h2>
+      {card.subtitle && <p>{card.subtitle}</p>}
+    </div>
+  </header>
+  <div class="frame">
+    <div class="bar">
+      <div class="seg" role="group" aria-label={`${card.name} 보기 방식`}>
+        <button type="button" data-view="preview" aria-pressed="true">미리보기</button>
+        <button type="button" data-view="code" aria-pressed="false">코드</button>
+      </div>
+      <span class="grow"></span>
+      <button class="btn" type="button" data-copy-url={src} data-copy-label={`${card.name} 코드`}>코드 복사</button>
+      <a class="btn" href={src} target="_blank" rel="noopener">새 탭 ↗</a>
+    </div>
+    <div data-panel="preview">
+      {/* 상자가 설계 폭보다 좁으면 설계 폭으로 그린 뒤 줄여서 보여 준다 */}
+      <div class="stage" data-stage data-width={card.width} data-height={card.height} data-fixed={screen ? '' : undefined} style={`height:${card.height}px`}>
+        <iframe src={src} title={`${card.name} 미리보기`} style={`height:${card.height}px`} loading="lazy" data-preview />
+      </div>
+    </div>
+    <div data-panel="code" hidden>
+      <Code code={source(slug, card.path)} lang="html" themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const specimen of document.querySelectorAll<HTMLElement>('[data-specimen]')) {
+    const views = specimen.querySelectorAll<HTMLElement>('[data-view]');
+    for (const button of views) {
+      button.addEventListener('click', () => {
+        for (const other of views) other.setAttribute('aria-pressed', String(other === button));
+        for (const panel of specimen.querySelectorAll<HTMLElement>('[data-panel]')) {
+          panel.hidden = panel.dataset.panel !== button.dataset.view;
+        }
+      });
+    }
+  }
+
+  // 미리보기 배치: 폭은 설계 폭 이상으로 그려 상자에 맞게 줄이고,
+  // 높이는 manifest 값에서 시작해 내용이 잘리면 그만큼 늘린다 (화면 전체 예제는 고정)
+  for (const stage of document.querySelectorAll<HTMLElement>('[data-stage]')) {
+    const frame = stage.querySelector('iframe')!;
+    const width = Number(stage.dataset.width);
+    const base = Number(stage.dataset.height);
+    const layout = () => {
+      const box = stage.clientWidth;
+      if (!box) return; // 코드 탭을 보는 중
+      const scale = Math.min(1, box / width);
+      frame.style.width = `${box / scale}px`;
+      frame.style.transform = `scale(${scale})`;
+      let height = base;
+      if (!('fixed' in stage.dataset)) {
+        frame.style.height = `${base}px`;
+        height = Math.max(base, frame.contentDocument?.documentElement?.scrollHeight ?? 0);
+      }
+      frame.style.height = `${height}px`;
+      stage.style.height = `${height * scale}px`;
+    };
+    frame.addEventListener('load', layout);
+    document.addEventListener('preview:layout', layout); // 테마가 바뀌면 높이를 다시 잰다
+    new ResizeObserver(layout).observe(stage);
+  }
+</script>
+
+<style>
+  .specimen { margin: 0 0 48px; }
+  header { margin-bottom: 12px; }
+  h2 { margin: 0; }
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a:hover::after { content: ' #'; color: var(--muted); font-weight: 400; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .frame { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 8px; border-bottom: 1px solid var(--rule); background: var(--paper); flex-wrap: wrap; }
+  .grow { flex: 1; }
+  [data-panel='preview'] { background: #fff; }
+  .stage { overflow: hidden; }
+  .stage iframe { display: block; width: 100%; border: 0; transform-origin: 0 0; }
+  [data-panel='code'] :global(pre) { margin: 0; padding: 16px; max-height: 480px; overflow: auto; line-height: 1.55; }
+</style>

@@ -1,0 +1,17 @@
+{
+  "name": "관리자 디자인 Basic",
+  "kind": "design-system",
+  "category": "관리자",
+  "summary": "여백이 넉넉하고 부드러운 파스텔 톤의 SaaS형 대시보드. 소개용 대시보드, 통계, 고객이 직접 보는 관리 화면에 맞습니다.",
+  "facts": {
+    "원본": "SnowUI",
+    "아이콘": "Phosphor Icons",
+    "폰트": "Pretendard",
+    "기준 폭": "반응형 3단",
+    "모서리": "크게 (카드 20px)",
+    "정보 밀도": "낮음"
+  },
+  "tags": ["대시보드", "SaaS", "파스텔", "라이트·다크"],
+  "cover": "ui_kits/dashboard/index.html",
+  "docs": [{ "file": "SKILL.md", "label": "AI 지침" }]
+}

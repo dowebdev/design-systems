@@ -1,0 +1,344 @@
+---
+import { getEntry, render } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import Specimen from '../../../components/Specimen.astro';
+import { SITE, TOKEN_KINDS } from '../../../catalog.config';
+import { getCatalog, url, type Entry, type Page } from '../../../lib/catalog';
+
+export async function getStaticPaths() {
+  return (await getCatalog()).flatMap((entry) =>
+    entry.pages.map((page) => ({
+      params: { kind: entry.kind, slug: entry.slug, section: page.slug || undefined },
+      props: { entry, page },
+    })),
+  );
+}
+
+const { entry, page } = Astro.props as { entry: Entry; page: Page };
+const href = (p: Page) => url(entry.href + (p.slug ? `${p.slug}/` : ''));
+const raw = (file: string) => url(`/catalog/${entry.slug}/${file}`);
+const index = entry.pages.indexOf(page);
+const prev = entry.pages[index - 1];
+const next = entry.pages[index + 1];
+const overview = page.slug === '';
+
+let Content;
+let toc: { id: string; text: string }[] = [];
+if (page.type === 'doc') {
+  const doc = await getEntry('docs', `${entry.slug}/${page.file}`);
+  if (!doc) throw new Error(`[catalog/${entry.slug}] ${page.file} 을 읽지 못했습니다`);
+  const rendered = await render(doc);
+  Content = rendered.Content;
+  toc = rendered.headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text }));
+}
+if (page.type === 'gallery') toc = page.cards!.map((c) => ({ id: c.id, text: c.name }));
+
+const order = Object.keys(TOKEN_KINDS);
+const tokenKinds = [...new Set(entry.tokens.map((t) => t.kind))].sort(
+  (a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99),
+);
+if (page.type === 'tokens') toc = tokenKinds.map((k) => ({ id: `tokens-${k}`, text: TOKEN_KINDS[k] ?? k }));
+
+// 같은 종류의 다른 항목으로 바로 건너가기
+const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.slug !== entry.slug);
+---
+
+<Layout title={overview ? entry.name : `${page.label} · ${entry.name}`} description={entry.summary} wide>
+  <div class="shell">
+    <nav class="side" aria-label={`${entry.name} 메뉴`}>
+      <p class="sys"><a href={url(entry.href)}>{entry.name}</a></p>
+      {entry.navs.map((nav) => (
+        <div class="nav-group">
+          {/* 묶음에 같은 이름의 페이지 하나뿐이면 묶음 이름은 생략 */}
+          {entry.pages.filter((p) => p.nav === nav).map((p) => p.label).join() !== nav && <p>{nav}</p>}
+          <ul>
+            {entry.pages.filter((p) => p.nav === nav).map((p) => (
+              <li><a href={href(p)} aria-current={p === page ? 'page' : undefined}>{p.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {siblings.length > 0 && (
+        <div class="nav-group others">
+          <p>다른 {entry.kindLabel}</p>
+          <ul>
+            {siblings.map((e) => <li><a href={url(e.href)}>{e.name}</a></li>)}
+          </ul>
+        </div>
+      )}
+    </nav>
+
+    <main id="main" class:list={{ doc: page.type === 'doc' }}>
+      <nav class="crumbs" aria-label="현재 위치">
+        <a href={url('/')}>카탈로그</a><span aria-hidden="true">›</span>
+        <a href={url(`/${entry.kind}/`)}>{entry.kindLabel}</a><span aria-hidden="true">›</span>
+        {overview ? <span aria-current="page">{entry.name}</span> : (
+          <><a href={url(entry.href)}>{entry.name}</a><span aria-hidden="true">›</span><span aria-current="page">{page.label}</span></>
+        )}
+      </nav>
+
+      <div class="title">
+        <h1>{overview ? entry.name : page.label}</h1>
+        <div class="actions">
+          {page.type === 'doc' && (
+            <>
+              <button class="btn" type="button" data-copy-url={raw(page.file!)} data-copy-label="Markdown">Markdown 복사</button>
+              <a class="btn" href={raw(page.file!)} target="_blank" rel="noopener">원문 ↗</a>
+            </>
+          )}
+          {page.type === 'gallery' && entry.themes.length > 0 && (
+            <div class="seg" role="group" aria-label="미리보기 테마" data-preview-theme={entry.themes[0].attr}>
+              <button type="button" data-value="light" aria-pressed="true">Light</button>
+              {entry.themes.map((t) => <button type="button" data-value={t.value} aria-pressed="false">{t.label}</button>)}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* 우측 목차가 숨는 좁은 화면에서는 같은 목록을 접어서 보여 준다 */}
+      {toc.length > 1 && (
+        <details class="toc-inline">
+          <summary>이 페이지 <span class="count">{toc.length}</span></summary>
+          <ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ul>
+        </details>
+      )}
+
+      {overview && (
+        <>
+          <p class="lead">{entry.summary}</p>
+          <dl class="facts">
+            <div><dt>종류</dt><dd>{entry.kindLabel}</dd></div>
+            <div><dt>분류</dt><dd>{entry.category}</dd></div>
+            {Object.entries(entry.facts).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+          <p class="links">
+            {entry.tags.map((tag) => <span class="chip">{tag}</span>)}
+            <a href={`${SITE.repo}/tree/main/public/catalog/${entry.slug}`} target="_blank" rel="noopener">GitHub에서 폴더 보기 ↗</a>
+          </p>
+          <hr />
+        </>
+      )}
+
+      {Content && <div class="prose" data-doc-base={raw(page.file!)} data-site-base={url('')}><Content /></div>}
+
+      {page.type === 'gallery' && (
+        <>
+          {page.cards!.length > 1 && <p class="lead">{entry.name} · {page.cards!.length}개</p>}
+          {page.cards!.map((card) => <Specimen slug={entry.slug} card={card} />)}
+        </>
+      )}
+
+      {page.type === 'tokens' && (
+        <>
+          <p class="lead">
+            {entry.name}의 디자인 토큰 {entry.tokens.length}개입니다. 이름을 누르면 <code>var(--이름)</code> 형태로 복사됩니다.
+          </p>
+          <label class="filter">
+            <span>토큰 찾기</span>
+            <input type="search" id="token-filter" placeholder="이름이나 값 (예: primary, #007bff)" autocomplete="off" />
+          </label>
+          <p class="token-status" id="token-status" role="status" aria-live="polite"></p>
+          {tokenKinds.map((kind) => (
+            <section data-token-group aria-labelledby={`tokens-${kind}`}>
+              <h2 id={`tokens-${kind}`}>
+                {TOKEN_KINDS[kind] ?? kind}
+                <span class="count">{entry.tokens.filter((t) => t.kind === kind).length}</span>
+              </h2>
+              <div class="scroll">
+                <table>
+                  <thead><tr><th scope="col">이름</th><th scope="col">값</th></tr></thead>
+                  <tbody>
+                    {entry.tokens.filter((t) => t.kind === kind).map((t) => (
+                      <tr data-token={`${t.name} ${t.value}`.toLowerCase()}>
+                        <th scope="row">
+                          <button type="button" class="token" data-copy-text={`var(${t.name})`} aria-label={`${t.name} 복사`} title="눌러서 복사">{t.name}</button>
+                        </th>
+                        <td>
+                          {kind === 'color' && <span class="swatch" style={`background:${t.value}`} />}
+                          <code>{t.value}</code>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ))}
+        </>
+      )}
+
+      <nav class="pager" aria-label="이전·다음 페이지">
+        {prev ? <a href={href(prev)} rel="prev"><span>이전</span>{prev.label}</a> : <span></span>}
+        {next && <a class="next" href={href(next)} rel="next"><span>다음</span>{next.label}</a>}
+      </nav>
+    </main>
+
+    <nav class="toc" aria-label="이 페이지의 섹션">
+      {toc.length > 1 && (
+        <>
+          <p>이 페이지</p>
+          <ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ul>
+        </>
+      )}
+    </nav>
+  </div>
+</Layout>
+
+<script>
+  // 문서 안의 상대 링크는 항목 폴더의 원본 파일을 가리키게 한다 (그대로 두면 없는 주소)
+  // shortcut: 스크립트가 꺼져 있으면 고쳐지지 않는다. 링크가 많아지면 빌드 단계에서 바꿀 것.
+  const prose = document.querySelector<HTMLElement>('[data-doc-base]');
+  for (const a of prose?.querySelectorAll<HTMLAnchorElement>('a[href]') ?? []) {
+    const href = a.getAttribute('href')!;
+    if (href.startsWith('/')) a.href = prose!.dataset.siteBase + href; // 하위 경로에 배포해도 맞게
+    else if (!/^([a-z][a-z0-9+.-]*:|#)/i.test(href)) a.href = new URL(href, new URL(prose!.dataset.docBase!, location.href)).href;
+  }
+
+  // 토큰 찾기
+  const filter = document.querySelector<HTMLInputElement>('#token-filter');
+  filter?.addEventListener('input', () => {
+    const term = filter.value.trim().toLowerCase();
+    let total = 0;
+    for (const group of document.querySelectorAll<HTMLElement>('[data-token-group]')) {
+      let shown = 0;
+      for (const row of group.querySelectorAll<HTMLElement>('[data-token]')) {
+        row.hidden = !row.dataset.token!.includes(term);
+        if (!row.hidden) shown++;
+      }
+      group.hidden = shown === 0;
+      total += shown;
+    }
+    document.getElementById('token-status')!.textContent = !term ? '' : total ? `${total}개 찾음` : '맞는 토큰이 없어요.';
+  });
+
+  // 미리보기 테마: 모든 미리보기 문서의 <html> 속성을 맞춘다
+  const themes = document.querySelector<HTMLElement>('[data-preview-theme]');
+  if (themes) {
+    const attr = themes.dataset.previewTheme!;
+    let value = 'light'; // 속성을 지우지 않고 light 를 적는다: 지우면 미리보기가 OS 다크 설정을 따라간다
+    const paint = (frame: HTMLIFrameElement) => frame.contentDocument?.documentElement.setAttribute(attr, value);
+    const frames = [...document.querySelectorAll<HTMLIFrameElement>('iframe[data-preview]')];
+    for (const frame of frames) {
+      frame.addEventListener('load', () => paint(frame));
+      paint(frame);
+    }
+    for (const button of themes.querySelectorAll<HTMLElement>('button')) {
+      button.addEventListener('click', () => {
+        value = button.dataset.value!;
+        for (const other of themes.querySelectorAll('button')) other.setAttribute('aria-pressed', String(other === button));
+        frames.forEach(paint);
+        document.dispatchEvent(new Event('preview:layout'));
+      });
+    }
+  }
+
+  // 목차에서 지금 보고 있는 섹션 표시: 화면 위쪽 선을 지난 마지막 제목, 맨 아래에 닿으면 마지막 항목
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  if (links.length) {
+    let queued = false;
+    const mark = () => {
+      queued = false;
+      const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      let current = 0;
+      targets.forEach((target, i) => {
+        // offsetParent 가 없으면 토큰 찾기로 숨겨진 섹션
+        if (target?.offsetParent && target.getBoundingClientRect().top <= 96) current = i;
+      });
+      if (atEnd) current = links.length - 1;
+      links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    addEventListener('scroll', () => queued || ((queued = true), requestAnimationFrame(mark)), { passive: true });
+    mark();
+  }
+
+  // 모바일의 가로 메뉴에서 현재 항목이 보이게
+  document.querySelector('.side [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+</script>
+
+<style>
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr) 200px; gap: 48px; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  .side, .toc { position: sticky; top: var(--header-h); align-self: start; max-height: calc(100dvh - var(--header-h)); overflow-y: auto; padding: 28px 0 40px; font-size: 14px; }
+  :is(.side, .toc) ul { list-style: none; margin: 0; padding: 0; }
+  .sys { margin: 0 0 18px; font-weight: 700; font-size: 15px; }
+  .sys a { color: var(--ink); text-decoration: none; }
+  .nav-group { margin-bottom: 18px; }
+  .others { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .others li a { color: var(--muted); }
+  .nav-group p { margin: 0 0 4px; padding: 0 10px; font-size: 12px; color: var(--muted); }
+  .side li a { display: block; padding: 6px 10px; border-radius: 7px; color: var(--ink); text-decoration: none; }
+  .side li a:hover { background: var(--panel); }
+  .side li a:focus-visible { outline-offset: -2px; } /* 스크롤 상자에 잘리지 않게 안쪽으로 */
+  .side li a[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .toc p { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+  .toc a { display: block; padding: 4px 0 4px 12px; border-left: 2px solid var(--rule); color: var(--muted); text-decoration: none; font-size: 13px; }
+  .toc a:hover { color: var(--ink); }
+  .toc a[aria-current] { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+
+  main { padding: 28px 0 96px; min-width: 0; }
+  main.doc { max-width: 760px; } /* 글 위주의 페이지는 읽기 좋은 폭으로 */
+  main.doc :global(.prose) { max-width: none; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--ink); text-decoration: underline; }
+  .crumbs [aria-current] { color: var(--ink); }
+  .title { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  main.doc .title:has(+ .prose), main.doc .title:has(+ .toc-inline) { margin-bottom: 24px; }
+  .toc-inline { display: none; margin: 12px 0 20px; border: 1px solid var(--rule); border-radius: 10px; font-size: 14px; }
+  .toc-inline summary { padding: 10px 14px; cursor: pointer; color: var(--muted); }
+  .toc-inline ul { list-style: none; margin: 0; padding: 0 14px 10px; columns: 2 180px; }
+  .toc-inline a { display: block; padding: 6px 0; color: var(--ink); text-decoration: none; }
+  .title h1 { margin: 0; }
+  .actions { display: flex; gap: 6px; align-items: center; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px 24px; margin: 0 0 18px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); }
+  .facts dt { font-size: 12px; color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; font-size: 14px; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 13px; }
+  .links a { margin-left: auto; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 28px 0; }
+  .count { color: var(--muted); font-weight: 400; font-size: 14px; margin-left: 4px; }
+
+  .filter { display: block; max-width: 420px; margin-bottom: 8px; }
+  .filter span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .filter input { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--field); border-radius: 9px; background: var(--paper); }
+  .filter input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .token-status { min-height: 20px; margin: 0; font-size: 13px; color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  :is(th, td) { border-bottom: 1px solid var(--rule); padding: 6px 10px; text-align: left; font-weight: 400; }
+  thead th { color: var(--muted); font-size: 12px; }
+  tbody th { width: 40%; }
+  td { overflow-wrap: anywhere; }
+  .token { text-align: left; padding: 2px 6px; margin-left: -6px; border: 0; border-radius: 5px; background: none; font-family: var(--mono); font-size: 13px; cursor: copy; }
+  .token:hover { background: var(--accent-soft); color: var(--accent); }
+  .swatch { display: inline-block; width: 18px; height: 18px; margin-right: 8px; border-radius: 5px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); vertical-align: -4px; }
+
+  .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  .pager a { display: flex; flex-direction: column; padding: 12px 16px; min-width: 160px; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; }
+  .pager a:hover { border-color: var(--accent); }
+  .pager a span { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .pager .next { text-align: right; margin-left: auto; }
+
+
+  @media (max-width: 1180px) {
+    .shell { grid-template-columns: 216px minmax(0, 1fr); gap: 32px; }
+    .toc { display: none; }
+    .toc-inline { display: block; }
+  }
+  @media (max-width: 760px) {
+    .shell { display: block; padding: 0 16px; }
+    /* 좁은 화면: 섹션 메뉴를 위에 붙는 가로 줄로. 묶음 사이는 선으로 나누고 양끝은 흐리게 해 더 있음을 알린다 */
+    .side { position: sticky; top: var(--header-h); z-index: 5; display: flex; max-height: none; margin: 0 -16px; padding: 6px 16px; overflow-x: auto; background: var(--paper); border-bottom: 1px solid var(--rule); scrollbar-width: none; mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 28px), transparent); }
+    .sys, .nav-group p, .others { display: none; }
+    .nav-group { margin: 0; padding: 0 6px; }
+    .nav-group + .nav-group { border-left: 1px solid var(--rule); }
+    .side ul { display: flex; gap: 2px; }
+    .side li a { white-space: nowrap; padding: 10px 10px; }
+    .crumbs a, .crumbs span { padding: 6px 0; }
+    /* 현재 페이지 이름은 바로 아래 제목과 겹치므로 줄인다 */
+    .crumbs [aria-current], .crumbs span:has(+ [aria-current]) { display: none; }
+    .token { padding: 8px 6px; }
+    main { padding-top: 20px; }
+    .pager a { min-width: 0; flex: 1; }
+  }
+</style>

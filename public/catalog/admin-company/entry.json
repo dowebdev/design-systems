@@ -1,0 +1,20 @@
+{
+  "name": "관리자 디자인 Company",
+  "kind": "design-system",
+  "category": "관리자",
+  "summary": "정보가 빽빽하고 실무적인 전통 관리자 화면. 사내 업무 관리자, 관제 모니터링, 데이터가 많은 목록과 폼에 맞습니다.",
+  "facts": {
+    "원본": "AdminLTE v3",
+    "아이콘": "Font Awesome",
+    "폰트": "Pretendard",
+    "기준 폭": "1920px 데스크톱",
+    "모서리": "작게 (4px)",
+    "정보 밀도": "높음"
+  },
+  "tags": ["관제", "기업용", "Bootstrap", "고밀도"],
+  "cover": "ui_kits/adminlte/index.html",
+  "docs": [
+    { "file": "SKILL.md", "label": "AI 지침" },
+    { "file": "CHECKLIST.md", "label": "체크리스트" }
+  ]
+}

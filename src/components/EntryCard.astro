@@ -1,0 +1,68 @@
+---
+import { url, type Entry } from '../lib/catalog';
+
+const { entry } = Astro.props as { entry: Entry };
+const base = url(`/catalog/${entry.slug}/`);
+const text = [entry.name, entry.summary, entry.kindLabel, entry.category, ...entry.tags, ...Object.values(entry.facts)]
+  .join(' ')
+  .toLowerCase();
+---
+
+<li class="card" data-text={text}>
+  {entry.cover?.html ? (
+    <div class="cover fit" data-fit={Math.min(entry.cover.width, 960)}>
+      {/* 장식용 축소 화면: 초점·포인터를 받지 않는다 */}
+      <iframe
+        src={base + entry.cover.path}
+        width={entry.cover.width}
+        height={entry.cover.height}
+        loading="lazy"
+        tabindex="-1"
+        aria-hidden="true"
+        inert
+      />
+    </div>
+  ) : entry.cover ? (
+    <img class="cover" src={base + entry.cover.path} alt="" loading="lazy" />
+  ) : entry.swatches.length ? (
+    <div class="cover swatches" aria-hidden="true">
+      {entry.swatches.map((color) => <span style={`background:${color}`} />)}
+    </div>
+  ) : (
+    <div class="cover blank" aria-hidden="true"><span>{entry.name.slice(0, 1)}</span>{entry.kindLabel}</div>
+  )}
+  <div class="body">
+    <p class="meta">{entry.kindLabel} · {entry.category}</p>
+    <h3><a href={url(entry.href)}>{entry.name}</a></h3>
+    <p class="summary">{entry.summary}</p>
+    {entry.tags.length > 0 && (
+      <ul class="tags" aria-label="태그">
+        {entry.tags.map((tag) => <li class="chip">{tag}</li>)}
+      </ul>
+    )}
+  </div>
+</li>
+
+<style>
+  .card { position: relative; max-width: 560px; display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; background: var(--paper); transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+  .card:hover, .card:focus-within { border-color: var(--accent); box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--ink) 30%, transparent); transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+  .cover { border-bottom: 1px solid var(--rule); background: #fff; aspect-ratio: 16 / 10; } /* 표지는 모두 같은 비율, 넘치면 아래를 자른다 */
+  .cover iframe { pointer-events: none; }
+  img.cover { display: block; width: 100%; object-fit: cover; object-position: top; }
+  .swatches { display: flex; }
+  :is(.swatches, .blank).cover { aspect-ratio: 16 / 6; } /* 화면이 아닌 표지는 낮게 */
+  .swatches span { flex: 1; }
+  .blank { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--muted); font-size: 12px; background: var(--panel) radial-gradient(circle, var(--rule) 1px, transparent 1.5px) 0 0 / 16px 16px; }
+  .blank span { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); font-size: 28px; font-weight: 700; }
+  .body { padding: 18px 20px 20px; }
+  .meta { margin: 0 0 4px; font-size: 12px; color: var(--muted); }
+  h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  /* 카드 전체를 링크로 */
+  h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  h3 a:focus-visible { outline: none; }
+  .card:has(h3 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .summary { margin: 0 0 14px; color: var(--muted); font-size: 14px; text-wrap: pretty; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+</style>

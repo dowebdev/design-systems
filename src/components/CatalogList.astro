@@ -1,0 +1,193 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EntryCard from './EntryCard.astro';
+import { KINDS, SEARCH_ALIASES, SITE } from '../catalog.config';
+import { getCatalog, slugify, url } from '../lib/catalog';
+
+type Kind = keyof typeof KINDS;
+const { kind } = Astro.props as { kind?: Kind };
+
+const all = await getCatalog();
+const entries = kind ? all.filter((e) => e.kind === kind) : all;
+const tabs = [
+  { href: '/', label: '전체', count: all.length, current: !kind },
+  ...(Object.keys(KINDS) as Kind[])
+    .map((k) => ({ href: `/${k}/`, label: KINDS[k], count: all.filter((e) => e.kind === k).length, current: k === kind }))
+    .filter((tab) => tab.count > 0),
+];
+// 종류 → 분류 순서로 묶는다. 전체 탭에서는 제목에 종류를 함께 적는다.
+const sections = (Object.keys(KINDS) as Kind[]).flatMap((k) =>
+  [...new Set(entries.filter((e) => e.kind === k).map((e) => e.category))].map((category) => ({
+    id: `sec-${k}-${slugify(category)}`,
+    title: kind ? category : `${KINDS[k]} · ${category}`,
+    items: entries.filter((e) => e.kind === k && e.category === category),
+  })),
+);
+// 검색했을 때만 보이는 색인: 항목의 모든 페이지와 미리보기 하나하나
+const alias = (name: string) =>
+  Object.entries(SEARCH_ALIASES).filter(([key]) => name.toLowerCase().includes(key)).map(([, ko]) => ko).join(' ');
+const hits = entries.flatMap((e) =>
+  e.pages.filter((p) => p.slug).flatMap((p) => [
+    {
+      href: url(`${e.href}${p.slug}/`),
+      name: p.label,
+      where: `${e.name} · ${p.nav}`,
+      text: `${p.label} ${p.nav} ${e.name}`.toLowerCase(),
+    },
+    ...(p.cards ?? []).map((c) => ({
+      href: url(`${e.href}${p.slug}/#${c.id}`),
+      name: c.name,
+      where: `${e.name} · ${p.label}`,
+      text: `${c.name} ${c.subtitle ?? ''} ${alias(c.name)} ${e.name} ${p.label}`.toLowerCase(),
+    })),
+  ]),
+);
+// 검색창 아래 예시: 가장 많이 쓰인 태그
+const tagCount = new Map<string, number>();
+for (const tag of entries.flatMap((e) => e.tags)) tagCount.set(tag, (tagCount.get(tag) ?? 0) + 1);
+const examples = [...tagCount].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([tag]) => tag);
+const lead = kind
+  ? `${KINDS[kind]} ${entries.length}개를 분류별로 모았습니다. 이름, 태그, 안에 든 페이지 이름으로 찾을 수 있어요.`
+  : '디자인 시스템과 SDK를 유형별로 모았습니다. 하나를 골라 미리보기, 토큰, 적용 가이드를 확인하세요.';
+---
+
+<Layout title={kind && KINDS[kind]} headerSearch={false}>
+  <main id="main">
+    <div class="hero">
+      <h1>{kind ? KINDS[kind] : SITE.name}</h1>
+      <p class="lead">{lead}</p>
+      <form class="search" role="search" action={url(kind ? `/${kind}/` : '/')}>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        <input id="q" type="search" name="q" placeholder="이름, 태그, 컴포넌트로 찾아보세요" aria-label="카탈로그 검색" autocomplete="off" />
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+      {examples.length > 0 && (
+        <p class="examples">
+          <span>예:</span>
+          {examples.map((tag) => <button type="button" class="chip" data-example={tag}>{tag}</button>)}
+        </p>
+      )}
+    </div>
+
+    <nav class="tabs" aria-label="종류">
+      {tabs.map((tab) => (
+        <a href={url(tab.href)} data-tab aria-current={tab.current ? 'page' : undefined}>
+          {tab.label} <span>{tab.count}</span>
+        </a>
+      ))}
+    </nav>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    {sections.map((section) => (
+      <section data-section aria-labelledby={section.id}>
+        <h2 id={section.id}>{section.title} <span class="count">{section.items.length}</span></h2>
+        <ul class="grid">
+          {section.items.map((entry) => <EntryCard entry={entry} />)}
+        </ul>
+      </section>
+    ))}
+
+    <section id="hits" aria-labelledby="hits-title" hidden>
+      <h2 id="hits-title">안에서 찾은 것</h2>
+      <ul class="hits">
+        {hits.map((hit) => (
+          <li data-text={hit.text}>
+            <a href={hit.href}><strong>{hit.name}</strong><span>{hit.where}</span></a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <p class="empty" id="empty" hidden>검색에 맞는 항목이 없어요. 다른 단어로 찾아보세요.</p>
+  </main>
+</Layout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
+  const hits = document.querySelector<HTMLElement>('#hits')!;
+  const empty = document.querySelector<HTMLElement>('#empty')!;
+  const status = document.querySelector<HTMLElement>('#status')!;
+
+  // 띄어 쓴 단어가 모두 들어 있는 항목만 남긴다
+  function filter(scope: HTMLElement, terms: string[]) {
+    let shown = 0;
+    for (const item of scope.querySelectorAll<HTMLElement>('[data-text]')) {
+      item.hidden = !terms.every((term) => item.dataset.text!.includes(term));
+      if (!item.hidden) shown++;
+    }
+    return shown;
+  }
+
+  function apply() {
+    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let entries = 0;
+    for (const section of sections) {
+      const shown = filter(section, terms);
+      section.hidden = shown === 0;
+      entries += shown;
+    }
+    const previews = terms.length ? filter(hits, terms) : 0;
+    hits.hidden = previews === 0;
+    empty.hidden = entries + previews > 0;
+    // 0건인 쪽은 말하지 않는다. 둘 다 0이면 아래 빈 상태 문구가 대신한다
+    status.textContent = [entries && `항목 ${entries}개`, previews && `안에서 찾은 것 ${previews}개`].filter(Boolean).join(', ');
+    const query = input.value.trim();
+    const next = new URL(location.href);
+    terms.length ? next.searchParams.set('q', query) : next.searchParams.delete('q');
+    history.replaceState(null, '', next);
+    // 종류 탭으로 옮겨도 검색어가 따라가게
+    for (const tab of document.querySelectorAll<HTMLAnchorElement>('[data-tab]')) {
+      const to = new URL(tab.href);
+      terms.length ? to.searchParams.set('q', query) : to.searchParams.delete('q');
+      tab.href = to.href;
+    }
+  }
+
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && input.value) {
+      input.value = '';
+      apply();
+    }
+  });
+  input.form!.addEventListener('submit', (e) => e.preventDefault());
+  for (const example of document.querySelectorAll<HTMLElement>('[data-example]')) {
+    example.addEventListener('click', () => {
+      input.value = example.dataset.example!;
+      apply();
+      input.focus();
+    });
+  }
+  if (input.value) apply();
+  if (location.hash === '#q') input.focus(); // 안쪽 페이지의 검색 버튼으로 들어온 경우
+</script>
+
+<style>
+  main { width: 100%; max-width: 1120px; margin: 0 auto; padding: 56px 24px 96px; }
+  .hero { margin-bottom: 28px; }
+  .hero h1 { font-size: 36px; }
+  .search { display: flex; align-items: center; gap: 10px; height: 52px; max-width: 640px; padding: 0 14px 0 16px; border: 1px solid var(--field); border-radius: 12px; background: var(--paper); color: var(--muted); transition: border-color 0.15s, box-shadow 0.15s; }
+  .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  .examples .chip { background: none; cursor: pointer; padding: 3px 11px; }
+  .examples .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font-size: 16px; color: var(--ink); }
+  .tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--rule); }
+  .tabs a { padding: 10px 14px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; white-space: nowrap; font-size: 15px; }
+  .tabs a:hover { color: var(--ink); }
+  .tabs a[aria-current] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+  .tabs span, .count { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 2px; }
+  .status { min-height: 0; margin: 0; padding-top: 12px; font-size: 13px; color: var(--muted); }
+  .status:empty { padding: 0; }
+  h2 { margin-top: 32px; }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .hits { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .hits a { display: flex; flex-direction: column; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); text-decoration: none; }
+  .hits a:hover { border-color: var(--accent); }
+  .hits span { font-size: 12px; color: var(--muted); }
+  .empty { margin: 48px 0; text-align: center; color: var(--muted); }
+  @media (max-width: 760px) { main { padding: 32px 16px 72px; } .hero h1 { font-size: 28px; } .tabs a { padding: 12px 12px; } .examples .chip { padding: 7px 13px; } }
+</style>

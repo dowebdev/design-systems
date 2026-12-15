@@ -1,138 +1,77 @@
-# SnowUI Design System
+# 사내 공통 관리자 디자인 시스템 (basic)
 
-A minimal, modern dashboard / admin design system. Two flavors: **Light** (off‑white surfaces, near‑black ink) and **Dark** (near‑black surfaces, off‑white ink). The system is built around **Inter**, soft **near‑neutrals** (off‑white #F7F9FB, ink #1C1C1C) and a small set of **soft pastel accents** — a periwinkle/lavender brand color (#95A4FC), a pale‑blue (#A8C5DA), a mint (#A1E3CB), plus muted pastel data colors. The mood is calm, friendly, professional. No heavy gradients, no neon, no chrome.
+관리자 화면을 만드는 공통 요소·토큰 묶음이다. SnowUI 를 바탕으로 실제 운영 중인 관리자 화면에서 쓰며 다듬은 것을 원본으로 삼는다(2026-12).
 
-This system was reconstructed from a Figma file and is intended to be used to mock up admin/SaaS dashboards, settings pages, charts, lists, and CRM‑style screens.
+## 원칙
 
-## Source
+- **스타일은 한 곳에만.** 값은 `components/tokens.css`, 요소 모양은 `components/ui.css`. 화면과 견본은 요소의 속성으로만 모양을 고르고 스타일을 다시 적지 않는다
+- **컴포넌트 우선.** 맞는 요소·속성이 없으면 화면에서 해결하지 말고 원본(`src/components/admin/ui`)에 속성·요소를 더한다
+- **앱 전용은 앱에서.** 이 묶음에는 특정 서비스의 데이터·색이 없다. 강조색은 토큰 두 개로 앱마다 바꾼다
 
-- **Figma file:** "Dashboard Design System (Community)" — *SnowUI* by Vishaal — mounted as a read‑only virtual filesystem in this project. 6 pages, 56 top‑level frames covering Cover, Design system, Components, Design resources, Page examples, and a "Made with SnowUI" page.
-- Top fonts in the source: **Inter Regular** (354×), **Inter Semi Bold** (92×), Manrope Regular (2×, decorative).
-- Top colors in the source: black `#000000`, ink `#1C1C1C`, white `#FFFFFF`, periwinkle `#95A4FC`, off‑white surface `#F7F9FB`, light lavender `#C6C7F8`.
+## 구성
 
-## Index
-
-```
-README.md                       ← you are here
-SKILL.md                        ← Agent SKILL spec (also works in Claude Code)
-colors_and_type.css             ← all design tokens (colors, type, spacing, radii, shadows)
-fonts/                          ← Pretendard, 9 weights (.otf, self-hosted)
-assets/
-  snowui-mark.svg               ← brand mark
-  avatars/*.png                 ← 16 sample avatars
-preview/                        ← design system cards (one per concept)
-  colors-ink.html               ← ink + white opacity scale
-  colors-pastel.html            ← pastel data palette
-  colors-status.html            ← status colors
-  type-display.html             ← display type ramp (Pretendard 600/700)
-  type-body.html                ← body type roles (primary/secondary/muted/dim)
-  components-buttons.html       ← buttons (primary/secondary/outline/ghost)
-  components-forms.html         ← inputs, focus, toggle, checkboxes
-  components-badges.html        ← tags, status pills, count chips
-  components-metric-cards.html  ← hero KPI cards
-  components-avatars.html       ← avatar sizes, stacks, inline name+avatar
-  components-table.html         ← order list row treatment
-  spacing-radii.html            ← spacing scale + radius ramp
-  spacing-elevation.html        ← card / rim / popover
-  brand-logo.html               ← SnowUI mark + wordmark variants
-ui_kits/
-  dashboard/                    ← clickable hi‑fi recreation of the SnowUI dashboard
-    index.html                  ← Default → eCommerce → Order list (toggle in-page)
-    dashboard.css               ← page-specific styles built on the tokens
-    components/                 ← Sidebar, Topbar, MetricCards, RevenueChart,
-                                  ProjectionsChart, SalesDonut, TopProducts,
-                                  RevenueByLocation, NotificationsPanel, OrderTable
+```text
+colors_and_type.css     진입점 - 글꼴(Pretendard) + tokens.css + base.css + ui.css 를 한 번에
+components/             생성됨(직접 고치지 않음) - 원본: 사내 관리자 프로젝트의 src/components/admin/ui
+  README.md             요소·속성·토큰 쓰는 법 (표)
+  tokens.css            토큰 - 색·글꼴·간격·둥글기·그림자·줄 높이·강조색
+  ui.css                요소 모양 + 관리자 틀(셸·사이드 메뉴·상단바·표·페이지 넘김·열 필터)
+  base.css              Tailwind 없는 곳의 브라우저 기본 모양 지우기
+  *.tsx · *.ts          React 요소 원본 (controls·display·modal·box·props)
+  basic-ui.js           견본·HTML 용 묶음 (window.BasicUI, React 전역 필요)
+preview/                견본 카드 - 요소를 불러와 변형을 나열(스토리북 story 와 같은 모양)
+fonts/                  Pretendard 9 굵기
+SKILL.md                AI 가 이 묶음으로 화면을 만들 때 읽는 안내
 ```
 
-## Content fundamentals
+## 쓰는 법
 
-The voice is a **product UI voice**, not a marketing voice. It's terse, descriptive, neutral.
+**React(Next.js) 앱** - React 19 이상. `components/` 의 `*.tsx`·`*.ts`·`*.css` 를 앱의 한 폴더(예: `src/components/admin/ui`)로 옮긴다.
 
-- **Casing.** Section headers are Title Case (`Total Users`, `Traffic by Website`, `Top Selling Products`, `Revenue by Location`). Body labels and inline metadata are sentence case (`This year`, `Last year`, `Just now`, `1 minute ago`).
-- **Voice & person.** Mostly third‑person / object‑first ("Andi Lane subscribed to you", "You fixed a bug"). The "you" is the operator looking at their dashboard.
-- **Tone.** Calm, factual, no exclamation marks in the product surface itself. The only friendly flourish is **one emoji** in design notes ("Change the branding of this page to yours 😊"). Don't sprinkle emoji into the actual product UI.
-- **Numbers.** Compact human numbers with thin commas (`7,265`, `2,318`, `30K`, `20K`). Currency uses `$` and two decimals on table rows (`$6,518.18`), or whole‑dollar for hero metrics (`$695`). Deltas are signed and percent: `+11.01%`, `−0.03%`, `+15.03%`.
-- **Time.** Relative when fresh (`Just now`, `59 minutes ago`, `12 hours ago`), then `Today, 11:59 AM`, then absolute (`Feb 2, 2026`). Always abbreviated month + comma + year.
-- **Status copy.** Single word lowercase‑ish: `In Progress`, `Complete`, `Pending`, `Approved`, `Rejected`. Always paired with a colored dot.
-- **Empty / placeholder copy.** Generic and short: `Search`, `Title`, `Pick a date`, `Select`, `Text`. No clever placeholder copy.
-- **Names.** People are `First Last` (`Natali Craig`, `Drew Cano`, `Andi Lane`, `Koray Okumus`, `Kate Morrison`, `Melody Macy`, `ByeWind`). Order IDs follow `#CM9801` (prefix + 4 digits).
+```tsx
+import "@/components/admin/ui/tokens.css";   // 1. 토큰
+import "@/styles/app-tokens.css";           // 2. 앱 토큰 - 강조색 등 덮기
+import "@/components/admin/ui/ui.css";       // 3. 요소 모양 (Tailwind 를 안 쓰면 base.css 를 tokens 다음에)
 
-## Visual foundations
+import { Button, Card, Row, Stack, Text, Muted } from "@/components/admin/ui";
 
-**Color.** The system has two layers: **Theme variables** that flip between light and dark (`--brand`, `--bg1/2/5`, `--black`, `--white`) and **fixed Color Styles** that don't (Purple, Indigo, Cyan, Mint, soft blue/green/orange/red). Brand color in **light mode is pure black `#000000`**; in **dark mode it switches to indigo `#9F9FF8`**. Text and surfaces are driven primarily by **alpha on black/white**, not separate gray tokens — `black/4` for active, `/5` for hover, `/10` for borders, `/20` for placeholder, `/40` for secondary text, `/80` for body, `/100` for primary.
+<div className="admin-root">
+  <Card>
+    <Row justify="between" align="center">
+      <Text size="h3">신청자</Text>
+      <Button variant="primary" icon="plus">추가</Button>
+    </Row>
+    <Muted mt={4}>총 12명</Muted>
+  </Card>
+</div>
+```
 
-- **Light surface stack.** Page `#FFFFFF` → card/panel `#F7F9FB` → inset/well `#F7F9FB` with `rgba(28,28,28,0.05)` border. Strokes are mostly `rgba(28,28,28,0.10)`.
-- **Ink scale (text & icons).** `#1C1C1C` (primary), `rgba(28,28,28,0.6)` (secondary), `rgba(28,28,28,0.4)` (muted/placeholder), `rgba(28,28,28,0.2)` (disabled).
-- **Brand accent.** Periwinkle `#95A4FC` is used for *links and brand marks only* — the source documents this explicitly: "Brand color, I used black, you can change to your brand color." So the **default brand is black/ink**; periwinkle is the *secondary brand identifier*.
-- **Pastel data palette** (used for chart fills, bar tops, donut slices, soft chips): Purple A `#95A4FC`, Purple B `#C6C7F8`, Blue A `#A8C5DA`, Blue B `#B1E3FF`, Green A `#A1E3CB`, Green B `#BAEDBD`, Yellow `#FFE993`, Red `#FF4747`.
-- **Neutral backgrounds.** `#E5ECF6` (the iconic pale steel‑blue used on hero metric cards), `#F7F9FB` (panel), `#E3F5FF` (chip/tag pale).
+**HTML 견본·시안** - `colors_and_type.css` 와 React 18 UMD, `components/basic-ui.js` 를 불러오고 `window.BasicUI` 요소로 그린다. 예: `preview/_card.js`. (React 19 는 UMD 가 없어 견본만 18 을 쓴다. 모양은 같고, `ref` 를 넘기는 기능만 견본에서 빠진다)
 
-**Type.**
+**강조색 바꾸기** - 앱 토큰 파일에서 두 값만 덮는다(견본: `preview/accent-swap.html`).
 
-- **Family.** Pretendard (uploaded by user) is the primary brand family. Inter is the spec's reference family and our system fallback. Manrope appears twice in the source (24px) for incidental sample text; not used in product chrome.
+```css
+:root { --c-accent: #37AC96; --c-accent-bg: #EBF7F4; }
+```
 
-**The 9 official text styles** (use the helper classes from `colors_and_type.css`):
+## 견본 카드
 
-| Style | Class | Size / Weight / LH | Use |
-|---|---|---|---|
-| Display | `.t-display` | 48 / 600 / 1.0, tracking −0.025em | hero numbers, large titles |
-| H1 | `.t-h1` | 24 / 600 / 1.33 | page titles |
-| H1 Regular | `.t-h1-regular` | 24 / 400 / 1.33 | soft section headers |
-| H2 | `.t-h2` | 18 / 600 / 1.55 | section headers |
-| H2 Regular | `.t-h2-regular` | 18 / 400 / 1.55 | soft section headers |
-| Body Strong | `.t-body-strong` | 14 / 600 / 1.43 | emphasized body, labels |
-| Body | `.t-body` | 14 / 400 / 1.43 | default body, table cells |
-| Caption Strong | `.t-caption-strong` | 12 / 600 / 1.5 | strong captions, deltas |
-| Caption | `.t-caption` | 12 / 400 / 1.5 | captions, meta |
+| 카드 | 내용 |
+|---|---|
+| `tokens.html` | 의미 색·중립·글꼴 단계·간격·둥글기·그림자 (값은 tokens.css 에서 읽음) |
+| `accent-swap.html` | 강조색 기본(검정) ↔ 민트 |
+| `theme-dark.html` | 다크 모드 - `data-theme="dark"` 하나로 색 토큰만 바뀜 |
+| `components-buttons.html` | Button variant × size·상태, IconButton, Icon 크기, FileButton, Toggle |
+| `components-forms.html` | Input size·state, Textarea, Select, Checkbox, Radio, SearchInput, Tabs |
+| `components-badges.html` | Badge tone·size·pill, StatusDot, Field, Divider, SectionTitle |
+| `components-feedback.html` | Callout, ProgressBar, EmptyState, 표 안내 줄 |
+| `components-metric-cards.html` | MetricCard(누르는 필터), StatCard |
+| `components-table.html` | CardHead + TableToolbar + 표 + 머리글 필터(ColumnFilter·CycleFilter·SortHeader) + Pagination·PerPageToggle (눌러 볼 수 있음) |
+| `components-layout.html` | Row·Stack·Grid·Box·Text·Muted |
+| `components-overlay.html` | Modal |
+| `components-drawer.html` | Drawer (오른쪽 서랍) |
+| `components-shell.html` | 관리자 틀 - 사이드 메뉴·상단바·본문 |
 
-Weights: **400 Regular, 500 Medium, 600 Semibold, 700 Bold.** Medium 500 is reserved for active menu items.
-- **Scale (px / line‑height).** 12/18, 14/20 (body & most UI), 18/26, 24/30, 40/48, 48/58 (page titles), 64+ for marketing display.
-- **Weights.** Regular 400 and Semi Bold 600 only. No 500. Section titles inside the dashboard use 14 Semibold; page titles 14–18 Semibold; KPI numbers use 24 Semibold.
+## 고치는 법
 
-**Spacing.** Multiples of 4. Common steps: `4 / 8 / 12 / 16 / 20 / 24 / 28 / 32`. Page padding is `28`. Card padding is `24`. Inline gap inside controls is `4–8`.
-
-**Radii.** `4 / 8 / 16 / 20 / 24 / 40 / 80(pill)`.
-- 8 — buttons, inputs, small chips.
-- 16 — pills, color swatches in the color guidance frame.
-- 20 — content cards.
-- 24 — outer surfaces (the app shell).
-- 40 — guideline frames in Figma (specimen pages).
-- 80 — fully circular (avatars).
-
-**Shadows / elevation.** The system is mostly *flat* with borders. The few real shadows it uses are subtle:
-- `rgba(0,0,0,0.10)` — popovers / dropdown menus.
-- `rgba(0,0,0,0.05)` — hairline rim on light cards.
-- `rgba(0,0,0,0.25)` — the "Sign in with Apple" button has a noticeable inner separator stroke; otherwise reserve this for emphasized affordances.
-
-**Borders.** Used more than shadows. Hairline `1px solid rgba(28,28,28,0.10)`. Inputs / cells: `1px solid rgba(28,28,28,0.10)` becoming `1px solid rgba(28,28,28,0.40)` on focus. Dashed magenta `#9747FF` is *only* a Figma frame guide — never ship it.
-
-**Backgrounds & imagery.** No gradients in product. No texture. No full‑bleed photography. Avatars are square‑cropped photos masked to circles (radius 80). The brand mark uses a pale lavender fill. A subtle "noise" pattern occasionally appears on hero surfaces but it's optional. The world map under "Revenue by Location" is a flat low‑saturation outline.
-
-**Animation.** Source is static, but the implied motion language is **reduced and snappy**:
-- Hovers tint by overlaying `rgba(255,255,255,0.20)` on dark fills, or `rgba(28,28,28,0.06)` on light. The Button page literally uses `linear-gradient(rgba(255,255,255,0.2),...)` on top of the base color for hover.
-- Press states darken by `rgba(0,0,0,0.10)` or shift to a Hover‑equivalent pressed value. No scale shrink.
-- Suggested durations: 120ms (tint), 180ms (panel open), `cubic-bezier(0.2, 0.8, 0.2, 1)` for everything.
-- Fades over slides; never bounces.
-
-**Transparency / blur.** Used twice intentionally: the "Layer style" pill (`#FFFFFF` 100% with `backdrop-filter: blur(20px)`) and the hover overlay technique above. Don't sprinkle it elsewhere.
-
-**Layout rules.** App shell = three columns: `Sidebar (212–240) | Main (flex) | Right rail (280)`. Top bar 64–68. Outer corners of the canvas radius 24. Content lives on a 12‑column implicit grid with 28px gaps. Cards never touch the canvas edge; min 28px gutter.
-
-**Cards.** Flat. Rounded 20. Padded 24. Background `#F7F9FB` over white page; or `#FFFFFF` over a colored hero (e.g. `#E5ECF6`). No inner shadow. Title 14 Semibold, body content 12–14 Regular.
-
-## Iconography
-
-- The Figma file uses a **Phosphor Icons**–style set ("WeightRegular", "WeightDuotone", "Weight Fill" — these are Phosphor's exact weight names). Hundreds of glyphs; line, duotone, and fill variants.
-- Stroke style: **regular weight = ~1.5px**, generous corners, friendly geometry.
-- Sizes: **12, 16, 20, 24** (badge/chip uses 12, controls use 16, metric/title uses 20, hero icons use 24).
-- The dashboard *never* uses emoji as an icon. Emoji exist only as an illustration set (FluentUI emoji style) on a separate Design Resources page.
-- The file ships ~104 brand logos (Adobe, Airbnb, Atlassian, …) in flat color and a "Type=SnowUI" outline variant.
-
-**Substitution flag.** This kit links Phosphor Icons from CDN to substitute for the Figma icon set (matching weight & geometry). The original `.fig` icon SVGs are vector‑duplicates of Phosphor — visually identical at 1.5px stroke. If you need the exact Figma SVGs, copy them from the Figma source.
-
-## Caveats / known substitutions
-
-- **Fonts.** Pretendard is shipped in `fonts/` (9 weights, OTF) and wired up via `@font-face` in `colors_and_type.css`. Inter is kept as a system fallback only.
-- **Icons.** Phosphor Icons via CDN.
-- **Avatars.** A representative set of 13 sample avatar PNGs from the source has been copied into `assets/avatars/`. Mapping inside the dashboard kit uses these as stand‑ins for the named people.
-- **Charts.** Real charts use Chart.js loaded from CDN; the line + bar + donut visuals match the Figma layouts but use real data.
+이 폴더를 직접 고치지 않는다. 원본 저장소에서 `src/components/admin/ui` 를 고친 뒤 생성 스크립트로 다시 만든다(앱 전용 이름이 섞이면 실패). 견본 카드(`preview/`)와 이 문서·`SKILL.md` 는 이 폴더가 원본이다.

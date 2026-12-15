@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- @dsCard group="Layout" name="Layout & text" subtitle="Row · Stack · Grid · Box · Text · Muted - 속성 하나 = CSS 하나, 값은 토큰 단계" viewport="760x620" -->
+<html><head><meta charset="utf-8"><script src="_card.js"></script></head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Stack, Row, Grid, Box, Text, Muted, VDivider } = ui;
+  const cell = (t) => h(Box, { key: t, p: [8, 12], radius: "md", bg: "panel", border: "subtle" }, h(Text, { size: "sub" }, t));
+  return h(Stack, { gap: 20 },
+    labeled(h, ui, "Row gap={8} align=\"center\" (가로 줄) · VDivider",
+      h(Row, { gap: 8, align: "center" }, cell("하나"), cell("둘"), h(VDivider, {}), cell("셋"))),
+    labeled(h, ui, "Row justify=\"between\" wrap",
+      h(Row, { justify: "between", wrap: true, gap: 8 }, cell("왼쪽"), cell("오른쪽"))),
+    labeled(h, ui, "Stack gap={6} (세로 묶음)", h(Stack, { gap: 6 }, cell("위"), cell("아래"))),
+    labeled(h, ui, "Grid cols={3} gap={8}", h(Grid, { cols: 3, gap: 8 }, ["1", "2", "3", "4", "5", "6"].map(cell))),
+    labeled(h, ui, "Box p·bg·radius·border·shadow·dashed",
+      h(Row, { gap: 12 },
+        h(Box, { p: 16, bg: "accent", radius: "lg" }, h(Text, { tone: "accent", weight: "strong" }, "bg accent")),
+        h(Box, { p: 16, border: "strong", dashed: true, radius: "md" }, h(Muted, {}, "dashed")),
+        h(Box, { p: 16, shadow: "md", radius: "md", bg: "page" }, h(Text, {}, "shadow md")))),
+    labeled(h, ui, "Text size + weight · tone · Muted",
+      h(Stack, { gap: 4 },
+        h(Text, { size: "h3" }, "카드 제목 h3"),
+        h(Text, { size: "body", weight: "medium" }, "본문 medium"),
+        h(Row, { gap: 12 }, h(Text, { tone: "danger" }, "danger"), h(Text, { tone: "success" }, "success"), h(Text, { tone: "accent" }, "accent")),
+        h(Muted, {}, "작고 흐린 안내 글자 (Muted = sub · muted)"),
+        h(Text, { size: "caption", truncate: true, w: 200 }, "한 줄로 넘치면 … 으로 줄여 보이는 긴 글자입니다"))));
+});
+</script></body></html>

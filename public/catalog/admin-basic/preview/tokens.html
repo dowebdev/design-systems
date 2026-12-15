@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- @dsCard group="Foundations" name="Tokens" subtitle="색·글꼴·간격·둥글기·그림자 - 값은 components/tokens.css 에서 읽어 보여준다(여기 적지 않음)" viewport="960x900" -->
+<html><head><meta charset="utf-8"><script src="_card.js"></script></head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Stack, Row, Grid, Box, Text, Muted } = ui;
+  const root = document.querySelector(".admin-root");
+  const val = (name) => getComputedStyle(root).getPropertyValue(name).trim();
+  const swatch = (name) => h(Stack, { key: name, gap: 4 },
+    h(Box, { h: 40, radius: "md", border: "subtle", bgColor: "var(" + name + ")" }),
+    h(Text, { size: "micro", weight: "medium" }, name), h(Muted, {}, val(name)));
+  const sem = ["danger", "success", "warning", "info", "violet", "neutral", "accent"];
+  const sizes = ["h1", "h2", "h3", "body", "sub", "caption", "micro"];
+  const space = [2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48];
+  return h(Stack, { gap: 24 },
+    labeled(h, ui, "의미 색 (글자 · 연한 바탕)", h(Grid, { cols: 7, gap: 8 }, sem.flatMap((s) => [swatch("--c-" + s)]).concat(sem.map((s) => swatch("--c-" + s + "-bg"))))),
+    labeled(h, ui, "중립", h(Grid, { cols: 7, gap: 8 }, ["--fg1", "--fg2", "--fg3", "--bg-panel", "--bg-hover", "--border-default", "--border-strong"].map(swatch))),
+    labeled(h, ui, "글꼴 단계 --t-…", h(Stack, { gap: 6 }, sizes.map((s) => h(Row, { key: s, gap: 12, align: "baseline" },
+      h(Box, { w: 72 }, h(Muted, {}, s)), h(Text, { size: s }, "관리자 디자인 시스템 Aa 123"), h(Text, { size: s, weight: "strong" }, "strong"))))),
+    labeled(h, ui, "간격 --s-N (숫자 = px)", h(Row, { gap: 12, align: "end", wrap: true }, space.map((n) => h(Stack, { key: n, gap: 4, align: "center" },
+      h(Box, { w: n, h: n, bg: "accent-solid", radius: "sm" }), h(Muted, {}, n))))),
+    labeled(h, ui, "둥글기 · 그림자", h(Row, { gap: 16 },
+      ["sm", "md", "lg", "xl", "full"].map((r) => h(Stack, { key: r, gap: 4, align: "center" }, h(Box, { w: 56, h: 40, radius: r, bg: "panel", border: "default" }), h(Muted, {}, r))),
+      ["sm", "md", "lg"].map((s) => h(Stack, { key: s, gap: 4, align: "center" }, h(Box, { w: 56, h: 40, radius: "md", bg: "page", shadow: s }), h(Muted, {}, "shadow " + s))))));
+});
+</script></body></html>

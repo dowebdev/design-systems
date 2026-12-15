@@ -1,0 +1,11 @@
+/* 생성됨 - 원본은 사내 관리자 프로젝트의 src/components/admin/ui. 여기를 고치지 말고 원본을 고친 뒤 다시 생성한다 */
+/* 브라우저 기본 모양 지우기 - Tailwind(preflight)를 쓰지 않는 곳에서 basic 을 쓸 때만 tokens.css 다음에 불러온다.
+   Tailwind 를 쓰는 앱(이 저장소)은 preflight 가 같은 일을 해서 불러오지 않는다.
+   :where() 로 우선순위를 0 으로 둬 ui.css 의 요소 모양을 덮지 않는다 */
+:where(.admin-root, .admin-root *, .admin-root ::before, .admin-root ::after) { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
+:where(.admin-root) :where(button, input, select, textarea) { font: inherit; color: inherit; background: transparent; }
+:where(.admin-root) :where(button, [role="button"]) { cursor: pointer; }
+:where(.admin-root) :where(img, svg, canvas) { display: block; max-width: 100%; }
+:where(.admin-root) :where(table) { border-collapse: collapse; }
+:where(.admin-root) :where(ol, ul) { list-style: none; }
+:where(.admin-root) :where(a) { color: inherit; text-decoration: inherit; }

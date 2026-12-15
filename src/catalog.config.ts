@@ -21,6 +21,8 @@ export const GALLERY_GROUPS: Record<string, { label: string; nav: string }> = {
   Type: { label: '타이포그래피', nav: '파운데이션' },
   Spacing: { label: '간격·효과', nav: '파운데이션' },
   Brand: { label: '브랜드', nav: '파운데이션' },
+  Foundations: { label: '토큰·테마', nav: '파운데이션' },
+  Layout: { label: '레이아웃', nav: '컴포넌트' },
   Components: { label: '컴포넌트', nav: '컴포넌트' },
 };
 

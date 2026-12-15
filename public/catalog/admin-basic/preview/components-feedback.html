@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Feedback" subtitle="Callout tone · EmptyState · ProgressBar · 표 안내 줄" viewport="760x520" -->
+<html><head><meta charset="utf-8"><script src="_card.js"></script></head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Stack, Grid, Callout, EmptyState, ProgressBar, Card, TableStateRow } = ui;
+  return h(Stack, { gap: 20 },
+    labeled(h, ui, "Callout tone info · warning · danger · neutral",
+      h(Grid, { cols: 2, gap: 8 },
+        h(Callout, { tone: "info", icon: "info" }, "안내 문구입니다."),
+        h(Callout, { tone: "warning", icon: "warning" }, "확인이 필요합니다."),
+        h(Callout, { tone: "danger", icon: "warning-circle" }, "저장하지 못했습니다."),
+        h(Callout, { tone: "neutral" }, "참고 사항"))),
+    labeled(h, ui, "ProgressBar - value %, 데이터 색 color 또는 단계 fill, track·h",
+      h(Stack, { gap: 8 },
+        h(ProgressBar, { value: 72, fill: "accent-solid" }),
+        h(ProgressBar, { value: 40, color: "var(--c-info)", h: 8, track: "hover" }),
+        h(ProgressBar, { value: 15, color: "var(--c-danger)" }))),
+    labeled(h, ui, "EmptyState (카드 안) · TableStateRow (표 안)",
+      h(Grid, { cols: 2, gap: 8 },
+        h(Card, { padding: "none" }, h(EmptyState, {}, "등록된 항목이 없습니다.")),
+        h(Card, { padding: "none" }, h("table", { className: "s-tbl" }, h("tbody", {}, h(TableStateRow, { colSpan: 3, loading: true })))))));
+});
+</script></body></html>

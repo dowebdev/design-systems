@@ -1,20 +1,51 @@
 <!doctype html>
-<!-- @dsCard group="Components" name="Data Table" subtitle="Order list row treatment" viewport="720x220" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body{margin:0;padding:20px;background:var(--bg-page);font-family:var(--font-sans);}
-  table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;}
-  thead th{text-align:left;font-weight:400;color:rgba(28,28,28,0.4);padding:8px 12px;border-bottom:1px solid rgba(28,28,28,0.1);font-size:12px;}
-  tbody td{padding:10px 12px;color:#1C1C1C;border-bottom:1px solid rgba(28,28,28,0.05);}
-  tbody tr:hover{background:rgba(28,28,28,0.03);}
-  .av{width:20px;height:20px;border-radius:50%;display:inline-block;background:#E5ECF6 center/cover no-repeat;vertical-align:middle;margin-right:6px;}
-  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;}
-</style></head><body>
-<table>
-<thead><tr><th>Order ID</th><th>User</th><th>Project</th><th>Date</th><th>Status</th></tr></thead>
-<tbody>
-<tr><td>#CM9801</td><td><span class="av" style="background-image:url(../assets/avatars/female-14.png)"></span>Natali Craig</td><td>Landing Page</td><td>Just now</td><td><span class="dot" style="background:#8A8CD9"></span><span style="color:#8A8CD9">In Progress</span></td></tr>
-<tr><td>#CM9802</td><td><span class="av" style="background-image:url(../assets/avatars/2c391577d6d0.png)"></span>Kate Morrison</td><td>CRM Admin pages</td><td>1 minute ago</td><td><span class="dot" style="background:#4AA785"></span><span style="color:#4AA785">Complete</span></td></tr>
-<tr><td>#CM9803</td><td><span class="av" style="background-image:url(../assets/avatars/3bcd9f279d06.png)"></span>Drew Cano</td><td>Client Project</td><td>1 hour ago</td><td><span class="dot" style="background:#59A8D4"></span><span style="color:#59A8D4">Pending</span></td></tr>
-</tbody>
-</table>
-</body></html>
+<!-- @dsCard group="Components" name="Table" subtitle="CardHead · TableToolbar · 표(s-tbl) · 머리글 필터(ColumnFilter·CycleFilter·SortHeader) · Pagination·PerPageToggle" viewport="960x560" -->
+<html><head><meta charset="utf-8"><script src="_card.js"></script></head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Card, CardHead, TableToolbar, ToolbarCount, ToolbarSpacer, SearchInput, Button, Badge, StatusDot, Text, Muted, Box, Row, ScrollX,
+    ColumnFilter, CycleFilter, SortHeader, ResetFiltersButton, Pagination, PerPageToggle, facetFilter, ALL } = ui;
+  const STATUS = [["done", "완료", "success"], ["doing", "진행 중", "info"], ["cancel", "취소", "danger"]];
+  const all = Array.from({ length: 47 }, (_, i) => ({
+    no: i + 1, name: ["홍길동", "김하나", "이두리", "박세나", "최다섯"][i % 5] + (i + 1),
+    status: STATUS[i % 3][0], kind: i % 4 ? "normal" : "accent", date: "2026.12." + String(1 + (i % 28)).padStart(2, "0"),
+  }));
+  function Demo() {
+    const [status, setStatus] = React.useState(ALL);
+    const [kind, setKind] = React.useState(ALL);
+    const [dir, setDir] = React.useState("desc");
+    const [page, setPage] = React.useState(1);
+    const [per, setPer] = React.useState(20);
+    const f = facetFilter(all, { status, kind }, { status: (r, v) => r.status === v, kind: (r, v) => r.kind === v });
+    const sorted = [...f.filtered].sort((a, b) => (dir === "desc" ? b.no - a.no : a.no - b.no));
+    const pages = Math.max(1, Math.ceil(sorted.length / per));
+    const rows = sorted.slice((page - 1) * per, page * per);
+    const reset = () => { setStatus(ALL); setKind(ALL); setPage(1); };
+    return h(Card, { padding: "none" },
+      h(CardHead, { title: "목록", px: 20, pt: 16 }, h(Button, { size: "sm", variant: "primary", icon: "plus" }, "추가")),
+      h(TableToolbar, {},
+        h(ToolbarCount, {}, "총 ", sorted.length, "건"), h(ResetFiltersButton, { visible: status !== ALL || kind !== ALL, onClick: reset }),
+        h(ToolbarSpacer, {}), h(PerPageToggle, { value: per, onChange: (n) => { setPer(n); setPage(1); } }),
+        h(SearchInput, { placeholder: "이름 검색", w: 200 }), h(Button, { size: "sm", icon: "download-simple" }, "엑셀")),
+      h(ScrollX, {}, h("table", { className: "s-tbl" },
+        h("thead", {}, h("tr", {},
+          h(Box, { as: "th", w: 56, textAlign: "center" }, "No."), h("th", {}, "이름"),
+          h("th", {}, h(ColumnFilter, { label: "상태", value: status, onChange: (v) => { setStatus(v); setPage(1); },
+            options: STATUS.map(([v, l]) => ({ value: v, label: l, count: f.count("status", v) })) })),
+          h("th", {}, h(CycleFilter, { label: "구분", value: kind, onChange: (v) => { setKind(v); setPage(1); },
+            options: [{ value: "accent", label: "강조" }, { value: "normal", label: "일반" }] })),
+          h(Box, { as: "th", w: 140 }, h(SortHeader, { label: "등록일", dir, onChange: setDir })))),
+        h("tbody", {}, rows.map((r) => {
+          const s = STATUS.find((x) => x[0] === r.status);
+          return h("tr", { key: r.no },
+            h(Box, { as: "td", textAlign: "center" }, r.no), h("td", {}, h(Text, { weight: "medium" }, r.name)),
+            h("td", {}, h(StatusDot, { color: "var(--c-" + s[2] + ")" }, s[1])),
+            h("td", {}, h(Badge, { tone: r.kind === "accent" ? "accent" : "neutral", size: "sm" }, r.kind === "accent" ? "강조" : "일반")),
+            h("td", {}, h(Muted, {}, r.date)));
+        })))),
+      h(Row, { justify: "center", p: 12 }, h(Pagination, { page, totalPages: pages, onPageChange: setPage })));
+  }
+  return h(Demo);
+});
+</script></body></html>

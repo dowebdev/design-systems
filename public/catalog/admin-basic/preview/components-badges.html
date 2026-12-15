@@ -1,29 +1,23 @@
 <!doctype html>
-<!-- @dsCard group="Components" name="Badges & Tags" subtitle="Status pills, counts, dots" viewport="720x200" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body{margin:0;padding:24px;background:var(--bg-page);font-family:var(--font-sans);font-size:12px;}
-  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
-  .h{font-family:var(--font-mono);font-size:11px;color:var(--fg3);margin-bottom:6px;width:100%;}
-  .tag{background:rgba(28,28,28,0.05);border-radius:6px;padding:2px 8px;color:#1C1C1C;}
-  .tag-dot{display:flex;align-items:center;gap:6px;background:rgba(28,28,28,0.05);border-radius:6px;padding:2px 8px;}
-  .dot{width:6px;height:6px;border-radius:50%;}
-  .count{background:#C6C7F8;color:#1C1C1C;border-radius:80px;padding:1px 8px;font-weight:600;font-size:11px;}
-  .ghost{padding:2px 8px;color:#1C1C1C;}
-</style></head><body>
-<div class="row"><div class="h">Tag</div>
-  <span class="tag">Text</span>
-  <span class="tag-dot"><span class="dot" style="background:#8A8CD9"></span>In Progress</span>
-  <span class="tag-dot"><span class="dot" style="background:#4AA785"></span>Complete</span>
-  <span class="tag-dot"><span class="dot" style="background:#59A8D4"></span>Pending</span>
-  <span class="tag-dot"><span class="dot" style="background:#FFC555"></span>Approved</span>
-  <span class="tag-dot"><span class="dot" style="background:rgba(28,28,28,0.4)"></span>Rejected</span>
-</div>
-<div class="row"><div class="h">Count</div>
-  <span class="count">12</span>
-  <span class="count">99+</span>
-  <span class="count" style="background:#1C1C1C;color:#fff">3</span>
-</div>
-<div class="row"><div class="h">Dot</div>
-  <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#1C1C1C;"></span>
-</div>
-</body></html>
+<!-- @dsCard group="Components" name="Badges & status" subtitle="Badge tone·size·pill · StatusDot · Field · Divider · SectionTitle" viewport="760x420" -->
+<html><head><meta charset="utf-8"><script src="_card.js"></script></head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Stack, Row, Grid, Badge, StatusDot, Field, Divider, SectionTitle } = ui;
+  const tones = ["danger", "success", "warning", "info", "violet", "neutral", "accent", "plain"];
+  return h(Stack, { gap: 20 },
+    labeled(h, ui, "Badge tone (md · sm · pill)",
+      h(Stack, { gap: 8 },
+        h(Row, { gap: 6, wrap: true }, tones.map((t) => h(Badge, { key: t, tone: t }, t))),
+        h(Row, { gap: 6, wrap: true }, tones.map((t) => h(Badge, { key: t, tone: t, size: "sm" }, t))),
+        h(Row, { gap: 6, wrap: true }, tones.map((t) => h(Badge, { key: t, tone: t, pill: true }, t))))),
+    labeled(h, ui, "StatusDot - 색은 상태표에서(데이터 색)",
+      h(Row, { gap: 16 },
+        h(StatusDot, { color: "var(--c-success)" }, "완료"), h(StatusDot, { color: "var(--c-info)" }, "진행 중"),
+        h(StatusDot, { color: "var(--c-danger)", strong: true }, "취소"), h(StatusDot, { color: "var(--c-neutral)" }))),
+    h(Divider, {}),
+    h(SectionTitle, {}, "기본정보 (SectionTitle)"),
+    h(Grid, { cols: 2, gap: 8 }, h(Field, { label: "이름", value: "홍길동" }), h(Field, { label: "이메일", value: "" })));
+});
+</script></body></html>

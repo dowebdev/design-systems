@@ -2,16 +2,19 @@
   "name": "관리자 디자인 Basic",
   "kind": "design-system",
   "category": "관리자",
-  "summary": "여백이 넉넉하고 부드러운 파스텔 톤의 SaaS형 대시보드. 소개용 대시보드, 통계, 고객이 직접 보는 관리 화면에 맞습니다.",
+  "summary": "실제 운영 중인 관리자 화면에서 다듬은 사내 공통 React 요소·토큰 묶음. 부드러운 SnowUI 톤에 표·필터·모달 같은 실무 요소를 갖춰 백오피스, 목록과 표 위주의 관리 화면에 맞습니다.",
   "facts": {
-    "원본": "SnowUI",
+    "원본": "사내 공통 (SnowUI 기반)",
     "아이콘": "Phosphor Icons",
     "폰트": "Pretendard",
-    "기준 폭": "반응형 3단",
-    "모서리": "크게 (카드 20px)",
-    "정보 밀도": "낮음"
+    "기준 폭": "사이드 메뉴 212px + 본문",
+    "모서리": "중간 (버튼 8px, 카드 16px)",
+    "정보 밀도": "중간"
   },
-  "tags": ["대시보드", "SaaS", "파스텔", "라이트·다크"],
-  "cover": "ui_kits/dashboard/index.html",
-  "docs": [{ "file": "SKILL.md", "label": "AI 지침" }]
+  "tags": ["대시보드", "백오피스", "React", "SnowUI", "라이트·다크"],
+  "cover": "preview/components-shell.html",
+  "docs": [
+    { "file": "SKILL.md", "label": "AI 지침" },
+    { "file": "components/README.md", "label": "요소·속성 사용표", "group": "레퍼런스" }
+  ]
 }

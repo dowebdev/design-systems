@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- @dsCard group="Layout" name="Admin shell" subtitle="관리자 틀 - 사이드 메뉴(admin-sidebar·s-nav-item) · 상단바(admin-topbar·admin-crumb) · 본문(admin-content). 앱은 메뉴 내용만 채운다" viewport="1200x640" -->
+<html><head><meta charset="utf-8"><script src="_card.js"></script></head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Icon, Stack, Row, Button, MetricGrid, MetricCard, Card, CardHead, Muted } = ui;
+  const menu = [["squares-four", "대시보드", true], ["users", "회원"], ["list-checks", "목록"], ["chat-circle", "문의"], ["gear", "설정"]];
+  return h(Stack, { radius: "lg", border: "default", overflow: "hidden" },
+    h("div", { className: "admin-shell" },
+      h("aside", { className: "admin-sidebar" },
+        h("div", { className: "s-brand" }, h(Icon, { name: "circle-half", size: 24 }), h("span", { className: "s-brand-name" }, "서비스 관리")),
+        h("nav", { className: "s-section" },
+          h("div", { className: "s-section-label" }, "메뉴"),
+          h(Stack, { as: "ul", listNone: true, m: 0, p: 0, gap: 2 }, menu.map(([icon, label, on]) =>
+            h("li", { key: label }, h("a", { href: "#", className: "s-nav-item" + (on ? " is-active" : "") }, h(Icon, { name: icon, size: 20 }), h("span", {}, label))))))),
+      h(Stack, { as: "main", minW: 0 },
+        h("header", { className: "admin-topbar" },
+          h("div", { className: "admin-topbar-left" }, h("div", { className: "admin-crumb" },
+            h("span", { className: "admin-crumb-muted" }, "관리자"), h("span", { className: "admin-crumb-sep" }, "/"), h("span", { className: "admin-crumb-cur" }, "대시보드"))),
+          h("div", { className: "admin-topbar-right" }, h(Button, { variant: "ghost", size: "sm", icon: "question" }, "도움말"))),
+        h("div", { className: "admin-content" },
+          h(MetricGrid, {}, h(MetricCard, { label: "전체", value: 128, bg: "var(--c-info-bg)" }), h(MetricCard, { label: "진행 중", value: 42, bg: "var(--c-violet-bg)" }), h(MetricCard, { label: "완료", value: 80, bg: "var(--c-success-bg)" }), h(MetricCard, { label: "취소", value: 6, bg: "var(--c-danger-bg)" })),
+          h(Card, {}, h(CardHead, { title: "최근 항목" }), h(Muted, { mt: 8 }, "본문은 admin-content 안에 카드로 쌓는다"))))));
+});
+</script></body></html>

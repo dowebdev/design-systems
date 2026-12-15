@@ -1,94 +1,30 @@
 ---
-name: SnowUI Design System
-description: Calm, modern dashboard / admin design system. Off-white surfaces, near-black ink, soft pastel accents (periwinkle, mint, pale blue). Pretendard for type. Use when building admin/SaaS dashboards, settings, list-and-table-heavy product surfaces, CRM screens, or anything that wants a friendly, professional, low-chrome aesthetic — *not* for marketing pages, brutalist designs, or anything needing strong color or heavy gradients.
+name: 관리자 디자인 시스템 (basic)
+description: 사내 공통 관리자 디자인 시스템. 관리자·백오피스·대시보드·설정·목록과 표 위주 화면을 만들 때 쓴다. 공통 React 요소(Button·Card·Modal·Row·Stack·Text 등)와 토큰으로만 모양을 정하고 화면에서 스타일을 다시 적지 않는다. 마케팅 페이지·강한 색·그라데이션이 필요한 화면에는 쓰지 않는다.
 ---
 
-# Using SnowUI
+# basic 으로 관리자 화면 만들기
 
-SnowUI is a low-contrast, flat, friendly dashboard system. Two modes — light (default) and dark — controlled by `[data-theme="light|dark"]` on `<html>`. **Brand color flips with mode**: pure black `#000000` in light, indigo `#9F9FF8` in dark. Use `--color-brand` (or `rgb(var(--brand))`), never a hard-coded hex, so it tracks the mode. The visual system is built on **alpha-on-black** (and alpha-on-white in dark) — `black/4` active, `/5` hover, `/10` border, `/20` placeholder, `/40` secondary text, `/80` body, `/100` primary — not a separate gray scale.
+## 먼저 읽기
 
-## Setup
+1. `components/README.md` - 요소·속성·토큰 표 (무엇이 있는지)
+2. `preview/*.html` - 요소별 변형 견본 (어떻게 보이는지)
 
-Always import `colors_and_type.css` first — it defines every token. Then import any kit-specific stylesheet (e.g. `ui_kits/dashboard/dashboard.css`).
+## 규칙
 
-```html
-<link rel="stylesheet" href="colors_and_type.css">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-```
+- 화면 코드에 `style` 을 쓰지 않는다. 배치·글자·상자는 `Row`·`Stack`·`Grid`·`Box`·`Text`·`Muted` 의 속성(`gap={8}`·`mt={4}`·`size="sub"`·`tone="muted"`·`p={[12, 16]}`·`radius="md"`…)으로 고른다
+- 값은 토큰 단계만: 간격 2·4·6·8·10·12·16·20·24·28·32·40·48, 글자 h1·h2·h3·body·sub·caption·micro(+medium·strong), 색 tone(default·secondary·muted·danger·success·warning·info·violet·neutral·accent…). 숫자 px·색 코드를 새로 적지 않는다
+- 버튼·입력·배지·카드·모달·표 도구 줄·통계 카드는 해당 요소를 쓴다. 비슷한 모양을 화면에서 새로 만들지 않는다
+- 맞는 요소·속성이 없으면 화면에서 해결하지 말고 원본(`src/components/admin/ui`)에 속성이나 요소를 더한 뒤 `components/README.md` 표에 적는다. 그 화면에만 있는 한 번짜리(애니메이션·SVG)만 화면 옆 CSS 모듈에 두고 값은 토큰을 쓴다
+- 상태·차트처럼 데이터로 정해지는 색만 `color`·`bgColor` 로 넘긴다
+- 강조는 `tone="accent"`·`bg="accent"`·`Badge tone="accent"`·`Tabs accent`. 앱의 브랜드 색은 `--c-accent`·`--c-accent-bg` 두 토큰으로 바꾼다(기본 검정)
+- 다크 모드는 `data-theme="dark"` 만 붙인다. 화면에서 흰색·검정을 바탕이나 글자에 직접 쓰지 않는다(올라온 면 `--bg-elev`, 진한 바탕 위 글자 `--fg-on-brand`)
+- 앱 전용 요소(예: 서비스 고유의 상태 배지)는 앱 폴더에서 공통 요소를 감싸 만든다. 공통 폴더에 앱 데이터·앱 색을 넣지 않는다
 
-Pretendard is self-hosted from `fonts/` (9 weights). It is wired through `--font-sans` / `--font-display`.
+## 틀
 
-## Tokens — quick reference
+관리자 화면은 `.admin-root` 안에 둔다. 셸 `admin-shell`(사이드 메뉴 212px | 본문), 본문 `admin-content`, 표 `s-tbl` 클래스는 `ui.css` 에 있다(견본: `preview/components-shell.html`). 페이지 넘김은 `Pagination`·`PerPageToggle`, 표 머리글 필터는 `ColumnFilter`·`CycleFilter`·`SortHeader` 요소를 쓴다(클래스를 직접 쓰지 않는다). 아이콘은 Phosphor(`Icon name="plus"`). React 19 이상.
 
-```
-THEMED (flip with --data-theme):
-  --brand / --color-brand              #000 light · #9F9FF8 dark
-  --brand-hover / --color-brand-hover  #666 light · #5F5F95 dark
-  --bg1 / --color-bg1                  page bg
-  --bg2 / --color-bg2                  sub bg, sidebar, content well
-  --bg5 / --color-bg5                  secondary bg
-  --color-bg4                          #EDEEFC (Primary/Light tint)
+## 시안·견본을 HTML 로 만들 때
 
-FIXED COLOR STYLES (do NOT flip):
-  --color-purple #C9B3ED   --color-indigo #9F9FF8
-  --color-cyan   #A1E3CB   --color-mint   #95A4FC
-  --color-blue-soft #CBDDFF  --color-green-soft #BAEDBD
-  --color-orange-soft #FFE5A0  --color-red-soft #FFA5A5
-  --color-yellow #F1B44C   --color-hero   #E5ECF6
-
-ALPHA RAMP (the core semantic ramp):
-  black-4   active bg          black-40   secondary text
-  black-5   hover bg            black-70/80  body text
-  black-10  border, divider     black-100  primary text
-  black-20  placeholder, strong border
-
-SYSTEM:  --color-error #EF4444  --color-info #1E40AF  --color-border #E5E7EB
-STATUS:  --status-info/success/pending/warning/error
-
-TYPE:  Pretendard (400/500/600/700). 9 styles via .t-display .t-h1 .t-h1-regular
-       .t-h2 .t-h2-regular .t-body-strong .t-body .t-caption-strong .t-caption
-
-SPACING:  --space-1..12, --space-20  (4 8 12 16 20 24 28 32 40 48 80)
-ICONS:    --icon-16/20/24/28/32/48/80
-RADII:    --radius-sm/md/lg/xl/2xl/full  (4/8/12/16/24/9999)
-EFFECTS:  --blur-20  --blur-40   --shadow-sm  --shadow-lg
-MOTION:   --ease-in-out / --ease-snap   --duration-fast/normal/slow
-```
-
-Status colors: `In Progress` `#8A8CD9`, `Complete` `#4AA785`, `Pending` `#59A8D4`, `Approved` `#FFC555`, `Rejected` muted text. Always pair with a 6px dot.
-
-## Visual rules to follow
-
-- **Flat, not glossy.** No gradients in product. Hover/press use overlays, not new colors.
-- **Border before shadow.** Default 1px `--border-default`; reserve shadows for popovers and overlays only.
-- **Card = radius 16–20, padding 24, background F7F9FB on white page**, or white-on-color when sitting on a colored hero.
-- **Type weights are 400 and 600 only.** No 500. No italics in product chrome.
-- **Numbers tabular, signs explicit.** `+11.01%` `−0.03%` with up/down chevron icons.
-- **Avatars are circles** (radius 80) with optional 1.5px white inner border when stacked.
-- **Icons are Phosphor regular** at 16/20/24 px. Never use emoji as icons in product.
-- **Page padding = 28; card gutter = 28.** App shell = `Sidebar 212 | Main flex | Right rail 280` with a 68px top bar.
-
-## Voice
-
-Terse, neutral, sentence-case for body and Title Case for section headers. No exclamation marks. Time is relative when fresh ("Just now", "59 minutes ago") then absolute ("Feb 2, 2026").
-
-## Tailwind
-
-- v3 config at `tailwind.config.js` (uses `rgb(var(--brand) / <alpha-value>)` so `bg-brand/40` works).
-- v4 `@theme` shim at `tailwind.v4.css`.
-
-The alpha pattern (`bg-black/5`, `text-black/40`, etc.) is core — use it instead of inventing gray tokens.
-
-## Don'ts
-
-- Don't sprinkle the pastel data palette into UI chrome; it's for chart fills, dots, and chips.
-- Don't add the pale steel-blue (`#E5ECF6` / `--color-hero`) as a body background; it's a *hero KPI* fill.
-- Don't change the type family. Italics aren't used in product chrome.
-- Don't reach for hard hex codes for brand — use `var(--color-brand)` so dark mode tracks.
-- Default to `--color-bg2` panel surface or 1px hairline borders before you reach for `box-shadow`. Reserve shadows for popovers and overlays.
-
-## Reference UI
-
-`ui_kits/dashboard/index.html` is a clickable hi-fi recreation: Default dashboard, eCommerce, and Order List. Use its components as the canonical pattern for shells, KPI cards, charts, tables, the right-rail notifications panel, and the order list.
-
-When recreating other surfaces (settings, profile, blog, social — these exist in the source Figma), keep the same shell + tokens; the visual language is consistent across all of them.
+`preview/_card.js` 를 불러오면 글꼴·토큰·요소 모양·React·`window.BasicUI` 가 준비된다. `card(({ h, ui }) => h(ui.Button, { variant: "primary" }, "저장"))` 처럼 요소로만 그린다.

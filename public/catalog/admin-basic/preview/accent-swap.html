@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Accent swap" subtitle="강조색 토큰 두 개(--c-accent·--c-accent-bg)만 바꾸면 강조가 모두 따라 바뀐다 - 기본 검정 / 예: 민트" viewport="900x360" -->
+<html><head><meta charset="utf-8"><script src="_card.js"></script>
+<!-- 앱 토큰 파일이 하는 일과 같다: 강조색 두 값만 덮는다 -->
+<style>.accent-mint { --c-accent: #37AC96; --c-accent-bg: #EBF7F4; }</style>
+</head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Grid, Stack, Row, Box, Text, Badge, Tabs, ProgressBar, Card } = ui;
+  const sample = (title, cls) => h(Box, { className: cls },
+    h(Card, {}, h(Stack, { gap: 12 },
+      h(Text, { size: "h3" }, title),
+      h(Tabs, { variant: "chip", accent: true, items: [{ key: "a", label: "선택" }, { key: "b", label: "다른 탭" }], value: "a", onChange: () => {} }),
+      h(Row, { gap: 8 }, h(Badge, { tone: "accent" }, "강조 배지"), h(Badge, { tone: "accent", pill: true }, "pill")),
+      h(Row, { gap: 8, align: "center" }, h(Box, { px: 8, py: 4, radius: "sm", bg: "accent-solid" }, h(Text, { tone: "on-brand", weight: "strong" }, "1")), h(Text, { tone: "accent", weight: "medium" }, "강조 글자")),
+      h(ProgressBar, { value: 64, fill: "accent-solid" }))));
+  return h(Grid, { cols: 2, gap: 16 }, sample("기본 (중립 검정)", undefined), sample("--c-accent = 민트", "accent-mint"));
+});
+</script></body></html>

@@ -1,0 +1,198 @@
+/* 생성됨 - 원본은 사내 관리자 프로젝트의 src/components/admin/ui. 여기를 고치지 말고 원본을 고친 뒤 다시 생성한다 */
+/* 관리자 공통 디자인 토큰 - 사내 basic 디자인 시스템의 원본.
+   색·글꼴·간격·둥글기 값은 여기서만 정한다. 앱 전용 색(분류·상태 등)은 앱 토큰 파일에서 더한다
+   표·쓰는 법: 같은 폴더 README.md */
+
+/* ─── 의미 색 - 계열마다 글자색 1 + 연한 배경 1. -line 은 글자색에서 만든 테두리 ───
+   :root 에 둬서 관리자 밖 화면(마이페이지 등)도 읽는다. 이름은 --c- 로 시작해 Tailwind 와 겹치지 않는다 */
+:root {
+  --c-danger: #EF4444;   --c-danger-bg: #FEF2F2;
+  --c-success: #4AA785;  --c-success-bg: #E5F6EF;
+  --c-warning: #C2570C;  --c-warning-bg: #FFF7ED;
+  --c-info: #3B82F6;     --c-info-bg: #EFF6FF;
+  --c-violet: #8B5CF6;   --c-violet-bg: #F4F1FB;
+  --c-neutral: #667085;  --c-neutral-bg: #F2F4F7;
+  --c-white: #FFFFFF;
+  /* 페이지 넘김 현재 쪽 */
+  --c-indigo: #5B5BD6;
+  /* 이름표 기본 바탕(Badge tone="plain") */
+  --c-plain-bg: #E5ECF6;
+
+  /* 강조색 - 앱마다 이 두 값만 바꾸면 강조 글자·바탕·테두리가 따라 바뀐다. 기본은 중립 검정 */
+  --c-accent: #000000;   --c-accent-bg: #F2F4F7;
+
+  --c-danger-line: color-mix(in srgb, var(--c-danger) 30%, white);
+  --c-success-line: color-mix(in srgb, var(--c-success) 30%, white);
+  --c-warning-line: color-mix(in srgb, var(--c-warning) 30%, white);
+  --c-info-line: color-mix(in srgb, var(--c-info) 30%, white);
+  --c-accent-line: color-mix(in srgb, var(--c-accent) 30%, white);
+
+  /* 차트·별점 */
+  --c-chart-1: #334155;
+  --c-chart-2: #64748B;
+  --c-chart-3: #94A3B8;
+  --c-chart-4: #CBD5E1;
+  --c-chart-line: #E2E8F0;
+  --c-chart-tip: #1E293B;
+  --c-chart-accent: #95A4FC;
+  --c-star: #F5B301;
+}
+
+.admin-root {
+  /* ─── 중립 색 (SnowUI) ─── */
+  --black-4: rgba(0,0,0,0.04);
+  --black-5: rgba(0,0,0,0.05);
+  --black-10: rgba(0,0,0,0.10);
+  --black-20: rgba(0,0,0,0.20);
+  --black-40: rgba(0,0,0,0.40);
+  --black-70: rgba(0,0,0,0.70);
+  --black-80: rgba(0,0,0,0.80);
+  --white-20: rgba(255,255,255,0.20);
+
+  --color-brand: #000000;
+  --color-brand-hover: #666666;
+  --color-bg4: #EDEEFC;
+
+  --bg-page: #FFFFFF;
+  --bg-canvas: #F9F9FA;
+  --bg-panel: #F9F9FA;
+  --bg-hover: var(--black-5);
+  --bg-active: var(--black-4);
+  --bg-elev: #FFFFFF;              /* 바탕 위에 한 겹 올라온 면(고른 알약 탭) */
+  --bg-scrim: var(--black-40);     /* 모달 뒤 가림막 */
+  --bg-scrim-strong: var(--black-70); /* 사진 위 버튼·글자 바탕 */
+  --card-lift: transparent;        /* 통계 카드 바탕 위에 얹는 밝기(다크 모드에서만) */
+
+  /* ─── 입력·버튼 높이 - 버튼·입력칸·선택칸이 같은 단계면 같은 높이 ─── */
+  --h-xs: 20px;    /* 아주 작은 버튼 */
+  --h-cell: 30px;  /* 표 칸 안 선택칸·모바일 필터 알약 */
+  --h-sm: 32px;
+  --h-md: 36px;
+  --h-lg: 40px;
+
+  --fg1: #000000;
+  --fg2: var(--black-80);
+  --fg3: var(--black-40);
+  --fg-disabled: var(--black-20);
+  --fg-on-brand: var(--c-white);
+
+  --border-subtle: var(--black-5);
+  --border-default: var(--black-10);
+  --border-strong: var(--black-40);
+
+  /* ─── 글꼴 단계 - font: var(--t-…) ─── */
+  --font-sans: "Pretendard", "Wanted Sans Variable", -apple-system, system-ui, sans-serif;
+  --t-h1: 600 24px/32px var(--font-sans);              /* 큰 숫자·페이지 제목 */
+  --t-h2: 600 18px/28px var(--font-sans);
+  --t-h3: 600 16px/24px var(--font-sans);              /* 카드·모달 제목 */
+  --t-body: 400 14px/20px var(--font-sans);
+  --t-body-medium: 500 14px/20px var(--font-sans);
+  --t-body-strong: 600 14px/20px var(--font-sans);
+  --t-sub: 400 13px/18px var(--font-sans);             /* 표·보조 */
+  --t-sub-medium: 500 13px/18px var(--font-sans);
+  --t-sub-strong: 600 13px/18px var(--font-sans);
+  --t-caption: 400 12px/18px var(--font-sans);
+  --t-caption-medium: 500 12px/18px var(--font-sans);
+  --t-caption-strong: 600 12px/18px var(--font-sans);
+  --t-micro: 400 11px/16px var(--font-sans);           /* 배지·작은 글씨 */
+  --t-micro-medium: 500 11px/16px var(--font-sans);
+  --t-micro-strong: 600 11px/16px var(--font-sans);
+
+  /* 글자 크기만 바꿀 때 */
+  --fs-11: 11px; --fs-12: 12px; --fs-13: 13px; --fs-14: 14px;
+  --fs-16: 16px; --fs-18: 18px; --fs-20: 20px; --fs-24: 24px;
+
+  /* 아이콘 크기 */
+  --icon-12: 12px; --icon-14: 14px; --icon-16: 16px;
+  --icon-20: 20px; --icon-24: 24px; --icon-40: 40px;
+
+  /* ─── 간격 - 이름의 숫자가 px ─── */
+  --s-2: 2px;   --s-4: 4px;   --s-6: 6px;   --s-8: 8px;
+  --s-10: 10px; --s-12: 12px; --s-16: 16px; --s-20: 20px;
+  --s-24: 24px; --s-28: 28px; --s-32: 32px; --s-40: 40px; --s-48: 48px;
+
+  /* ─── 둥글기 ─── */
+  --radius-sm: 4px;      /* 배지·막대 */
+  --radius-md: 8px;      /* 버튼·입력 */
+  --radius-lg: 12px;     /* 작은 카드 */
+  --radius-xl: 16px;     /* 카드·모달 */
+  --radius-full: 9999px; /* 알약·원 */
+
+  /* ─── 그림자 - 떠 있는 것만. 테두리 대신 쓰는 안쪽 1px 은 ring ─── */
+  --shadow-sm: 0 4px 12px var(--black-10);  /* 토스트 */
+  --shadow-md: 0 4px 16px var(--black-10);  /* 팝오버 */
+  --shadow-lg: 0 4px 24px var(--black-20);  /* 떠 있는 메뉴 */
+
+  /* ─── 줄 높이 - 글꼴 단계 밖에서 줄 높이만 바꿀 때 ─── */
+  --lh-snug: 1.4;  /* 두 줄 이름·메일 */
+
+  /* ─── 움직임 ─── */
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+  color: var(--fg1);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── 다크 모드 - <html data-theme="dark"> 또는 .admin-root 에 data-theme="dark" ───
+   색 토큰만 바꾼다. 요소 모양(ui.css)은 그대로 이 토큰을 읽는다.
+   강조색: 앱이 --c-accent 를 바꿨다면 다크용 --c-accent-dark·--c-accent-bg-dark 도 앱 토큰에 둔다(없으면 흰색) */
+[data-theme="dark"] .admin-root,
+.admin-root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --c-danger: #F87171;   --c-danger-bg: rgba(239,68,68,0.16);
+  --c-success: #5FC79E;  --c-success-bg: rgba(74,167,133,0.18);
+  --c-warning: #F59E0B;  --c-warning-bg: rgba(245,158,11,0.16);
+  --c-info: #60A5FA;     --c-info-bg: rgba(59,130,246,0.18);
+  --c-violet: #A78BFA;   --c-violet-bg: rgba(139,92,246,0.18);
+  --c-neutral: #98A2B3;  --c-neutral-bg: rgba(255,255,255,0.08);
+  --c-indigo: #9F9FF8;
+  --c-plain-bg: rgba(229,236,246,0.12);
+  --c-accent: var(--c-accent-dark, #FFFFFF);
+  --c-accent-bg: var(--c-accent-bg-dark, rgba(255,255,255,0.08));
+
+  --c-danger-line: color-mix(in srgb, var(--c-danger) 40%, #1C1C1C);
+  --c-success-line: color-mix(in srgb, var(--c-success) 40%, #1C1C1C);
+  --c-warning-line: color-mix(in srgb, var(--c-warning) 40%, #1C1C1C);
+  --c-info-line: color-mix(in srgb, var(--c-info) 40%, #1C1C1C);
+  --c-accent-line: color-mix(in srgb, var(--c-accent) 40%, #1C1C1C);
+
+  --c-chart-1: #CBD5E1;
+  --c-chart-2: #94A3B8;
+  --c-chart-3: #64748B;
+  --c-chart-4: #475569;
+  --c-chart-line: #334155;
+
+  /* 투명도 단계를 흰색으로 뒤집어 '조금 진하게·조금 흐리게' 가 그대로 통한다 */
+  --black-4: rgba(255,255,255,0.04);
+  --black-5: rgba(255,255,255,0.05);
+  --black-10: rgba(255,255,255,0.10);
+  --black-20: rgba(255,255,255,0.20);
+  --black-40: rgba(255,255,255,0.40);
+  --black-70: rgba(255,255,255,0.70);
+  --black-80: rgba(255,255,255,0.80);
+  --white-20: rgba(0,0,0,0.20);
+
+  --color-brand: #FFFFFF;
+  --color-brand-hover: #CCCCCC;
+  --color-bg4: rgba(159,159,248,0.16);
+
+  --bg-page: #1C1C1C;
+  --bg-canvas: #232325;
+  --bg-panel: rgba(255,255,255,0.05);
+  --bg-elev: #2A2A2C;
+  --bg-scrim: rgba(0,0,0,0.60);
+  --bg-scrim-strong: rgba(0,0,0,0.70);
+  --card-lift: rgba(255,255,255,0.07);
+
+  --fg1: #FFFFFF;
+  --fg-on-brand: #1C1C1C;
+
+  --shadow-sm: 0 4px 12px rgba(0,0,0,0.50);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.50);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,0.60);
+}

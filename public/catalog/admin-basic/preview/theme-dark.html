@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- @dsCard group="Foundations" name="Dark mode" subtitle="data-theme=&quot;dark&quot; 하나로 색 토큰만 바뀐다 - 요소·속성은 그대로" viewport="960x720" -->
+<html data-theme="dark"><head><meta charset="utf-8"><script src="_card.js"></script></head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Stack, Row, Grid, Card, CardHead, Button, IconButton, Badge, StatusDot, Tabs, Input, Select, Checkbox, Toggle, Callout, MetricGrid, MetricCard, Muted, Text, ProgressBar } = ui;
+  return h(Stack, { gap: 20 },
+    h(MetricGrid, {},
+      h(MetricCard, { label: "전체", value: 128, bg: "var(--bg-panel)" }),
+      h(MetricCard, { label: "진행 중", value: 42, bg: "var(--c-info-bg)" }),
+      h(MetricCard, { label: "완료", value: 80, bg: "var(--c-success-bg)" }),
+      h(MetricCard, { label: "취소", value: 6, bg: "var(--c-danger-bg)" })),
+    h(Card, {},
+      h(CardHead, { title: "설정" }, h(Button, { size: "sm", variant: "primary", icon: "check" }, "저장")),
+      h(Stack, { gap: 16, mt: 12 },
+        h(Tabs, { variant: "pill", value: "a", onChange: () => {}, items: [{ key: "a", label: "기본" }, { key: "b", label: "알림" }, { key: "c", label: "권한" }] }),
+        h(Grid, { cols: 2, gap: 12 }, h(Input, { placeholder: "이름" }), h(Select, {}, h("option", {}, "전체"))),
+        h(Row, { gap: 16, align: "center" }, h(Row, { as: "label", gap: 6, align: "center" }, h(Checkbox, { checked: true, onChange: () => {} }), h(Text, { size: "sub" }, "선택")), h(Toggle, { checked: true, label: "켜짐" }), h(Toggle, { checked: false, label: "꺼짐" })),
+        h(Row, { gap: 8, wrap: true },
+          ["danger", "success", "warning", "info", "violet", "neutral", "accent", "plain"].map((t) => h(Badge, { key: t, tone: t, size: "sm" }, t))),
+        h(Row, { gap: 16 }, h(StatusDot, { color: "var(--c-success)" }, "완료"), h(StatusDot, { color: "var(--c-danger)" }, "취소"), h(Muted, {}, "보조 글자")),
+        h(ProgressBar, { value: 64, fill: "accent-solid" }),
+        h(Callout, { tone: "info", icon: "info" }, "다크 모드에서도 요소는 같은 속성을 씁니다."),
+        h(Row, { gap: 8 }, h(Button, { variant: "outline" }, "취소"), h(Button, { variant: "ghost", tone: "danger", icon: "trash" }, "삭제"), h(IconButton, { icon: "gear" }), h(Text, { tone: "secondary" }, "secondary 글자")))));
+});
+</script></body></html>

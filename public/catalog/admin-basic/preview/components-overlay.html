@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Modal" subtitle="Modal - title · footer · 닫기(ESC·바깥·X) · unsaved 확인" viewport="760x520" -->
+<html><head><meta charset="utf-8"><script src="_card.js"></script></head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Modal, Button, FormField, Input, Muted, Stack } = ui;
+  return h(Modal, {
+    title: "항목 수정", width: 480, onClose: () => {},
+    footer: h(React.Fragment, {}, h(Button, { variant: "outline" }, "취소"), h(Button, { variant: "primary" }, "저장")),
+  }, h(Stack, { gap: 16 },
+    h(FormField, { label: "제목" }, h(Input, { defaultValue: "12월 공지" })),
+    h(Muted, {}, "저장하지 않은 변경이 있으면 unsaved 로 닫기 전에 묻습니다.")));
+});
+</script></body></html>

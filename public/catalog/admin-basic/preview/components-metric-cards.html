@@ -1,20 +1,27 @@
 <!doctype html>
-<!-- @dsCard group="Components" name="Metric Cards" subtitle="Hero KPI cards on pale steel-blue" viewport="960x160" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body{margin:0;padding:24px;background:var(--bg-page);font-family:var(--font-sans);color:var(--fg1);}
-  .row{display:flex;gap:24px;align-items:center;}
-  .stat{flex:1;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;}
-  .label{font-size:14px;font-weight:600;color:var(--card-fg);}
-  .num{font-size:24px;font-weight:600;color:var(--card-fg);display:flex;align-items:baseline;justify-content:space-between;}
-  .delta{font-size:12px;font-weight:400;color:var(--card-fg-sub);}
-  .delta.down{color:var(--card-fg-muted);}
-  .up::after{content:' ↗';}
-  .down::after{content:' ↘';}
-</style></head><body>
-<div class="row">
-  <div class="stat" style="background:var(--card-bg-a)"><div class="label">Views</div><div class="num">7,265<span class="delta up">+11.01%</span></div></div>
-  <div class="stat" style="background:var(--card-bg-b)"><div class="label">Visits</div><div class="num">3,671<span class="delta down">−0.03%</span></div></div>
-  <div class="stat" style="background:var(--card-bg-a)"><div class="label">New Users</div><div class="num">256<span class="delta up">+15.03%</span></div></div>
-  <div class="stat" style="background:var(--card-bg-b)"><div class="label">Active Users</div><div class="num">2,318<span class="delta up">+6.08%</span></div></div>
-</div>
-</body></html>
+<!-- @dsCard group="Components" name="Metric cards" subtitle="MetricGrid + MetricCard(누르는 필터) · StatCard" viewport="960x340" -->
+<html><head><meta charset="utf-8"><script src="_card.js"></script></head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Stack, Grid, MetricGrid, MetricCard, StatCard } = ui;
+  const App = () => {
+    const [cur, setCur] = React.useState("all");
+    const f = (value) => ({ value, current: cur, onChange: setCur });
+    return h(Stack, { gap: 20 },
+      labeled(h, ui, "MetricCard - filter 를 주면 누르는 카드(다시 누르면 해제). 바탕 bg 는 데이터 색",
+        h(MetricGrid, {},
+          h(MetricCard, { label: "전체", value: 308, bg: "var(--bg-panel)", filter: f("all") }),
+          h(MetricCard, { label: "대기", value: 41, sub: "+3", bg: "var(--c-info-bg)", filter: f("wait") }),
+          h(MetricCard, { label: "완료", value: 122, bg: "var(--c-success-bg)", filter: f("done") }),
+          h(MetricCard, { label: "취소", value: 9, bg: "var(--c-danger-bg)" }))),
+      labeled(h, ui, "StatCard - 작은 숫자 카드, unit·pink·filter",
+        h(Grid, { cols: 4, gap: 12 },
+          h(StatCard, { label: "연결", value: 96 }),
+          h(StatCard, { label: "미연결", value: 26, pink: true }),
+          h(StatCard, { label: "누르는 카드", value: 12, unit: "건", filter: f("x") }),
+          h(StatCard, { label: "비활성", value: 0, disabled: true }))));
+  };
+  return h(App);
+});
+</script></body></html>

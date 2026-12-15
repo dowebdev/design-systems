@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Drawer" subtitle="Drawer - 오른쪽 서랍 · title · tabs · footer · 바깥 누르면 닫힘(data-keep-overlay 는 예외)" viewport="960x560" -->
+<html><head><meta charset="utf-8"><script src="_card.js"></script></head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Drawer, Button, Field, Stack, Muted, Badge } = ui;
+  return h(Drawer, {
+    title: "홍길동", width: 420, onClose: () => {},
+    titleExtra: h(Badge, { tone: "accent", size: "sm" }, "진행 중"),
+    footer: h(React.Fragment, {}, h(Button, { variant: "outline" }, "닫기"), h(Button, { variant: "primary" }, "저장")),
+  }, h(Stack, { gap: 16 },
+    h(Field, { label: "연락처" }, "010-0000-0000"),
+    h(Field, { label: "등록일" }, "2026.12.14"),
+    h(Muted, {}, "옆에 떠 있는 패널처럼 눌러도 서랍을 닫지 않을 곳에는 data-keep-overlay 를 붙입니다.")));
+});
+</script></body></html>

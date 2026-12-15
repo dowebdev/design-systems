@@ -1,35 +1,35 @@
 <!doctype html>
-<!-- @dsCard group="Components" name="Buttons" subtitle="Primary / secondary / outline / ghost" viewport="720x220" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body{margin:0;padding:24px;background:var(--bg-page);}
-  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;}
-  .h{font-family:var(--font-mono);font-size:11px;color:var(--fg3);margin-bottom:6px;}
-  button{font-family:var(--font-sans);font-size:14px;line-height:20px;border-radius:8px;padding:4px 12px;border:0;cursor:pointer;}
-  .b-primary{background:#1C1C1C;color:#fff;}
-  .b-secondary{background:#E5ECF6;color:#1C1C1C;}
-  .b-outline{background:transparent;color:#1C1C1C;box-shadow:inset 0 0 0 1px rgba(28,28,28,0.2);}
-  .b-ghost{background:transparent;color:#1C1C1C;}
-  .b-primary:hover{background:linear-gradient(rgba(255,255,255,0.2),rgba(255,255,255,0.2)),#1C1C1C;}
-</style></head><body>
-<div class="h">Primary · Secondary · Outline · Ghost — small / medium / large</div>
-<div class="row">
-  <button class="b-primary" style="font-size:12px;padding:2px 8px">Button</button>
-  <button class="b-primary">Button</button>
-  <button class="b-primary" style="font-size:14px;padding:8px 16px">Button</button>
-</div>
-<div class="row">
-  <button class="b-secondary" style="font-size:12px;padding:2px 8px">Button</button>
-  <button class="b-secondary">Button</button>
-  <button class="b-secondary" style="font-size:14px;padding:8px 16px">Button</button>
-</div>
-<div class="row">
-  <button class="b-outline" style="font-size:12px;padding:2px 8px">Button</button>
-  <button class="b-outline">Button</button>
-  <button class="b-outline" style="font-size:14px;padding:8px 16px">Button</button>
-</div>
-<div class="row">
-  <button class="b-ghost" style="font-size:12px;padding:2px 8px">Button</button>
-  <button class="b-ghost">Button</button>
-  <button class="b-ghost" style="font-size:14px;padding:8px 16px">Button</button>
-</div>
-</body></html>
+<!-- @dsCard group="Components" name="Buttons" subtitle="Button variant × size · 상태 · IconButton · FileButton · Toggle · Icon 크기" viewport="760x600" -->
+<html><head><meta charset="utf-8"><script src="_card.js"></script></head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Stack, Row, Button, IconButton, Icon, FileButton, Toggle } = ui;
+  const variants = ["primary", "outline", "ghost", "danger", "plain"];
+  const sizes = ["xs", "sm", "md", "lg"];
+  return h(Stack, { gap: 20 },
+    labeled(h, ui, "variant × size (xs 20 · sm 32 · md 36 · lg 40 - 입력칸·선택칸과 같은 높이)",
+      h(Stack, { gap: 8 }, variants.map((v) => h(Row, { key: v, gap: 8, align: "center" },
+        sizes.map((s) => h(Button, { key: s, variant: v, size: s }, v + " " + s)))))),
+    labeled(h, ui, "앞 아이콘 · 불러오는 중 · 누를 수 없음 · 글자색 tone",
+      h(Row, { gap: 8, align: "center", wrap: true },
+        h(Button, { variant: "primary", icon: "plus" }, "항목 추가"),
+        h(Button, { variant: "outline", loading: true }, "저장 중"),
+        h(Button, { variant: "outline", disabled: true }, "비활성"),
+        h(Button, { variant: "ghost", tone: "danger", icon: "trash" }, "삭제"),
+        h(Button, { variant: "ghost", tone: "muted" }, "취소"))),
+    labeled(h, ui, "IconButton size xs·sm·md·lg·xl · tone · dashed",
+      h(Row, { gap: 8, align: "center" },
+        ["xs", "sm", "md", "lg", "xl"].map((s) => h(IconButton, { key: s, icon: "pencil-simple", size: s, title: s })),
+        h(IconButton, { icon: "trash", tone: "danger" }), h(IconButton, { icon: "check", tone: "success" }),
+        h(IconButton, { icon: "gear", tone: "muted", dashed: true, size: "lg" }))),
+    labeled(h, ui, "Icon size 12·14·16·20·24·40 · tone · spin",
+      h(Row, { gap: 12, align: "center" },
+        [12, 14, 16, 20, 24, 40].map((n) => h(Icon, { key: n, name: "star", size: n })),
+        h(Icon, { name: "warning", size: 20, color: "var(--c-warning)" }), h(Icon, { name: "spinner", size: 20, spin: true }))),
+    labeled(h, ui, "FileButton · Toggle",
+      h(Row, { gap: 12, align: "center" },
+        h(FileButton, { icon: "upload-simple" }, "파일 고르기"),
+        h(Toggle, { checked: true, label: "켜짐" }), h(Toggle, { checked: false, label: "꺼짐" }))));
+});
+</script></body></html>

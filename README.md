@@ -1,15 +1,108 @@
 # design-systems
 
-여러 유형의 디자인 시스템을 모아 미리보기·토큰·가이드를 보여 주는 정적 사이트입니다.
+디자인 시스템과 SDK를 유형별로 쌓아 두고 미리보기·토큰·가이드를 보여 주는 정적 카탈로그 사이트입니다.
 
 ## 실행
 
 ```sh
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # dist/ 에 정적 파일 생성
+npm run build    # dist/ 에 정적 파일 생성. 항목 규칙에 어긋나면 여기서 실패합니다
 ```
 
-## 기술
+## 항목 추가하기
 
-- Astro (정적 빌드)
+항목 하나는 폴더 하나입니다. `public/catalog/<slug>/` 폴더를 만들고 아래 파일을 넣으면 페이지가 생깁니다. 다른 코드는 고치지 않습니다.
+
+| 파일 | 필수 | 무엇이 되나 |
+|---|---|---|
+| `entry.json` | 필수 | 카드, 검색, 비교표, 메뉴에 쓰이는 메타 정보 |
+| `README.md` | 필수 | `개요` 페이지 본문 |
+| `_ds_manifest.json` | 선택 | `cards` → 미리보기 페이지, `tokens` → `토큰` 페이지, `themes` → 미리보기 테마 전환 |
+| 그 밖의 `.md` | 선택 | `entry.json` 의 `docs` 에 적은 것만 문서 페이지가 됨 |
+
+폴더 이름(`<slug>`)이 주소가 됩니다: `/<kind>/<slug>/`. 영문 소문자, 숫자, 하이픈만 씁니다.
+
+규칙에 어긋나면(필수 파일 누락, 없는 종류, 주소 겹침 등) `npm run build` 가 어느 항목의 무엇이 문제인지 알려 주며 실패합니다.
+
+### entry.json
+
+```json
+{
+  "name": "관리자 디자인 Basic",
+  "kind": "design-system",
+  "category": "관리자",
+  "summary": "한두 문장 소개. 카드와 비교표의 '언제 쓰나'에 나옵니다.",
+  "facts": { "원본": "SnowUI", "폰트": "Pretendard" },
+  "tags": ["대시보드", "SaaS"],
+  "cover": "ui_kits/dashboard/index.html",
+  "docs": [{ "file": "SKILL.md", "label": "AI 지침", "group": "문서" }]
+}
+```
+
+| 키 | 필수 | 설명 |
+|---|---|---|
+| `name` | 필수 | 화면에 보이는 이름 |
+| `kind` | 필수 | 종류. `src/catalog.config.ts` 의 `KINDS` 키 중 하나 (`design-system`, `sdk`) |
+| `category` | 필수 | 종류 안의 분류. 자유 문자열이며 같은 값끼리 묶이고 비교표가 만들어짐 |
+| `summary` | 필수 | 한두 문장 소개 |
+| `facts` | 선택 | 이름-값 쌍. 개요 상단과 비교표에 나옴. 같은 분류끼리 같은 이름을 쓰면 비교가 맞춰짐 |
+| `tags` | 선택 | 검색과 카드에 쓰이는 태그 |
+| `cover` | 선택 | 카드 표지. 폴더 안의 이미지(16:10 권장) 또는 `.html`(실제 화면을 축소해 보여 줌, 무거운 화면이면 이미지를 권장). 없으면 토큰 색 띠, 그것도 없으면 종류 이름 |
+| `docs` | 선택 | 문서 페이지 목록. `file` 은 폴더 안의 `.md`(`README.md` 제외), `label` 은 메뉴 이름, `group` 은 메뉴 묶음(기본 `문서`) |
+
+### Markdown 작성
+
+- 맨 앞의 `# 제목` 은 화면에 나오지 않습니다. 페이지 제목은 `entry.json` 의 `name`(개요)과 `docs[].label` 이 됩니다.
+- `##` 제목이 우측 목차가 됩니다.
+- 상대 링크(`[API](docs/api.md)`)는 항목 폴더의 원본 파일로 연결됩니다.
+
+### _ds_manifest.json
+
+| 키 | 설명 |
+|---|---|
+| `cards[]` | `path`(폴더 안의 HTML), `group`, `name` 필수. `subtitle`, `viewport`(`"720x220"` 꼴) 선택. 폭이 1200 이상이면 화면 전체 예제로 보고 축소해서 보여 줌 |
+| `tokens[]` | `name`, `value`, `kind`(`color`·`font`·`spacing`·`radius`·`shadow`·그 밖) |
+| `themes[]` | `label`, `selector`. `selector` 는 `[data-theme="dark"]` 꼴이어야 하며, 미리보기 문서의 `<html>` 에 그 속성을 붙여 전환함 |
+
+### 종류별 예
+
+디자인 시스템은 `_ds_manifest.json` 과 `preview/*.html` 이 중심입니다.
+
+SDK처럼 미리보기가 없는 항목은 문서만으로 구성합니다.
+
+```
+public/catalog/pay-sdk/
+  entry.json     kind: "sdk", docs: 설치·API·변경 이력
+  README.md
+  docs/install.md
+  docs/api.md
+```
+
+```json
+"docs": [
+  { "file": "docs/install.md", "label": "설치", "group": "시작하기" },
+  { "file": "docs/api.md", "label": "API", "group": "레퍼런스" }
+]
+```
+
+### 메뉴 묶음
+
+좌측 메뉴는 `시작하기 → 파운데이션 → 컴포넌트 → 화면 예제 → 레퍼런스 → 문서` 순서로 묶입니다. `docs[].group` 에 이 이름을 쓰면 해당 묶음에 들어가고, 새 이름을 쓰면 맨 뒤에 새 묶음이 생깁니다.
+
+manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 따라 메뉴에 배치됩니다. 목록에 없는 group 은 이름 그대로 `화면 예제`에 들어갑니다.
+
+### 새 종류 추가
+
+`src/catalog.config.ts` 의 `KINDS` 에 한 줄을 추가하면 탭, 목록 페이지(`/<kind>/`), 주소가 함께 생깁니다. 키는 주소의 첫 마디가 되므로 `catalog`, `compare`, `404`, `_astro` 는 쓸 수 없습니다.
+
+## 구조
+
+```
+public/catalog/<slug>/     항목 폴더 (그대로 정적 파일로도 제공됨)
+src/catalog.config.ts      종류, 메뉴 묶음, 이름표
+src/content.config.ts      entry.json · _ds_manifest.json 규칙 (zod)
+src/lib/catalog.ts         항목 폴더 → 페이지 목록
+src/components/            목록, 카드, 미리보기
+src/pages/                 /, /<kind>/, /<kind>/<slug>/..., /compare/
+```

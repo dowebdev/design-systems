@@ -24,7 +24,7 @@ const nav = [
     <a class="brand" href={url('/')} aria-label={SITE.name}>
       <!-- 우리기획 로고(시그니처 빨강 #C93617). 원본 492×95 -->
       <img class="logo" src={url('/brand/woori-logo.png')} alt="" width="492" height="95" />
-      <span class="brand-text">디자인 시스템</span>
+      <span class="brand-text">Design Systems</span>
     </a>
     <nav class="main-nav" aria-label="주요 메뉴">
       {nav.map((n) => <a href={url(n.href)} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
@@ -68,9 +68,9 @@ const nav = [
   .ds-header { z-index: 10; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); color: var(--ink); font: 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
   .ds-header[data-sticky] { position: sticky; top: 0; }
   .bar { box-sizing: border-box; height: var(--header-h); max-width: var(--container, 1120px); margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 8px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; margin-right: 12px; white-space: nowrap; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; margin-right: 12px; white-space: nowrap; }
   .logo { display: block; height: 16px; width: auto; }
-  .brand-text { padding-left: 10px; border-left: 1px solid var(--rule); line-height: 1.2; font-weight: 600; font-size: 15px; }
+  .brand-text { line-height: 1.2; }
   .main-nav { display: flex; gap: 2px; }
   .main-nav a { white-space: nowrap; padding: 6px 10px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 14px; }
   .main-nav a:hover { color: var(--ink); }

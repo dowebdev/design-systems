@@ -102,8 +102,9 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 
 - 원본 코드는 `src/vendor/ui-pattern-atlas/` 에 그대로 두고 고치지 않습니다. 원본 커밋과 라이선스는 그 폴더의 `UPSTREAM.md`, `LICENSE` 에 있습니다.
 - 원본을 최신으로 다시 가져오기: `npm run sync:atlas` (특정 버전은 `npm run sync:atlas -- --ref <태그|브랜치>`). 가져온 뒤 `npm run build` 로 확인합니다.
-- 사이트에 붙이는 코드는 `src/ui-pattern/` 에 있습니다. `AtlasApp.tsx`(원본 앱을 `/ui-pattern` 아래에서 실행), `AtlasLayout.tsx`(원본 바깥 틀에서 언어 전환을 빼고 출처 표기를 더한 것), `paths.ts`(HTML 을 만들 주소 목록).
-- `src/pages/ui-pattern/[...path].astro` 가 주소마다 HTML 을 만들어 정적 호스팅에서 새로고침해도 열립니다. 원본에 흐름 가이드가 새로 생기면 `paths.ts` 의 `GUIDE_PATHS` 에도 더합니다.
+- 사이트에 붙이는 코드는 `src/ui-pattern/` 에 있습니다. `AtlasApp.tsx`(원본 앱을 `/ui-pattern` 아래에서 실행), `AtlasLayout.tsx`(원본 헤더 대신 사이트 헤더 아래 검색 줄을 두고 출처를 표기), `useSiteTheme.ts`(사이트와 같은 테마 저장값 사용), `paths.ts`(만들 페이지와 제목·설명).
+- 상단 헤더는 `src/components/SiteHeader.astro` 하나를 카탈로그와 UI 패턴 영역이 함께 씁니다. 라이트·다크 선택도 함께 기억됩니다.
+- `src/pages/ui-pattern/[...path].astro` 가 주소마다 HTML 을 만들어 정적 호스팅에서 새로고침해도 열립니다. 주소 목록·페이지 제목·설명은 `paths.ts` 가 원본 데이터(패턴, 비교, 흐름 가이드 목록)에서 만들므로 원본이 늘어도 따로 고칠 것이 없습니다. JavaScript 없이도 읽히는 요약이 함께 들어가 검색엔진에 잡힙니다.
 - Tailwind CSS 는 이 영역 페이지에만 실립니다.
 
 ## 구조

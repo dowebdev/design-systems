@@ -25,3 +25,11 @@ pnpm-debug.log*
 
 # OMC 세션 상태
 .omc/
+
+# issue-* workspace — evidence only stays committed so issue comments render
+.issue/**
+!.issue/*/
+!.issue/*/evidence/
+!.issue/*/evidence/**
+.issue/**/.auth.json
+.issue/**/storage-state.json

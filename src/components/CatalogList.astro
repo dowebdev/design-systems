@@ -7,19 +7,23 @@ import { getCatalog, slugify, url } from '../lib/catalog';
 type Kind = keyof typeof KINDS;
 const { kind } = Astro.props as { kind?: Kind };
 
+// 탭(전체·종류)을 바꿔도 위쪽(제목·설명·검색)은 그대로 두고 아래 목록만 바꾼다.
+// 그래서 어느 주소로 들어오든 모든 항목을 그려 두고, kind 는 처음 고를 탭으로만 쓴다.
 const all = await getCatalog();
-const entries = kind ? all.filter((e) => e.kind === kind) : all;
+const entries = all;
 const tabs = [
-  { href: '/', label: '전체', count: all.length, current: !kind },
+  { href: '/', kind: '', label: '전체', count: all.length, current: !kind },
   ...(Object.keys(KINDS) as Kind[])
-    .map((k) => ({ href: `/${k}/`, label: KINDS[k], count: all.filter((e) => e.kind === k).length, current: k === kind }))
+    .map((k) => ({ href: `/${k}/`, kind: k as string, label: KINDS[k], count: all.filter((e) => e.kind === k).length, current: k === kind }))
     .filter((tab) => tab.count > 0),
 ];
 // 종류 → 분류 순서로 묶는다. 전체 탭에서는 제목에 종류를 함께 적는다.
 const sections = (Object.keys(KINDS) as Kind[]).flatMap((k) =>
   [...new Set(entries.filter((e) => e.kind === k).map((e) => e.category))].map((category) => ({
     id: `sec-${k}-${slugify(category)}`,
-    title: kind ? category : `${KINDS[k]} · ${category}`,
+    kind: k,
+    kindLabel: KINDS[k],
+    category,
     items: entries.filter((e) => e.kind === k && e.category === category),
   })),
 );
@@ -29,12 +33,14 @@ const alias = (name: string) =>
 const hits = entries.flatMap((e) =>
   e.pages.filter((p) => p.slug).flatMap((p) => [
     {
+      kind: e.kind,
       href: url(`${e.href}${p.slug}/`),
       name: p.label,
       where: `${e.name} · ${p.nav}`,
       text: `${p.label} ${p.nav} ${e.name}`.toLowerCase(),
     },
     ...(p.cards ?? []).map((c) => ({
+      kind: e.kind,
       href: url(`${e.href}${p.slug}/#${c.id}`),
       name: c.name,
       where: `${e.name} · ${p.label}`,
@@ -46,17 +52,15 @@ const hits = entries.flatMap((e) =>
 const tagCount = new Map<string, number>();
 for (const tag of entries.flatMap((e) => e.tags)) tagCount.set(tag, (tagCount.get(tag) ?? 0) + 1);
 const examples = [...tagCount].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([tag]) => tag);
-const lead = kind
-  ? `${KINDS[kind]} ${entries.length}개를 분류별로 모았습니다. 이름, 태그, 안에 든 페이지 이름으로 찾을 수 있어요.`
-  : '디자인 시스템과 SDK를 유형별로 모았습니다. 하나를 골라 미리보기, 토큰, 적용 가이드를 확인하세요.';
+const lead = '디자인 시스템과 SDK를 유형별로 모았습니다. 하나를 골라 미리보기, 토큰, 적용 가이드를 확인하세요.';
 ---
 
 <Layout title={kind && KINDS[kind]} headerSearch={false}>
-  <main id="main">
+  <main id="main" data-kind={kind ?? ''} data-site-name={SITE.name}>
     <div class="hero">
-      <h1>{kind ? KINDS[kind] : SITE.name}</h1>
+      <h1>{SITE.name}</h1>
       <p class="lead">{lead}</p>
-      <form class="search" role="search" action={url(kind ? `/${kind}/` : '/')}>
+      <form class="search" role="search" action={url('/')}>
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
         <input id="q" type="search" name="q" placeholder="이름, 태그, 컴포넌트로 찾아보세요" aria-label="카탈로그 검색" autocomplete="off" />
         <kbd aria-hidden="true">/</kbd>
@@ -71,7 +75,7 @@ const lead = kind
 
     <nav class="tabs" aria-label="종류">
       {tabs.map((tab) => (
-        <a href={url(tab.href)} data-tab aria-current={tab.current ? 'page' : undefined}>
+        <a href={url(tab.href)} data-tab={tab.kind} aria-current={tab.current ? 'page' : undefined}>
           {tab.label} <span>{tab.count}</span>
         </a>
       ))}
@@ -80,8 +84,8 @@ const lead = kind
     <p class="status" id="status" role="status" aria-live="polite"></p>
 
     {sections.map((section) => (
-      <section data-section aria-labelledby={section.id}>
-        <h2 id={section.id}>{section.title} <span class="count">{section.items.length}</span></h2>
+      <section data-section data-kind={section.kind} aria-labelledby={section.id}>
+        <h2 id={section.id}><span class="kind-label">{section.kindLabel} · </span>{section.category} <span class="count">{section.items.length}</span></h2>
         <ul class="grid">
           {section.items.map((entry) => <EntryCard entry={entry} />)}
         </ul>
@@ -92,7 +96,7 @@ const lead = kind
       <h2 id="hits-title">안에서 찾은 것</h2>
       <ul class="hits">
         {hits.map((hit) => (
-          <li data-text={hit.text}>
+          <li data-text={hit.text} data-kind={hit.kind}>
             <a href={hit.href}><strong>{hit.name}</strong><span>{hit.where}</span></a>
           </li>
         ))}
@@ -109,12 +113,19 @@ const lead = kind
   const hits = document.querySelector<HTMLElement>('#hits')!;
   const empty = document.querySelector<HTMLElement>('#empty')!;
   const status = document.querySelector<HTMLElement>('#status')!;
+  const main = document.querySelector<HTMLElement>('main[data-kind]')!;
+  const tabs = [...document.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
+  const siteName = main.dataset.siteName!;
+  // 주소(/ 또는 /<kind>/)에 맞는 탭. 탭을 눌러도 페이지를 다시 불러오지 않고 이 값만 바꾼다.
+  const kindFromPath = () => tabs.find((tab) => tab.dataset.tab && new URL(tab.href).pathname === location.pathname)?.dataset.tab ?? '';
+  let kind = main.dataset.kind ?? '';
 
   // 띄어 쓴 단어가 모두 들어 있는 항목만 남긴다
   function filter(scope: HTMLElement, terms: string[]) {
     let shown = 0;
     for (const item of scope.querySelectorAll<HTMLElement>('[data-text]')) {
-      item.hidden = !terms.every((term) => item.dataset.text!.includes(term));
+      const inKind = !kind || (item.closest<HTMLElement>('[data-kind]:not(main)')?.dataset.kind ?? item.dataset.kind) === kind;
+      item.hidden = !inKind || !terms.every((term) => item.dataset.text!.includes(term));
       if (!item.hidden) shown++;
     }
     return shown;
@@ -137,13 +148,43 @@ const lead = kind
     const next = new URL(location.href);
     terms.length ? next.searchParams.set('q', query) : next.searchParams.delete('q');
     history.replaceState(null, '', next);
-    // 종류 탭으로 옮겨도 검색어가 따라가게
-    for (const tab of document.querySelectorAll<HTMLAnchorElement>('[data-tab]')) {
+    // 탭 링크에도 검색어를 실어 둔다 (새 탭으로 열거나 주소를 복사할 때)
+    for (const tab of tabs) {
       const to = new URL(tab.href);
       terms.length ? to.searchParams.set('q', query) : to.searchParams.delete('q');
       tab.href = to.href;
     }
   }
+
+  // 탭 표시·제목을 지금 kind 에 맞춘다. 위쪽(제목·설명·검색)은 그대로다.
+  function selectTab() {
+    main.dataset.kind = kind;
+    for (const tab of tabs) {
+      if ((tab.dataset.tab ?? '') === kind) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+    const label = tabs.find((tab) => tab.dataset.tab === kind && kind)?.firstChild?.textContent?.trim();
+    document.title = label ? `${label} · ${siteName}` : siteName;
+    apply();
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener('click', (e) => {
+      // 새 탭으로 열기(⌘·Ctrl·가운데 버튼)는 브라우저에 맡긴다
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      if ((tab.dataset.tab ?? '') === kind) return;
+      kind = tab.dataset.tab ?? '';
+      history.pushState(null, '', tab.href);
+      selectTab();
+    });
+  }
+  // 뒤로·앞으로 가기로 주소가 바뀌면 탭도 따라간다
+  addEventListener('popstate', () => {
+    kind = kindFromPath();
+    input.value = new URLSearchParams(location.search).get('q') ?? '';
+    selectTab();
+  });
 
   input.value = new URLSearchParams(location.search).get('q') ?? '';
   input.addEventListener('input', apply);
@@ -161,7 +202,7 @@ const lead = kind
       input.focus();
     });
   }
-  if (input.value) apply();
+  if (input.value || kind) apply();
   if (location.hash === '#q') input.focus(); // 안쪽 페이지의 검색 버튼으로 들어온 경우
 </script>
 
@@ -179,6 +220,8 @@ const lead = kind
   .tabs a { padding: 10px 14px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; white-space: nowrap; font-size: 15px; }
   .tabs a:hover { color: var(--ink); }
   .tabs a[aria-current] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+  /* 전체 탭에서만 분류 제목 앞에 종류를 붙인다 */
+  main:not([data-kind='']) .kind-label { display: none; }
   .tabs span, .count { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 2px; }
   .status { min-height: 0; margin: 0; padding-top: 12px; font-size: 13px; color: var(--muted); }
   .status:empty { padding: 0; }

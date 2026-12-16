@@ -1,0 +1,12 @@
+# /_astro/ 의 파일은 빌드마다 이름에 내용 해시가 붙는다(예: AtlasApp.B2_q4t7I.css).
+# 내용이 바뀌면 이름도 바뀌므로 브라우저가 1년 동안 다시 받지 않아도 안전하다.
+# 이 파일은 /_astro/ 폴더에만 적용된다. 페이지 HTML 과 서버 루트 .htaccess(404 설정)는 영향 없음.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>
+<IfModule !mod_headers.c>
+  <IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 year"
+  </IfModule>
+</IfModule>

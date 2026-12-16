@@ -14,3 +14,4 @@
 - 다시 가져오기: `npm run sync:atlas` (특정 버전은 `npm run sync:atlas -- --ref <태그|브랜치>`)
 - 테스트·스토리북·서버(MCP)·원본 진입점은 가져오지 않습니다.
 - 사이트에 붙이는 코드는 `src/ui-pattern/` 에 있습니다.
+- 원본 화면이 루트 주소로 부르는 정적 파일(`public/guide-images`)도 함께 가져옵니다.

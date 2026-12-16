@@ -96,6 +96,16 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 
 `src/catalog.config.ts` 의 `KINDS` 에 한 줄을 추가하면 탭, 목록 페이지(`/<kind>/`), 주소가 함께 생깁니다. 키는 주소의 첫 마디가 되므로 `catalog`, `compare`, `404`, `_astro` 는 쓸 수 없습니다.
 
+## UI 패턴 (`/ui-pattern/`)
+
+[UI Pattern Atlas](https://github.com/ydj515/ui-pattern-atlas)(MIT)를 참고용으로 옮겨 온 영역입니다. 우리 디자인 시스템과는 별개이며, 원본 모양(Tailwind 기본 팔레트)을 그대로 씁니다. 영어판만 빼고 패턴·개념 상세, 헷갈리는 UI 비교, 전체 주제, 흐름 가이드가 모두 들어 있습니다.
+
+- 원본 코드는 `src/vendor/ui-pattern-atlas/` 에 그대로 두고 고치지 않습니다. 원본 커밋과 라이선스는 그 폴더의 `UPSTREAM.md`, `LICENSE` 에 있습니다.
+- 원본을 최신으로 다시 가져오기: `npm run sync:atlas` (특정 버전은 `npm run sync:atlas -- --ref <태그|브랜치>`). 가져온 뒤 `npm run build` 로 확인합니다.
+- 사이트에 붙이는 코드는 `src/ui-pattern/` 에 있습니다. `AtlasApp.tsx`(원본 앱을 `/ui-pattern` 아래에서 실행), `AtlasLayout.tsx`(원본 바깥 틀에서 언어 전환을 빼고 출처 표기를 더한 것), `paths.ts`(HTML 을 만들 주소 목록).
+- `src/pages/ui-pattern/[...path].astro` 가 주소마다 HTML 을 만들어 정적 호스팅에서 새로고침해도 열립니다. 원본에 흐름 가이드가 새로 생기면 `paths.ts` 의 `GUIDE_PATHS` 에도 더합니다.
+- Tailwind CSS 는 이 영역 페이지에만 실립니다.
+
 ## 구조
 
 ```
@@ -104,5 +114,8 @@ src/catalog.config.ts      종류, 메뉴 묶음, 이름표
 src/content.config.ts      entry.json · _ds_manifest.json 규칙 (zod)
 src/lib/catalog.ts         항목 폴더 → 페이지 목록
 src/components/            목록, 카드, 미리보기
-src/pages/                 /, /<kind>/, /<kind>/<slug>/..., /compare/
+src/pages/                 /, /<kind>/, /<kind>/<slug>/..., /compare/, /ui-pattern/...
+src/ui-pattern/            UI 패턴 영역 연결 코드
+src/vendor/ui-pattern-atlas/  UI Pattern Atlas 원본 (npm run sync:atlas 로 갱신)
+scripts/                   원본 가져오기 스크립트
 ```

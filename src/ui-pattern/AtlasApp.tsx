@@ -1,7 +1,6 @@
 // /ui-pattern/ 아래에서 원본 UI Pattern Atlas 앱을 그대로 띄운다. 원본 main.tsx 의 역할을 대신한다.
 // 한국어만 쓰므로 언어 판별·자동 이동은 하지 않는다.
 import "@/app/styles/global.css";
-import "./atlas-theme.css";
 
 import { StrictMode } from "react";
 import { createBrowserRouter, RouterProvider, type RouteObject } from "react-router";

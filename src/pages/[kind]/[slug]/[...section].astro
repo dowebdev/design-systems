@@ -44,7 +44,7 @@ if (page.type === 'tokens') toc = tokenKinds.map((k) => ({ id: `tokens-${k}`, te
 const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.slug !== entry.slug);
 ---
 
-<Layout title={overview ? entry.name : `${page.label} · ${entry.name}`} description={entry.summary} wide>
+<Layout title={overview ? entry.name : `${page.label} · ${entry.name}`} description={entry.summary} wide section={entry.kind}>
   <div class="shell">
     <nav class="side" aria-label={`${entry.name} 메뉴`}>
       <p class="sys"><a href={url(entry.href)}>{entry.name}</a></p>
@@ -71,8 +71,9 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
 
     <main id="main" class:list={{ doc: page.type === 'doc' }}>
       <nav class="crumbs" aria-label="현재 위치">
-        <a href={url('/')}>카탈로그</a><span aria-hidden="true">›</span>
+        <a href={url('/')}>홈</a><span aria-hidden="true">›</span>
         <a href={url(`/${entry.kind}/`)}>{entry.kindLabel}</a><span aria-hidden="true">›</span>
+        <a href={url(`/${entry.kind}/?type=${encodeURIComponent(entry.category)}`)}>{entry.category}</a><span aria-hidden="true">›</span>
         {overview ? <span aria-current="page">{entry.name}</span> : (
           <><a href={url(entry.href)}>{entry.name}</a><span aria-hidden="true">›</span><span aria-current="page">{page.label}</span></>
         )}

@@ -5,7 +5,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import '../styles/tokens.css';
 
 // wide: 항목 상세처럼 3단으로 넓게 쓰는 화면. section: 주요 메뉴에서 강조할 곳
-const { title, description = SITE.description, headerSearch = true, wide = false, section = 'catalog' } = Astro.props;
+const { title, description = SITE.description, headerSearch = true, wide = false, section = '' } = Astro.props;
 ---
 
 <!doctype html>
@@ -43,7 +43,7 @@ const { title, description = SITE.description, headerSearch = true, wide = false
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <footer class="site-footer">
       <p>
-        우리기획 사내 디자인 시스템과 SDK를 한곳에 모은 카탈로그입니다. 항목 추가 방법은{' '}
+        우리기획 사내 디자인 시스템과 UI 패턴을 한곳에 모았습니다. 항목 추가 방법은{' '}
         <a href={SITE.repo} target="_blank" rel="noopener">GitHub 저장소</a>의 README에 있습니다.
       </p>
     </footer>

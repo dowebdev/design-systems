@@ -12,6 +12,12 @@ export const KINDS = {
   sdk: 'SDK',
 } as const;
 
+/** 종류별 목록 페이지(/<kind>/) 제목 아래 설명. 없으면 일반 문구를 쓴다. */
+export const KIND_LEADS: Partial<Record<keyof typeof KINDS, string>> = {
+  'design-system': '우리기획 사내 디자인 시스템을 유형별로 모았습니다. 하나를 골라 미리보기, 토큰, 적용 가이드를 확인하세요.',
+  sdk: '우리기획에서 쓰는 SDK를 모았습니다. 설치 방법과 API 문서를 확인하세요.',
+};
+
 /** 좌측 메뉴 묶음의 순서. 여기 없는 묶음 이름은 맨 뒤에 나온 순서대로 붙는다. */
 export const NAV_ORDER = ['시작하기', '파운데이션', '컴포넌트', '화면 예제', '레퍼런스', '문서'];
 

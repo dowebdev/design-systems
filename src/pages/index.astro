@@ -57,7 +57,7 @@ const lead = '우리기획에서 쓰는 디자인 시스템과 UI 패턴을 한�
       </section>
     </div>
 
-    <p class="more-link"><a href={url('/compare/')}>같은 유형의 디자인 시스템을 나란히 비교하기 →</a></p>
+    {/* 비교(/compare/) 안내는 메뉴와 함께 숨김 */}
 
     {systems.length > 0 && (
       <section class="recent" aria-labelledby="recent-title">
@@ -90,9 +90,6 @@ const lead = '우리기획에서 쓰는 디자인 시스템과 UI 패턴을 한�
   .links a { display: inline-block; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 13px; }
   .links a:hover { border-color: var(--ink); }
   .links span { color: var(--muted); margin-left: 2px; }
-  .more-link { margin: 16px 0 0; font-size: 14px; }
-  .more-link a { color: var(--muted); }
-  .more-link a:hover { color: var(--ink); }
   .recent { margin-top: 56px; }
   .recent-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .recent-head h2 { margin: 0 0 16px; }

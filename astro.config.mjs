@@ -9,6 +9,8 @@ const atlasSrc = fileURLToPath(new URL('./src/vendor/ui-pattern-atlas/src', impo
 
 // https://astro.build/config
 export default defineConfig({
+  // 배포 주소. 페이지의 canonical·og:url 에 쓰인다.
+  site: 'https://design.doweb.kr',
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],

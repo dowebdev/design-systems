@@ -1,0 +1,2374 @@
+{
+  "groups": {
+    "선택과 컴포넌트": "Selection and components",
+    "메뉴와 아이콘": "Menus and icons",
+    "탐색과 배치": "Navigation and layout",
+    "입력과 폼": "Input and forms",
+    "알림과 오버레이": "Notifications and overlays",
+    "반응·저장·공유": "Reactions, saving, and sharing"
+  },
+  "descriptions": {
+    "Switch / Checkbox": "Applying a setting at once versus collecting consent or list choices.",
+    "Radio Group / Checkbox": "Choosing exactly one versus choosing any number.",
+    "Tabs / Segmented Control": "Switching content panels versus picking a mode or value on the same screen.",
+    "Modal Dialog / Bottom Sheet": "Getting a decision in the middle of the screen versus offering quick actions from the bottom.",
+    "Chip / Badge": "Conditions or attributes people can select and remove versus a mark that reads a state or count.",
+    "Spinner / Skeleton": "Quietly signaling work in progress versus filling an area whose layout is known.",
+    "Number Stepper / Slider": "Adjusting precisely in fixed steps versus picking a value in a range quickly.",
+    "Hamburger / Kebab": "The menu for the whole site versus extra actions for the current item.",
+    "Kebab / Meatballs": "Vertical and horizontal marks for the same extra actions; what matters is consistency across platforms and layouts.",
+    "Share / Export": "Passing something to another person or app versus producing a file in a separate format.",
+    "Close / Back": "Ending a floating window versus returning to a navigation step you visited.",
+    "Refresh / Undo": "Fetching the latest data again versus canceling the last action.",
+    "Search / Zoom In": "Finding content versus seeing the current target larger.",
+    "Filter / Sort": "Changing which items are in the results versus changing their order.",
+    "Edit / Compose": "Changing an existing item versus writing a new one.",
+    "Dropdown / Picker": "Opening a short list of options versus using a dedicated chooser for things like dates and times.",
+    "Carousel / Horizontal Scroll": "Moving item by item versus freely browsing content that runs sideways.",
+    "Top Bar / Bottom Tab Bar": "Holding the screen title and its actions versus switching between the app's main destinations.",
+    "Pagination / Infinite Scroll": "Returning to a specific place later versus loading more as people keep reading.",
+    "Floating Action Button / Sticky Action Bar": "Floating one main action versus pinning buttons and a summary together at the bottom.",
+    "Progress Bar / Step Indicator": "Showing a continuous share of completion versus showing the current one of several named steps.",
+    "Accordion / Read More": "Opening one of several titled sections versus expanding a single long text.",
+    "Placeholder / Label": "Showing a format example while a field is empty versus naming the field even after input.",
+    "Helper Text / Error Message": "Explaining the rules before input versus saying what to fix before submitting.",
+    "Text Field / Textarea": "Taking a short name or number versus taking paragraphs and line breaks.",
+    "Autocomplete / Search Suggestion": "Completing the query being typed versus suggesting related or popular searches.",
+    "Password / OTP": "Entering a secret used again and again versus a one-time code.",
+    "Clear / Show Password": "Emptying the input versus changing how the kept value is shown.",
+    "Character Counter / Max Length": "Telling the current length versus enforcing the allowed length.",
+    "Numeric Keypad / Keyboard": "Taking mostly numbers versus taking letters and symbols.",
+    "Date Input / Date Picker": "Typing a date you already know versus browsing the dates you can choose.",
+    "Required / Optional": "Information needed to submit versus information people can skip.",
+    "Alert / Confirmation Dialog": "Making sure people notice and acknowledge something versus asking them to proceed or cancel.",
+    "Non-modal Popup / Modal Dialog": "A small window that lets people keep using the page versus one that blocks the background until they respond. What \"popup\" covers depends on context.",
+    "Toast / Snackbar": "Telling only the result, versus giving an action to go on with.",
+    "Tooltip / Popover": "A short supporting hint versus a panel that can hold links and buttons.",
+    "Bottom Sheet / Drawer": "A task panel at the bottom of the screen versus a navigation or task panel opened from the side.",
+    "Alert Banner / Push Notification": "Informing people while they use the site or app versus reaching them through the system notification area.",
+    "Badge / Notification Dot": "When there is a count to show versus only signaling that something needs a look.",
+    "Onboarding / Coach Mark": "Walking through the service at the start versus pointing at a specific element on the current screen.",
+    "Dim / Blur": "Lowering the background's brightness versus lowering its sharpness.",
+    "Alert Dialog / Toast": "A message that needs confirming versus a short one that lets people carry on.",
+    "Like / Wishlist": "Reacting to content versus collecting products you are interested in.",
+    "Wishlist / Cart": "Products to look at again later versus products you may pay for now.",
+    "Bookmark / Like": "A bookmark that keeps items to see later for yourself versus a heart that leaves a reaction.",
+    "Follow / Subscribe to Notifications": "Collecting new posts in a feed versus choosing when to get updates.",
+    "Share / Copy Link": "Letting people choose who to send to versus putting the address on the clipboard.",
+    "Rating / Review": "Getting a quick score versus getting a written account of the experience.",
+    "Recently Viewed / Wishlist": "A record of what you opened versus items you chose to collect.",
+    "Like / Reaction": "One positive response versus one of several feelings.",
+    "Save / Download": "Keeping something in the app's list versus downloading a copy of the file to the device.",
+    "History Back / Hierarchy Back": "Returning along your chronological visit history versus stepping one level up the hierarchy regardless of how you arrived.",
+    "Fixed Header / Sticky Header": "Staying pinned to the top edge from the start versus flowing in place until it reaches the top.",
+    "Breadcrumb / Hierarchy Back": "Showing the full ancestor trail to jump to any level versus a single button stepping up one parent level.",
+    "Popover / Dropdown Menu": "Opening a rich panel with controls or details versus a list of actions that run and close on click.",
+    "Optimistic UI / Skeleton": "Showing the expected success state immediately before the server replies versus displaying layout placeholders while data loads.",
+    "Select / Dropdown Menu": "Keeping a chosen value in a form versus running a command the moment it is picked.",
+    "Select / Combobox": "Opening a short list to pick from versus typing to narrow a long list before picking.",
+    "Switch / Toggle Button": "Turning a setting on and off versus keeping a tool pressed, as in an editor toolbar.",
+    "Chip / Tag": "Pressing to pick a filter condition versus labelling which category a piece of content belongs to.",
+    "Tabs / Accordion": "Switching one panel in place versus opening stacked items to read them one after another.",
+    "Modal Dialog / Full-screen Page": "Asking for a quick confirmation on top of the current screen versus moving to a new screen for longer input.",
+    "Archive / Delete": "Clearing an item from a list but keeping it for later versus removing it through the trash.",
+    "Save Draft / Publish": "Saving privately to keep editing versus making the work visible to others.",
+    "Lightbox / Modal Dialog": "Showing a photo large and paging through others versus asking a question that must be answered to close."
+  },
+  "questions": {
+    "switch-checkbox": "Apply a setting at once, or save choices together?",
+    "tabs-segmented-control": "Switch content panels, or change the view mode?",
+    "modal-dialog-bottom-sheet": "Ask for a decision, or offer quick actions?",
+    "toast-snackbar": "Show a brief status only, or include an action like undo?",
+    "tooltip-popover": "Show a short hint only, or hold controls and links?",
+    "spinner-skeleton": "Can we show the layout outline while loading?",
+    "radio-group-checkbox": "Choose just one, or allow multiple choices?",
+    "chip-badge": "Let people pick conditions, or just show status?",
+    "number-stepper-slider": "Adjust in exact steps, or scrub across a range?",
+    "hamburger-kebab": "Open site navigation, or extra actions for one item?",
+    "alert-dialog-toast": "Interrupt for confirmation, or notify without blocking?",
+    "non-modal-popup-modal-dialog": "Keep the page interactive, or block it until answered?",
+    "bottom-sheet-drawer": "Slide up a quick panel, or open a side panel?",
+    "alert-banner-push-notification": "Notify inside the screen, or reach people outside the app?",
+    "alert-confirmation-dialog": "Only ask to acknowledge, or let people proceed or cancel?",
+    "helper-text-error-message": "Explain rules upfront, or say what needs fixing?",
+    "placeholder-label": "Show a format example, or keep the field name visible?",
+    "autocomplete-search-suggestion": "Complete what is being typed, or suggest related queries?",
+    "pagination-infinite-scroll": "Jump to numbered pages, or keep loading on scroll?",
+    "progress-bar-step-indicator": "Show continuous progress, or highlight the current step?",
+    "accordion-read-more": "Toggle between titled sections, or expand one long text?",
+    "filter-sort": "Narrow which items appear, or only change their order?",
+    "kebab-meatballs": "Use vertical dots or horizontal dots for this layout?",
+    "share-export": "Send it to someone, or export it as a file?",
+    "close-back": "Dismiss this overlay, or return to the previous screen?",
+    "refresh-undo": "Fetch fresh data, or cancel the last action?",
+    "search-zoom-in": "Search for content, or magnify what is on screen?",
+    "edit-compose": "Change an existing item, or create a new one?",
+    "dropdown-picker": "Open a simple list, or use a dedicated picker?",
+    "carousel-horizontal-scroll": "Step item by item, or scroll sideways freely?",
+    "top-bar-bottom-tab-bar": "Show screen title and actions, or switch main tabs?",
+    "floating-action-button-sticky-action-bar": "Float one primary action, or pin a bar with a summary?",
+    "text-field-textarea": "Take a single short value, or multi-line text?",
+    "password-otp": "Enter a reusable password, or a one-time code?",
+    "clear-show-password": "Clear the input value, or reveal the masked text?",
+    "character-counter-max-length": "Show the current count, or hard-stop at the limit?",
+    "numeric-keypad-keyboard": "Expect mostly numbers, or letters and symbols too?",
+    "date-input-date-picker": "Type a known date, or pick one from a calendar?",
+    "required-optional": "Must people fill this in, or can they skip it?",
+    "badge-notification-dot": "Show an exact count, or only signal something is new?",
+    "onboarding-coach-mark": "Introduce the whole flow, or point to one element?",
+    "dim-blur": "Darken the background, or soften it with blur?",
+    "like-wishlist": "React to content, or collect products of interest?",
+    "wishlist-cart": "Save to look at later, or queue up to buy now?",
+    "bookmark-like": "Save privately for later, or leave a public reaction?",
+    "follow-subscribe-to-notifications": "Collect posts in a feed, or choose alert triggers?",
+    "share-copy-link": "Choose where to send it, or copy just the URL?",
+    "rating-review": "Collect a quick score, or ask for written feedback?",
+    "recently-viewed-wishlist": "Show browsing history, or items saved on purpose?",
+    "like-reaction": "Offer one positive reaction, or several emotions?",
+    "save-download": "Keep inside the app, or save a file to the device?",
+    "history-back-hierarchy-back": "Return along visit history, or step up one level?",
+    "fixed-header-sticky-header": "Pin to the top immediately, or stick once scrolled there?",
+    "breadcrumb-hierarchy-back": "Show the full ancestor trail, or step up one parent?",
+    "popover-dropdown-menu": "Open a panel of controls, or a menu of immediate actions?",
+    "optimistic-ui-skeleton": "Show success right away, or display a skeleton first?",
+    "select-dropdown-menu": "Picking a value, or picking a command?",
+    "select-combobox": "Open the list and pick, or type to narrow it?",
+    "switch-toggle-button": "Turning on a setting, or keeping a tool pressed?",
+    "chip-tag": "A condition the user picks, or a label on the content?",
+    "tabs-accordion": "See one panel at a time, or open several and read on?",
+    "modal-dialog-full-screen-page": "Finish on top of this screen, or move to a new one?",
+    "archive-delete": "Will you ever need it again?",
+    "save-draft-publish": "Keep it to yourself, or show it to everyone?",
+    "lightbox-modal-dialog": "Showing something large, or asking for an answer?"
+  },
+  "scenarios": {
+    "switch-checkbox": "Turn on event news and check whether it needs saving.",
+    "tabs-segmented-control": "Switch the category of your notifications, or gather only the unread ones.",
+    "modal-dialog-bottom-sheet": "Ask to delete a delivery notice for good, or open its archive options.",
+    "toast-snackbar": "Archive the same notice and check whether it can be undone.",
+    "tooltip-popover": "Read how the estimated delivery date is worked out, or change its options.",
+    "spinner-skeleton": "Request the same profile and compare what shows while you wait.",
+    "radio-group-checkbox": "On the order form, choose one delivery method and several delivery requests.",
+    "chip-badge": "Pick delivery conditions with chips, and read the unread count on the badge.",
+    "number-stepper-slider": "Set the quantity precisely one at a time, and the price cap quickly within a range.",
+    "hamburger-kebab": "Open the menu for the whole service and the extra actions for one order.",
+    "alert-dialog-toast": "Compare a notice you must confirm to move on with one that doesn't break the flow.",
+    "non-modal-popup-modal-dialog": "With the same coupon notice open, press the add button behind it.",
+    "bottom-sheet-drawer": "Compare a short task, sharing a product, with browsing between categories.",
+    "alert-banner-push-notification": "Compare a notice shown on the screen with one sent to the phone's notification area.",
+    "alert-confirmation-dialog": "Compare a notice you only acknowledge with a question about whether to proceed.",
+    "helper-text-error-message": "Compare the rules shown before typing with the error after changing to a short password.",
+    "placeholder-label": "Type a number into both fields and see whether you can still tell what each is for.",
+    "autocomplete-search-suggestion": "Compare queries completed as you type with related searches on the results screen.",
+    "pagination-infinite-scroll": "Page through the same order history, or keep loading it as you scroll down.",
+    "progress-bar-step-indicator": "Compare the progress of a photo upload with the current step of an order.",
+    "accordion-read-more": "Compare opening one of several questions with expanding one long description.",
+    "filter-sort": "On the same product list, change which items show, or only their order.",
+    "kebab-meatballs": "Open the same order menu with vertical dots and with horizontal dots.",
+    "share-export": "Send the same order history to someone, or turn it into a file.",
+    "close-back": "Compare closing a floating window with going back to the previous screen.",
+    "refresh-undo": "Compare reloading new content with canceling what you just did.",
+    "search-zoom-in": "Press the two magnifier buttons and see what each does.",
+    "edit-compose": "Compare changing an existing post with writing a new one.",
+    "dropdown-picker": "Open a short list for simple options, and pick a date from the calendar.",
+    "carousel-horizontal-scroll": "Move through the same recommended products one at a time, or swipe sideways.",
+    "top-bar-bottom-tab-bar": "Use the title area at the top of the screen and the main menu at the bottom.",
+    "floating-action-button-sticky-action-bar": "Compare one floating button with a price and buy area pinned to the bottom.",
+    "text-field-textarea": "Type the recipient's name and a multi-line delivery note.",
+    "password-otp": "Compare a password you chose with a code received by text message.",
+    "clear-show-password": "Press the button that clears the input and the one that shows the value.",
+    "character-counter-max-length": "Type something long into both fields and see what's different.",
+    "numeric-keypad-keyboard": "Tap both fields and compare which keyboard appears.",
+    "date-input-date-picker": "Type a date you know, and pick the delivery date from the calendar.",
+    "required-optional": "Leave both fields empty and press Next.",
+    "badge-notification-dot": "See how a number and a dot differ when a new notification arrives.",
+    "onboarding-coach-mark": "Compare a first-run introduction with a hint that points to one spot on the current screen.",
+    "dim-blur": "Open the same window and compare how the background is covered.",
+    "like-wishlist": "Press the heart that reacts to a photo and the heart that saves a product.",
+    "wishlist-cart": "Save the same shirt to your wishlist, or add it to the cart.",
+    "bookmark-like": "Save the same post, or like it.",
+    "follow-subscribe-to-notifications": "Compare following an account with choosing when to get notified.",
+    "share-copy-link": "Compare sharing, where you choose where it goes, with copying just the link.",
+    "rating-review": "Compare a star rating that leaves only a score with a review that describes the experience.",
+    "recently-viewed-wishlist": "Open products and save some yourself, and see how the two lists build up.",
+    "like-reaction": "Compare a single like with a reaction chosen from several feelings.",
+    "save-download": "Save the same receipt in the app, or download it to your device.",
+    "history-back-hierarchy-back": "Press both back buttons on the same Wireless Earbuds screen opened from a notification.",
+    "fixed-header-sticky-header": "Scroll down both views and compare when the top bar pins to the top.",
+    "breadcrumb-hierarchy-back": "On the same Wireless Earbuds screen, jump straight to Home or step up one level at a time.",
+    "popover-dropdown-menu": "Open a panel that combines options and a menu that runs an action immediately on click.",
+    "optimistic-ui-skeleton": "Compare instant optimistic updates on a like button with skeleton placeholders while fetching a list.",
+    "select-dropdown-menu": "Change the delivery method, then pick an item from the order menu, and see what stays on screen.",
+    "select-combobox": "Pick a city from the select, then type one syllable into the combobox and watch the list shrink.",
+    "switch-toggle-button": "Turn on Wi-Fi and press Bold, and compare how each shows its state.",
+    "chip-tag": "Press the free-delivery chip, then press the summer tag, and compare what changes.",
+    "tabs-accordion": "Switch between the details and reviews tabs, then open two FAQ items.",
+    "modal-dialog-full-screen-page": "Confirm deleting an address, then go to the new address screen, and compare.",
+    "archive-delete": "Archive one email and delete the other, and compare where each goes.",
+    "save-draft-publish": "Save the same post as a draft and then publish it, and compare who can see it.",
+    "lightbox-modal-dialog": "Page through review photos at full size, then pick a reason in the report dialog."
+  },
+  "breakdowns": {
+    "switch-checkbox": {
+      "shared": [
+        "Shows one of two states, on or off.",
+        "Pressing the label changes the state too.",
+        "The Space key changes the state from the keyboard."
+      ],
+      "differences": [
+        {
+          "label": "Takes effect",
+          "first": "As soon as it is pressed",
+          "second": "When a save or submit button is pressed"
+        },
+        {
+          "label": "Used for",
+          "first": "Turning a feature or setting on",
+          "second": "Consent, or picking items from a list"
+        },
+        {
+          "label": "Looks like",
+          "first": "A switch that slides sideways",
+          "second": "A square box that takes a check mark"
+        },
+        {
+          "label": "Example",
+          "first": "Get event news",
+          "second": "I agree to the terms"
+        }
+      ],
+      "summary": {
+        "question": "Does it take effect as soon as it is pressed?",
+        "first": "If at once",
+        "second": "If on saving"
+      }
+    },
+    "tabs-segmented-control": {
+      "shared": [
+        "One of a row of buttons shows as selected.",
+        "Only one can be selected at a time.",
+        "Choosing one changes the same screen without leaving the page."
+      ],
+      "differences": [
+        {
+          "label": "Changes",
+          "first": "The content panel below",
+          "second": "How the same content is shown, or a value"
+        },
+        {
+          "label": "Items",
+          "first": "Several, scrolling sideways when they overflow",
+          "second": "About two to five"
+        },
+        {
+          "label": "Looks like",
+          "first": "An underline marks the selection",
+          "second": "One joined button with the chosen part filled"
+        },
+        {
+          "label": "Example",
+          "first": "Details, Reviews, Questions",
+          "second": "All, Unread"
+        }
+      ],
+      "summary": {
+        "question": "Does choosing one bring up different content?",
+        "first": "If different content",
+        "second": "If only the view changes"
+      }
+    },
+    "modal-dialog-bottom-sheet": {
+      "shared": [
+        "Opens over the current screen.",
+        "While open, it dims the screen behind and blocks it.",
+        "Closes when done and returns to the screen behind."
+      ],
+      "differences": [
+        {
+          "label": "Position",
+          "first": "The middle of the screen",
+          "second": "Slides up from the bottom"
+        },
+        {
+          "label": "Holds",
+          "first": "A question that needs a decision, with buttons",
+          "second": "Actions or options to pick right away"
+        },
+        {
+          "label": "Suits",
+          "first": "Desktop and mobile",
+          "second": "Mostly mobile, within thumb reach"
+        },
+        {
+          "label": "Example",
+          "first": "Delete this notice?",
+          "second": "Archive, Share, Report"
+        }
+      ],
+      "summary": {
+        "question": "Does the user have to make a decision?",
+        "first": "If a decision",
+        "second": "If a choice of actions"
+      }
+    },
+    "toast-snackbar": {
+      "shared": [
+        "Shows briefly, then goes away on its own.",
+        "Carries light news, such as a finished task or a change of state.",
+        "Appears in response to what the user just did, such as saving, copying or deleting.",
+        "Usually floats over the bottom of the screen without pushing the layout.",
+        "The rest of the screen stays usable while it shows."
+      ],
+      "differences": [
+        {
+          "label": "Action",
+          "first": "None",
+          "second": "One, such as undo or retry"
+        },
+        {
+          "label": "Purpose",
+          "first": "Reports a result or status",
+          "second": "Reports a result and lets the user respond right away"
+        },
+        {
+          "label": "Time on screen",
+          "first": "Short (4 seconds in the demo)",
+          "second": "Long enough to press (8 seconds in the demo)"
+        },
+        {
+          "label": "Example",
+          "first": "Text copied",
+          "second": "Moved to trash · Undo"
+        }
+      ],
+      "summary": {
+        "question": "Is there anything for the user to press after the message?",
+        "first": "If not",
+        "second": "If so"
+      }
+    },
+    "tooltip-popover": {
+      "shared": [
+        "A small window opens next to its trigger.",
+        "Shows extra content without leaving the page.",
+        "Sits on a side that does not cover the trigger."
+      ],
+      "differences": [
+        {
+          "label": "Opens on",
+          "first": "Hover or focus",
+          "second": "Press"
+        },
+        {
+          "label": "Holds",
+          "first": "One short line of text",
+          "second": "Links, buttons and inputs"
+        },
+        {
+          "label": "Closes",
+          "first": "When hover or focus leaves",
+          "second": "Close, an outside press, or Esc"
+        },
+        {
+          "label": "Example",
+          "first": "How the delivery date is estimated",
+          "second": "Delivery date options"
+        }
+      ],
+      "summary": {
+        "question": "Is there anything to press inside it?",
+        "first": "If not",
+        "second": "If so"
+      }
+    },
+    "spinner-skeleton": {
+      "shared": [
+        "Shows while data is loading.",
+        "Gives way to the real content once loading ends.",
+        "Signals waiting, so the screen does not look stuck."
+      ],
+      "differences": [
+        {
+          "label": "Shows",
+          "first": "A single spinning mark",
+          "second": "Grey outlines where content will go"
+        },
+        {
+          "label": "Suits",
+          "first": "Inside buttons, short tasks",
+          "second": "Areas with a known shape, such as cards and lists"
+        },
+        {
+          "label": "When done",
+          "first": "Content appears in its place",
+          "second": "Content fills the same outlines"
+        },
+        {
+          "label": "Example",
+          "first": "Loading inside a save button",
+          "second": "Placeholders for a profile photo and name"
+        }
+      ],
+      "summary": {
+        "question": "Is the shape of the coming content known in advance?",
+        "first": "If not",
+        "second": "If so"
+      }
+    },
+    "radio-group-checkbox": {
+      "shared": [
+        "The user picks from options shown in advance.",
+        "Each option has its own label, listed side by side.",
+        "Pressing the label selects the option too."
+      ],
+      "differences": [
+        {
+          "label": "How many",
+          "first": "Exactly one",
+          "second": "None, one or several"
+        },
+        {
+          "label": "Picking another",
+          "first": "Clears the previous choice",
+          "second": "Keeps the previous choices"
+        },
+        {
+          "label": "Looks like",
+          "first": "Round buttons",
+          "second": "Square boxes"
+        },
+        {
+          "label": "Example",
+          "first": "Delivery method",
+          "second": "Delivery requests"
+        }
+      ],
+      "summary": {
+        "question": "Can the user pick more than one at a time?",
+        "first": "If only one",
+        "second": "If several"
+      }
+    },
+    "chip-badge": {
+      "shared": [
+        "A small rounded box holds a few words.",
+        "Sits next to another element, or several sit in a row.",
+        "Adds information in little space."
+      ],
+      "differences": [
+        {
+          "label": "Pressable",
+          "first": "Pressed to select or remove",
+          "second": "Read only, not pressed"
+        },
+        {
+          "label": "Shows",
+          "first": "A condition the user chose",
+          "second": "A status or a count"
+        },
+        {
+          "label": "Changes when",
+          "first": "The user presses it",
+          "second": "The data changes"
+        },
+        {
+          "label": "Example",
+          "first": "Free delivery, Arrives today",
+          "second": "3 new"
+        }
+      ],
+      "summary": {
+        "question": "Does the user press it to change something?",
+        "first": "If pressed",
+        "second": "If only read"
+      }
+    },
+    "number-stepper-slider": {
+      "shared": [
+        "Adjusts a number.",
+        "Has a minimum and a maximum.",
+        "Shows the current value alongside."
+      ],
+      "differences": [
+        {
+          "label": "How",
+          "first": "One step at a time with − and +",
+          "second": "Dragging a handle along a range"
+        },
+        {
+          "label": "Precision",
+          "first": "An exact value",
+          "second": "A rough value, quickly"
+        },
+        {
+          "label": "Suits",
+          "first": "Small ranges",
+          "second": "Wide ranges"
+        },
+        {
+          "label": "Example",
+          "first": "Item quantity",
+          "second": "Price limit"
+        }
+      ],
+      "summary": {
+        "question": "Does the exact value matter?",
+        "first": "If it must be exact",
+        "second": "If roughly and quickly"
+      }
+    },
+    "hamburger-kebab": {
+      "shared": [
+        "Hides a menu behind a single icon of lines or dots.",
+        "Pressing it opens a list.",
+        "The icon alone is unclear, so it needs an accessible name."
+      ],
+      "differences": [
+        {
+          "label": "Icon",
+          "first": "Three horizontal lines",
+          "second": "Three vertical dots"
+        },
+        {
+          "label": "Opens",
+          "first": "The site or app navigation",
+          "second": "More actions for one item"
+        },
+        {
+          "label": "Position",
+          "first": "A top corner, one per screen",
+          "second": "Beside each item"
+        },
+        {
+          "label": "Example",
+          "first": "Home, Categories, My page",
+          "second": "Cancel order, View receipt"
+        }
+      ],
+      "summary": {
+        "question": "Is the menu about the whole site or app?",
+        "first": "If the whole app",
+        "second": "If one item"
+      }
+    },
+    "alert-dialog-toast": {
+      "shared": ["Tells the user something.", "In a few words.", "Appears over the screen."],
+      "differences": [
+        {
+          "label": "Flow",
+          "first": "Stops and waits",
+          "second": "Carries on"
+        },
+        {
+          "label": "Closes",
+          "first": "When OK is pressed",
+          "second": "By itself after a moment"
+        },
+        {
+          "label": "Position",
+          "first": "The middle of the screen",
+          "second": "The bottom or top of the screen"
+        },
+        {
+          "label": "Example",
+          "first": "Payment failed",
+          "second": "Coupon added"
+        }
+      ],
+      "summary": {
+        "question": "Must the user read it before going on?",
+        "first": "If so",
+        "second": "If it can be missed"
+      }
+    },
+    "non-modal-popup-modal-dialog": {
+      "shared": [
+        "Appears as a small window over the page.",
+        "Can be closed with a close button.",
+        "Holds content about the current screen."
+      ],
+      "differences": [
+        {
+          "label": "Page behind",
+          "first": "Still usable",
+          "second": "Blocked until the user responds"
+        },
+        {
+          "label": "Background",
+          "first": "Unchanged",
+          "second": "Dimmed"
+        },
+        {
+          "label": "Focus",
+          "first": "Stays on the page",
+          "second": "Trapped in the window"
+        },
+        {
+          "label": "Example",
+          "first": "Coupon notice",
+          "second": "Payment confirmation"
+        }
+      ],
+      "summary": {
+        "question": "Must the page behind be blocked?",
+        "first": "If not",
+        "second": "If so"
+      }
+    },
+    "bottom-sheet-drawer": {
+      "shared": [
+        "A panel that slides in from an edge of the screen.",
+        "Covers the screen behind, which returns when it closes.",
+        "Closes with an outside press or a close button."
+      ],
+      "differences": [
+        {
+          "label": "Comes from",
+          "first": "The bottom",
+          "second": "The left or right"
+        },
+        {
+          "label": "Holds",
+          "first": "A short task or options",
+          "second": "Menus, browsing, settings"
+        },
+        {
+          "label": "Size",
+          "first": "As tall as its content",
+          "second": "The full height of the screen"
+        },
+        {
+          "label": "Example",
+          "first": "Share a product",
+          "second": "Browse categories"
+        }
+      ],
+      "summary": {
+        "question": "Is it a short task, or a menu to browse?",
+        "first": "If a short task",
+        "second": "If a menu"
+      }
+    },
+    "alert-banner-push-notification": {
+      "shared": [
+        "Tells the user something new.",
+        "Pressing it can open the related screen.",
+        "Holds a short title and a line or two."
+      ],
+      "differences": [
+        {
+          "label": "Shows in",
+          "first": "The app or site itself",
+          "second": "The phone's notification area"
+        },
+        {
+          "label": "App not open",
+          "first": "Not seen",
+          "second": "Still received"
+        },
+        {
+          "label": "Permission",
+          "first": "Not needed",
+          "second": "The user must allow it"
+        },
+        {
+          "label": "Example",
+          "first": "Maintenance notice",
+          "second": "Your order has shipped"
+        }
+      ],
+      "summary": {
+        "question": "Must it reach users when the app is not open?",
+        "first": "If in the app is enough",
+        "second": "If so"
+      }
+    },
+    "alert-confirmation-dialog": {
+      "shared": [
+        "Opens as a modal in the middle and stops the flow.",
+        "The screen behind is blocked until the user responds.",
+        "Holds a short title and description."
+      ],
+      "differences": [
+        {
+          "label": "Buttons",
+          "first": "One OK",
+          "second": "Cancel and a confirm action"
+        },
+        {
+          "label": "Gets",
+          "first": "Acknowledgement",
+          "second": "A decision to go on or not"
+        },
+        {
+          "label": "After",
+          "first": "The flow carries on",
+          "second": "Depends on the choice"
+        },
+        {
+          "label": "Example",
+          "first": "Your session has expired",
+          "second": "Delete this notice?"
+        }
+      ],
+      "summary": {
+        "question": "Is there a choice to make?",
+        "first": "If not",
+        "second": "If so"
+      }
+    },
+    "helper-text-error-message": {
+      "shared": [
+        "A short text right below the field.",
+        "Linked to the field so screen readers read them together.",
+        "Helps the user fill the field in correctly."
+      ],
+      "differences": [
+        {
+          "label": "Shows",
+          "first": "From the start",
+          "second": "After a mistake"
+        },
+        {
+          "label": "Says",
+          "first": "The rule for the field",
+          "second": "What to fix"
+        },
+        {
+          "label": "Colour",
+          "first": "A quiet colour, such as grey",
+          "second": "Red, with an icon"
+        },
+        {
+          "label": "Example",
+          "first": "Use at least 8 characters",
+          "second": "The password is too short"
+        }
+      ],
+      "summary": {
+        "question": "Is something wrong with the input?",
+        "first": "If not yet",
+        "second": "If so"
+      }
+    },
+    "placeholder-label": {
+      "shared": ["Tells the user what goes in a field.", "A short text in or right by the field."],
+      "differences": [
+        {
+          "label": "Position",
+          "first": "Inside the field",
+          "second": "Above or beside the field"
+        },
+        {
+          "label": "After typing",
+          "first": "Disappears",
+          "second": "Stays"
+        },
+        {
+          "label": "Holds",
+          "first": "An example of the format",
+          "second": "The field's name"
+        },
+        {
+          "label": "Screen readers",
+          "first": "May not read it as the name",
+          "second": "Read it as the field's name"
+        },
+        {
+          "label": "Example",
+          "first": "555-123-4567",
+          "second": "Phone number"
+        }
+      ],
+      "summary": {
+        "question": "Is it an example to show, or the field's name?",
+        "first": "If an example",
+        "second": "If the name"
+      }
+    },
+    "autocomplete-search-suggestion": {
+      "shared": [
+        "Shows a list of search terms below the search field.",
+        "Choosing one searches for it.",
+        "The arrow keys move through the list."
+      ],
+      "differences": [
+        {
+          "label": "Shows",
+          "first": "While typing",
+          "second": "Before typing, or with the results"
+        },
+        {
+          "label": "Based on",
+          "first": "Words that start with what was typed",
+          "second": "Related or popular searches"
+        },
+        {
+          "label": "Updates",
+          "first": "With each character",
+          "second": "By screen or over time"
+        },
+        {
+          "label": "Example",
+          "first": "wirel → wireless earbuds",
+          "second": "People also search for"
+        }
+      ],
+      "summary": {
+        "question": "Does it complete what the user is typing?",
+        "first": "If so",
+        "second": "If it suggests other searches"
+      }
+    },
+    "pagination-infinite-scroll": {
+      "shared": [
+        "Splits a long list and shows it a part at a time.",
+        "Loads less at once, so the first screen shows quickly.",
+        "Needs to show whether more items remain."
+      ],
+      "differences": [
+        {
+          "label": "Next items",
+          "first": "Pressing a page number",
+          "second": "Load as the user scrolls down"
+        },
+        {
+          "label": "Finding a spot again",
+          "first": "Easy, by page number",
+          "second": "Easily lost on returning"
+        },
+        {
+          "label": "Page footer",
+          "first": "Easy to reach",
+          "second": "Hard to reach"
+        },
+        {
+          "label": "Suits",
+          "first": "Search results, order history",
+          "second": "Feeds, photo lists"
+        }
+      ],
+      "summary": {
+        "question": "Will users need to find a particular spot again?",
+        "first": "If so",
+        "second": "If they just keep reading"
+      }
+    },
+    "progress-bar-step-indicator": {
+      "shared": [
+        "Shows how far a task has come.",
+        "Shows what is left, helping users finish.",
+        "Fills up or moves along as the task goes on."
+      ],
+      "differences": [
+        {
+          "label": "Shows",
+          "first": "The share completed",
+          "second": "The name of the current step"
+        },
+        {
+          "label": "Moves",
+          "first": "Continuously",
+          "second": "Step by step"
+        },
+        {
+          "label": "Step names",
+          "first": "None",
+          "second": "Yes"
+        },
+        {
+          "label": "Example",
+          "first": "Uploading photos 70%",
+          "second": "Cart → Payment → Done"
+        }
+      ],
+      "summary": {
+        "question": "Are there named steps?",
+        "first": "If not",
+        "second": "If so"
+      }
+    },
+    "accordion-read-more": {
+      "shared": [
+        "Shows part at first and expands when pressed.",
+        "What opens can be collapsed again.",
+        "Opens in place, without leaving the page."
+      ],
+      "differences": [
+        {
+          "label": "Expands",
+          "first": "One of several headings",
+          "second": "One long text"
+        },
+        {
+          "label": "Collapsed",
+          "first": "Only headings show",
+          "second": "The start of the text shows"
+        },
+        {
+          "label": "Pressed",
+          "first": "The whole heading row",
+          "second": "A Read more link at the end"
+        },
+        {
+          "label": "Example",
+          "first": "Frequently asked questions",
+          "second": "A long product description"
+        }
+      ],
+      "summary": {
+        "question": "Does the user choose among several items to open?",
+        "first": "If several",
+        "second": "If one long text"
+      }
+    },
+    "filter-sort": {
+      "shared": [
+        "Sits above a list and changes how the results are seen.",
+        "The underlying data does not change.",
+        "Shows which setting is applied."
+      ],
+      "differences": [
+        {
+          "label": "Changes",
+          "first": "Which items show",
+          "second": "The order of items"
+        },
+        {
+          "label": "Result count",
+          "first": "Can shrink",
+          "second": "Stays the same"
+        },
+        {
+          "label": "At once",
+          "first": "Several conditions together",
+          "second": "One order"
+        },
+        {
+          "label": "Example",
+          "first": "Free delivery only",
+          "second": "Lowest price first"
+        }
+      ],
+      "summary": {
+        "question": "Does the number of items shown change?",
+        "first": "If so",
+        "second": "If only the order changes"
+      }
+    },
+    "kebab-meatballs": {
+      "shared": [
+        "Hides more actions behind a three-dot icon.",
+        "Pressing it opens the same kind of action menu.",
+        "Sits beside an item and acts on that item only."
+      ],
+      "differences": [
+        {
+          "label": "Dots",
+          "first": "Vertical",
+          "second": "Horizontal"
+        },
+        {
+          "label": "Common in",
+          "first": "Android, at the end of list rows",
+          "second": "iOS and the web, on card corners"
+        },
+        {
+          "label": "Fits",
+          "first": "Narrow, tall spaces",
+          "second": "Wide, short spaces"
+        }
+      ],
+      "summary": {
+        "question": "Which platform's convention does the product follow?",
+        "first": "If Android",
+        "second": "If iOS or the web"
+      }
+    },
+    "share-export": {
+      "shared": [
+        "Takes content out of the app.",
+        "The original stays as it is.",
+        "Usually starts from a menu or an icon button."
+      ],
+      "differences": [
+        {
+          "label": "Result",
+          "first": "Sent to a person or app",
+          "second": "A file"
+        },
+        {
+          "label": "The user picks",
+          "first": "Who or which app receives it",
+          "second": "File format and date range"
+        },
+        {
+          "label": "Goes to",
+          "first": "Other apps, such as chat or email",
+          "second": "The device, or other software"
+        },
+        {
+          "label": "Example",
+          "first": "Send an order to a friend",
+          "second": "Download orders as CSV"
+        }
+      ],
+      "summary": {
+        "question": "Is it going to someone else?",
+        "first": "If so",
+        "second": "If it is needed as a file"
+      }
+    },
+    "close-back": {
+      "shared": [
+        "Leaves what is on screen and returns to what came before.",
+        "Sits as an icon in a top corner.",
+        "As an icon alone, it needs an accessible name."
+      ],
+      "differences": [
+        {
+          "label": "Icon",
+          "first": "X",
+          "second": "Left arrow"
+        },
+        {
+          "label": "Acts on",
+          "first": "A floating window, sheet or modal",
+          "second": "The screen the user came to"
+        },
+        {
+          "label": "After",
+          "first": "The screen under the window shows again",
+          "second": "Goes to the previous screen"
+        },
+        {
+          "label": "Position",
+          "first": "Top right",
+          "second": "Top left"
+        }
+      ],
+      "summary": {
+        "question": "Does it end a window floating over the screen?",
+        "first": "If it closes a window",
+        "second": "If it goes to the previous screen"
+      }
+    },
+    "refresh-undo": {
+      "shared": [
+        "Both often use a curved arrow icon, which causes confusion.",
+        "Pressing it changes what is on screen.",
+        "As an icon alone, it needs an accessible name."
+      ],
+      "differences": [
+        {
+          "label": "Does",
+          "first": "Loads the latest data again",
+          "second": "Cancels what was just done"
+        },
+        {
+          "label": "Acts on",
+          "first": "The whole screen or a list",
+          "second": "The last action"
+        },
+        {
+          "label": "Arrow",
+          "first": "An arrow going round in a circle",
+          "second": "An arrow curving back to the left"
+        },
+        {
+          "label": "Example",
+          "first": "Refresh the order list",
+          "second": "Undo deleting a notice"
+        }
+      ],
+      "summary": {
+        "question": "Is new data needed, or should the last action be cancelled?",
+        "first": "If new data",
+        "second": "If cancelling"
+      }
+    },
+    "search-zoom-in": {
+      "shared": [
+        "Both use a magnifying glass icon.",
+        "Helps the user see what they want.",
+        "As an icon alone, it needs an accessible name."
+      ],
+      "differences": [
+        {
+          "label": "Does",
+          "first": "Finds content by a search term",
+          "second": "Shows the item larger"
+        },
+        {
+          "label": "After",
+          "first": "A search field opens",
+          "second": "The same item is magnified"
+        },
+        {
+          "label": "Icon",
+          "first": "A magnifying glass",
+          "second": "A magnifying glass with +"
+        },
+        {
+          "label": "Example",
+          "first": "Search products",
+          "second": "Zoom into a product photo"
+        }
+      ],
+      "summary": {
+        "question": "Is the user looking for something else, or enlarging what is on screen?",
+        "first": "If finding",
+        "second": "If enlarging"
+      }
+    },
+    "edit-compose": {
+      "shared": [
+        "Both often use a pencil icon.",
+        "Pressing it opens a place to write.",
+        "Changes apply once they are saved."
+      ],
+      "differences": [
+        {
+          "label": "Acts on",
+          "first": "An existing item",
+          "second": "A new item"
+        },
+        {
+          "label": "Field",
+          "first": "Filled with the current content",
+          "second": "Empty"
+        },
+        {
+          "label": "Position",
+          "first": "Beside the item",
+          "second": "Above the list, or a floating button"
+        },
+        {
+          "label": "Example",
+          "first": "Edit a review",
+          "second": "Write a new review"
+        }
+      ],
+      "summary": {
+        "question": "Is it changing an existing item?",
+        "first": "If existing",
+        "second": "If new"
+      }
+    },
+    "dropdown-picker": {
+      "shared": [
+        "Pressing it opens a chooser that closes on a choice.",
+        "The user chooses from set values instead of typing.",
+        "The chosen value shows on the button."
+      ],
+      "differences": [
+        {
+          "label": "Opens",
+          "first": "A list of options",
+          "second": "A dedicated chooser, such as a calendar or time wheel"
+        },
+        {
+          "label": "Suits",
+          "first": "A few short options",
+          "second": "Structured values, such as dates and times"
+        },
+        {
+          "label": "Choosing",
+          "first": "Pressing one item in the list",
+          "second": "Moving between months and days"
+        },
+        {
+          "label": "Example",
+          "first": "Delivery note",
+          "second": "Delivery date"
+        }
+      ],
+      "summary": {
+        "question": "Is a plain list of options enough?",
+        "first": "If a list is enough",
+        "second": "If browsing is needed"
+      }
+    },
+    "carousel-horizontal-scroll": {
+      "shared": [
+        "Lays items out in a row that moves sideways.",
+        "Needs to show that more items lie off screen.",
+        "Can be swiped by touch."
+      ],
+      "differences": [
+        {
+          "label": "Moves by",
+          "first": "One slide, stopping in place",
+          "second": "Freely, stopping anywhere"
+        },
+        {
+          "label": "Position shown",
+          "first": "Dots or a slide number",
+          "second": "Usually none, a cut-off next item"
+        },
+        {
+          "label": "Buttons",
+          "first": "Previous and next",
+          "second": "None, or optional"
+        },
+        {
+          "label": "Example",
+          "first": "Promotion banners",
+          "second": "A row of recommended products"
+        }
+      ],
+      "summary": {
+        "question": "Does it show one item at a time?",
+        "first": "If one at a time",
+        "second": "If several are skimmed"
+      }
+    },
+    "top-bar-bottom-tab-bar": {
+      "shared": [
+        "Fixed to an edge of the screen, staying put while scrolling.",
+        "Appears in the same place throughout the app.",
+        "Holds icon buttons."
+      ],
+      "differences": [
+        {
+          "label": "Position",
+          "first": "Top of the screen",
+          "second": "Bottom of the screen"
+        },
+        {
+          "label": "Holds",
+          "first": "The screen title, back and screen actions",
+          "second": "Three to five main destinations"
+        },
+        {
+          "label": "Per screen",
+          "first": "Title and buttons change",
+          "second": "Same items, only the selection changes"
+        },
+        {
+          "label": "Example",
+          "first": "Order details title and Share",
+          "second": "Home, Search, Cart, Account"
+        }
+      ],
+      "summary": {
+        "question": "Does it move between the main areas of the app?",
+        "first": "If one screen",
+        "second": "If between main areas"
+      }
+    },
+    "floating-action-button-sticky-action-bar": {
+      "shared": [
+        "Stays at the bottom of the screen while scrolling.",
+        "Keeps the main action within reach at all times.",
+        "Needs space below the content so nothing stays hidden."
+      ],
+      "differences": [
+        {
+          "label": "Shape",
+          "first": "One round button",
+          "second": "A bar the width of the screen"
+        },
+        {
+          "label": "Holds",
+          "first": "One action",
+          "second": "A summary, such as the price, with a button"
+        },
+        {
+          "label": "Position",
+          "first": "Floating at the bottom right",
+          "second": "Attached to the bottom edge"
+        },
+        {
+          "label": "Example",
+          "first": "Write a post",
+          "second": "Total $39 · Buy now"
+        }
+      ],
+      "summary": {
+        "question": "Is there information to show with the button?",
+        "first": "If not",
+        "second": "If so"
+      }
+    },
+    "text-field-textarea": {
+      "shared": [
+        "The user types text in.",
+        "Labels, helper text and error messages attach the same way."
+      ],
+      "differences": [
+        {
+          "label": "Lines",
+          "first": "One",
+          "second": "Several"
+        },
+        {
+          "label": "Enter key",
+          "first": "Submits, or moves to the next field",
+          "second": "Starts a new line"
+        },
+        {
+          "label": "Height",
+          "first": "Fixed",
+          "second": "Grows with the text, or resizable"
+        },
+        {
+          "label": "Example",
+          "first": "Recipient name",
+          "second": "Delivery note"
+        }
+      ],
+      "summary": {
+        "question": "Does the text need line breaks?",
+        "first": "If not",
+        "second": "If so"
+      }
+    },
+    "password-otp": {
+      "shared": [
+        "Handles the value so others cannot see it.",
+        "Used to confirm who the user is.",
+        "Should not block pasting or autofill."
+      ],
+      "differences": [
+        {
+          "label": "Lifetime",
+          "first": "Until it is changed",
+          "second": "Once, then it expires"
+        },
+        {
+          "label": "Set by",
+          "first": "The user",
+          "second": "Sent by the service"
+        },
+        {
+          "label": "Format",
+          "first": "Any letters, digits and symbols",
+          "second": "Four to six digits"
+        },
+        {
+          "label": "Field",
+          "first": "One masked field",
+          "second": "One box per digit, numeric keypad"
+        }
+      ],
+      "summary": {
+        "question": "Does the user set it and keep using it?",
+        "first": "If so",
+        "second": "If it is sent for one use"
+      }
+    },
+    "clear-show-password": {
+      "shared": [
+        "An icon button inside the right end of the field.",
+        "Useful once the field has a value.",
+        "As an icon alone, it needs an accessible name."
+      ],
+      "differences": [
+        {
+          "label": "Does",
+          "first": "Clears the value",
+          "second": "Reveals the masked value"
+        },
+        {
+          "label": "Value",
+          "first": "Removed",
+          "second": "Kept"
+        },
+        {
+          "label": "Icon",
+          "first": "X",
+          "second": "An eye"
+        },
+        {
+          "label": "After",
+          "first": "Focus stays in the empty field",
+          "second": "Pressing again hides it"
+        }
+      ],
+      "summary": {
+        "question": "Does it remove the value?",
+        "first": "If so",
+        "second": "If it only shows it"
+      }
+    },
+    "character-counter-max-length": {
+      "shared": ["Both deal with how long the input can be.", "Sit close to the field."],
+      "differences": [
+        {
+          "label": "Does",
+          "first": "Shows the current length",
+          "second": "Stops input past a set length"
+        },
+        {
+          "label": "Past the limit",
+          "first": "Says so and lets the user trim",
+          "second": "Nothing more is typed"
+        },
+        {
+          "label": "Visible",
+          "first": "A number such as 12/100",
+          "second": "Possibly nothing"
+        },
+        {
+          "label": "Together",
+          "first": "Works without a limit",
+          "second": "Needs a counter so users know why typing stops"
+        }
+      ],
+      "summary": {
+        "question": "Must input stop at the limit?",
+        "first": "If a warning is enough",
+        "second": "If it must stop"
+      }
+    },
+    "numeric-keypad-keyboard": {
+      "shared": [
+        "On mobile, appears at the bottom when a field is pressed.",
+        "Set by the field's type and its inputmode attribute."
+      ],
+      "differences": [
+        {
+          "label": "Keys",
+          "first": "Mostly digits",
+          "second": "Letters, digits and symbols"
+        },
+        {
+          "label": "Key size",
+          "first": "Large",
+          "second": "Small"
+        },
+        {
+          "label": "Suits",
+          "first": "Codes, amounts, quantities",
+          "second": "Names, addresses, notes"
+        },
+        {
+          "label": "Example",
+          "first": "Verification code",
+          "second": "Delivery note"
+        }
+      ],
+      "summary": {
+        "question": "Is the input digits only?",
+        "first": "If digits only",
+        "second": "If letters too"
+      }
+    },
+    "date-input-date-picker": {
+      "shared": [
+        "Takes a date.",
+        "Stores the value in a set format.",
+        "Must block or flag dates that cannot be chosen."
+      ],
+      "differences": [
+        {
+          "label": "Entry",
+          "first": "Typed on the keyboard",
+          "second": "Pressed on a calendar"
+        },
+        {
+          "label": "Suits",
+          "first": "Dates already known, such as a birthday",
+          "second": "Dates to pick, such as delivery"
+        },
+        {
+          "label": "Weekday",
+          "first": "Hard to see",
+          "second": "Easy to see"
+        },
+        {
+          "label": "Example",
+          "first": "Date of birth",
+          "second": "Preferred delivery date"
+        }
+      ],
+      "summary": {
+        "question": "Does the user already know the date?",
+        "first": "If so",
+        "second": "If they pick from a calendar"
+      }
+    },
+    "required-optional": {
+      "shared": [
+        "Tells whether a field must be filled in.",
+        "A short mark beside the label.",
+        "Should be marked the same way across the form."
+      ],
+      "differences": [
+        {
+          "label": "Left empty",
+          "first": "The form cannot be sent",
+          "second": "The form is sent"
+        },
+        {
+          "label": "Mark",
+          "first": "* or (required)",
+          "second": "(optional)"
+        },
+        {
+          "label": "Mark this when",
+          "first": "Few fields are required",
+          "second": "Few fields are optional"
+        },
+        {
+          "label": "Example",
+          "first": "Recipient name",
+          "second": "Delivery note"
+        }
+      ],
+      "summary": {
+        "question": "Can the user go on with it empty?",
+        "first": "If not",
+        "second": "If so"
+      }
+    },
+    "badge-notification-dot": {
+      "shared": [
+        "Sits on the corner of an icon or menu item.",
+        "Says there is something new to check.",
+        "Goes away once checked."
+      ],
+      "differences": [
+        {
+          "label": "Shows",
+          "first": "A count",
+          "second": "Only that there is something"
+        },
+        {
+          "label": "Size",
+          "first": "Wide enough for a number",
+          "second": "A small dot"
+        },
+        {
+          "label": "Many",
+          "first": "Shortened, such as 99+",
+          "second": "No change"
+        },
+        {
+          "label": "Example",
+          "first": "Cart 3",
+          "second": "New announcement"
+        }
+      ],
+      "summary": {
+        "question": "Does the count matter?",
+        "first": "If so",
+        "second": "If only presence matters"
+      }
+    },
+    "onboarding-coach-mark": {
+      "shared": [
+        "Guidance for people new to the product.",
+        "Must be possible to skip or close.",
+        "Does not come back once seen."
+      ],
+      "differences": [
+        {
+          "label": "Covers",
+          "first": "The product as a whole",
+          "second": "One element on screen"
+        },
+        {
+          "label": "Shows",
+          "first": "On first launch",
+          "second": "On first visit to that screen"
+        },
+        {
+          "label": "Form",
+          "first": "Several screens to swipe through",
+          "second": "A callout pointing at a highlighted element"
+        },
+        {
+          "label": "Example",
+          "first": "Three main features",
+          "second": "The new filter button"
+        }
+      ],
+      "summary": {
+        "question": "Does it introduce the product, or point at one spot on screen?",
+        "first": "If the product",
+        "second": "If one spot"
+      }
+    },
+    "dim-blur": {
+      "shared": [
+        "Covers the background behind a modal or sheet.",
+        "Draws attention to the window in front.",
+        "The background content itself does not change."
+      ],
+      "differences": [
+        {
+          "label": "Changes",
+          "first": "Brightness",
+          "second": "Sharpness"
+        },
+        {
+          "label": "Background",
+          "first": "Shapes and text still show",
+          "second": "Blurred, hard to make out"
+        },
+        {
+          "label": "Cost",
+          "first": "Light",
+          "second": "Can be heavy on some devices"
+        },
+        {
+          "label": "Example",
+          "first": "Behind a delete confirmation",
+          "second": "Behind a control centre"
+        }
+      ],
+      "summary": {
+        "question": "Should the background be hard to make out?",
+        "first": "If it may show",
+        "second": "If it should be hidden"
+      }
+    },
+    "like-wishlist": {
+      "shared": [
+        "A heart fills when pressed and empties when pressed again.",
+        "The state changes as soon as it is pressed."
+      ],
+      "differences": [
+        {
+          "label": "For",
+          "first": "Content, such as posts and photos",
+          "second": "Products"
+        },
+        {
+          "label": "Purpose",
+          "first": "Reacting",
+          "second": "Coming back later"
+        },
+        {
+          "label": "Seen by",
+          "first": "Others see the count",
+          "second": "Only the user"
+        },
+        {
+          "label": "Collected",
+          "first": "Usually not",
+          "second": "In a wishlist"
+        }
+      ],
+      "summary": {
+        "question": "Will the user come back to it?",
+        "first": "If only reacting",
+        "second": "If so"
+      }
+    },
+    "wishlist-cart": {
+      "shared": [
+        "Keeps products in a list.",
+        "Shows the saved products in one place.",
+        "Added with one button on the product page."
+      ],
+      "differences": [
+        {
+          "label": "Purpose",
+          "first": "Looking again later",
+          "second": "Products to pay for"
+        },
+        {
+          "label": "Quantity and options",
+          "first": "Not chosen",
+          "second": "Chosen"
+        },
+        {
+          "label": "Next step",
+          "first": "Comparing and deciding",
+          "second": "Checkout"
+        },
+        {
+          "label": "Example",
+          "first": "A shirt the user likes",
+          "second": "Two shirts to buy now"
+        }
+      ],
+      "summary": {
+        "question": "Is the user about to pay?",
+        "first": "If for later",
+        "second": "If so"
+      }
+    },
+    "bookmark-like": {
+      "shared": [
+        "The icon fills when pressed and empties when pressed again.",
+        "Sits side by side next to a post or content."
+      ],
+      "differences": [
+        {
+          "label": "Icon",
+          "first": "A bookmark",
+          "second": "A heart"
+        },
+        {
+          "label": "Purpose",
+          "first": "Keeping it to read later",
+          "second": "Showing appreciation"
+        },
+        {
+          "label": "Seen by",
+          "first": "Only the user",
+          "second": "Others see the count"
+        },
+        {
+          "label": "Collected",
+          "first": "In a saved list",
+          "second": "Usually not"
+        }
+      ],
+      "summary": {
+        "question": "Will the user come back to it?",
+        "first": "If so",
+        "second": "If only reacting"
+      }
+    },
+    "follow-subscribe-to-notifications": {
+      "shared": [
+        "Brings in news from a particular account or source.",
+        "Can be turned off or undone at any time."
+      ],
+      "differences": [
+        {
+          "label": "Arrives in",
+          "first": "The user's feed",
+          "second": "Phone notifications"
+        },
+        {
+          "label": "The user chooses",
+          "first": "Whether to follow",
+          "second": "Which updates to get"
+        },
+        {
+          "label": "Seen by",
+          "first": "Shows in the follower count",
+          "second": "Only the user"
+        },
+        {
+          "label": "Example",
+          "first": "Follow an account",
+          "second": "Notify me about new posts"
+        }
+      ],
+      "summary": {
+        "question": "Should new posts show in the feed, or arrive as notifications?",
+        "first": "If in the feed",
+        "second": "If as notifications"
+      }
+    },
+    "share-copy-link": {
+      "shared": ["Passes content on to others.", "Often sit together in the same menu."],
+      "differences": [
+        {
+          "label": "After",
+          "first": "A sheet to choose an app or person",
+          "second": "Copied to the clipboard at once"
+        },
+        {
+          "label": "Carries",
+          "first": "Title, image and link",
+          "second": "The address only"
+        },
+        {
+          "label": "Next",
+          "first": "Sent right away",
+          "second": "The user pastes it"
+        },
+        {
+          "label": "Feedback",
+          "first": "The share sheet opens",
+          "second": "A toast saying it was copied"
+        }
+      ],
+      "summary": {
+        "question": "Should the user choose where it goes?",
+        "first": "If so",
+        "second": "If only the address"
+      }
+    },
+    "rating-review": {
+      "shared": [
+        "Lets people record their experience.",
+        "Helps others decide.",
+        "Often collected together on one screen."
+      ],
+      "differences": [
+        {
+          "label": "Collects",
+          "first": "A score from 1 to 5",
+          "second": "Written text"
+        },
+        {
+          "label": "Takes",
+          "first": "Seconds",
+          "second": "Minutes"
+        },
+        {
+          "label": "Used for",
+          "first": "Averages and sorting",
+          "second": "Specific pros and cons"
+        },
+        {
+          "label": "Example",
+          "first": "Four stars",
+          "second": "Delivery was fast"
+        }
+      ],
+      "summary": {
+        "question": "Are specific reasons needed?",
+        "first": "If a score is enough",
+        "second": "If so"
+      }
+    },
+    "recently-viewed-wishlist": {
+      "shared": ["Shows products gathered in a list.", "Makes them easy to find again."],
+      "differences": [
+        {
+          "label": "Added",
+          "first": "Automatically, when viewed",
+          "second": "When the user presses a button"
+        },
+        {
+          "label": "Intent",
+          "first": "None",
+          "second": "Interest"
+        },
+        {
+          "label": "Removed",
+          "first": "Oldest drop off first",
+          "second": "Stays until the user removes it"
+        },
+        {
+          "label": "Example",
+          "first": "Sneakers viewed yesterday",
+          "second": "A saved shirt"
+        }
+      ],
+      "summary": {
+        "question": "Did the user choose the items?",
+        "first": "If only viewed",
+        "second": "If so"
+      }
+    },
+    "like-reaction": {
+      "shared": [
+        "Leaves a reaction on content.",
+        "Applies at once and undoes when pressed again.",
+        "Shows the number of reactions."
+      ],
+      "differences": [
+        {
+          "label": "Choices",
+          "first": "One heart",
+          "second": "Several feelings"
+        },
+        {
+          "label": "How",
+          "first": "One press",
+          "second": "A long press or a menu to pick from"
+        },
+        {
+          "label": "Tells",
+          "first": "Only that it was liked",
+          "second": "Which feeling"
+        },
+        {
+          "label": "Example",
+          "first": "12 likes",
+          "second": "Haha, Sad"
+        }
+      ],
+      "summary": {
+        "question": "Do feelings need telling apart?",
+        "first": "If not",
+        "second": "If so"
+      }
+    },
+    "save-download": {
+      "shared": ["Keeps something to use later.", "Starts with one button."],
+      "differences": [
+        {
+          "label": "Kept in",
+          "first": "A list in the app",
+          "second": "The device's storage"
+        },
+        {
+          "label": "Opened in",
+          "first": "The app",
+          "second": "A files app or other software"
+        },
+        {
+          "label": "If the original changes",
+          "first": "The change shows",
+          "second": "The downloaded copy stays as it was"
+        },
+        {
+          "label": "Example",
+          "first": "Save a receipt in the app",
+          "second": "Download the receipt as PDF"
+        }
+      ],
+      "summary": {
+        "question": "Is it needed outside the app?",
+        "first": "If in the app",
+        "second": "If so"
+      }
+    },
+    "history-back-hierarchy-back": {
+      "shared": [
+        "Shown as a left arrow button.",
+        "Sits at the top left.",
+        "Leaves the current screen for another one."
+      ],
+      "differences": [
+        {
+          "label": "Goes to",
+          "first": "The screen seen just before",
+          "second": "The screen one level up"
+        },
+        {
+          "label": "Based on",
+          "first": "Visit order",
+          "second": "The structure of the content"
+        },
+        {
+          "label": "After a direct link",
+          "first": "May leave the app",
+          "second": "Goes to the parent screen"
+        },
+        {
+          "label": "Example",
+          "first": "Back to notifications",
+          "second": "Up to Earbuds"
+        }
+      ],
+      "summary": {
+        "question": "Should it retrace the way the user came?",
+        "first": "If so",
+        "second": "If it should go up a level"
+      }
+    },
+    "fixed-header-sticky-header": {
+      "shared": [
+        "Stays at the top while scrolling.",
+        "Keeps a title or main actions in view.",
+        "Should stay short, since it covers content."
+      ],
+      "differences": [
+        {
+          "label": "Sticks",
+          "first": "From the start",
+          "second": "When it reaches the top from its own place"
+        },
+        {
+          "label": "Starts at",
+          "first": "The top of the screen",
+          "second": "Anywhere, even mid-content"
+        },
+        {
+          "label": "Range",
+          "first": "The whole page",
+          "second": "Pushed away once its section ends"
+        },
+        {
+          "label": "Example",
+          "first": "Site header",
+          "second": "Date dividers in a list"
+        }
+      ],
+      "summary": {
+        "question": "Does the header start at the very top?",
+        "first": "If so",
+        "second": "If it starts lower"
+      }
+    },
+    "breadcrumb-hierarchy-back": {
+      "shared": [
+        "Leads up the structure of the content.",
+        "Goes to the same place whatever the visit order.",
+        "Sits near the top of the screen."
+      ],
+      "differences": [
+        {
+          "label": "Shows",
+          "first": "The full path",
+          "second": "Only the level above"
+        },
+        {
+          "label": "Moves",
+          "first": "Straight to any level",
+          "second": "One level at a time"
+        },
+        {
+          "label": "Space",
+          "first": "Takes a row",
+          "second": "One button"
+        },
+        {
+          "label": "Example",
+          "first": "Home › Electronics › Earbuds",
+          "second": "← Earbuds"
+        }
+      ],
+      "summary": {
+        "question": "Do users need to skip several levels?",
+        "first": "If so",
+        "second": "If one level is enough"
+      }
+    },
+    "popover-dropdown-menu": {
+      "shared": [
+        "Pressing a button opens a small window below it.",
+        "Closes with an outside press or the Esc key.",
+        "Used without leaving the current screen."
+      ],
+      "differences": [
+        {
+          "label": "Holds",
+          "first": "Text, inputs and settings",
+          "second": "A list of commands"
+        },
+        {
+          "label": "On a choice",
+          "first": "Stays open while values are combined",
+          "second": "Runs at once and closes"
+        },
+        {
+          "label": "Keyboard",
+          "first": "Tab moves through it",
+          "second": "Arrow keys move through items"
+        },
+        {
+          "label": "Example",
+          "first": "Delivery options",
+          "second": "Copy, Share, Delete"
+        }
+      ],
+      "summary": {
+        "question": "Does a choice run straight away?",
+        "first": "If values are combined",
+        "second": "If so"
+      }
+    },
+    "optimistic-ui-skeleton": {
+      "shared": [
+        "Makes waiting for the server feel shorter.",
+        "Matches the real result once the response arrives."
+      ],
+      "differences": [
+        {
+          "label": "When",
+          "first": "After the user acts",
+          "second": "While content loads"
+        },
+        {
+          "label": "Shows first",
+          "first": "The successful result",
+          "second": "Grey outlines"
+        },
+        {
+          "label": "On failure",
+          "first": "Reverts and tells the user",
+          "second": "Turns into an error state"
+        },
+        {
+          "label": "Example",
+          "first": "A like fills at once",
+          "second": "List outlines draw first"
+        }
+      ],
+      "summary": {
+        "question": "Is it the result of something the user just did?",
+        "first": "If so",
+        "second": "If content is loading"
+      }
+    },
+    "select-dropdown-menu": {
+      "shared": [
+        "Both open a list on click and take one choice.",
+        "When the list closes, only the trigger stays."
+      ],
+      "differences": [
+        {
+          "label": "What you pick",
+          "first": "A value",
+          "second": "A command"
+        },
+        {
+          "label": "Afterwards",
+          "first": "The choice stays on the button",
+          "second": "It runs and the menu closes"
+        },
+        {
+          "label": "Form submit",
+          "first": "The value is submitted",
+          "second": "Not part of the form"
+        },
+        {
+          "label": "Example",
+          "first": "Delivery method",
+          "second": "Cancel order, view receipt"
+        }
+      ],
+      "summary": {
+        "question": "Is the choice saved later with the form?",
+        "first": "If saved",
+        "second": "If it runs now"
+      }
+    },
+    "select-combobox": {
+      "shared": ["Both pick one item from a fixed list.", "The chosen value stays in the field."],
+      "differences": [
+        {
+          "label": "How you find it",
+          "first": "Open and scan",
+          "second": "Type and narrow"
+        },
+        {
+          "label": "Good size",
+          "first": "About 15 or fewer",
+          "second": "Dozens or more"
+        },
+        {
+          "label": "Keyboard",
+          "first": "Arrow keys",
+          "second": "Type, then arrow keys"
+        },
+        {
+          "label": "Example",
+          "first": "Delivery method, sort",
+          "second": "City, country, address"
+        }
+      ],
+      "summary": {
+        "question": "Do all the options fit at a glance?",
+        "first": "If they fit",
+        "second": "If there are too many"
+      }
+    },
+    "switch-toggle-button": {
+      "shared": [
+        "Both flip between on and off with a press.",
+        "The new state applies immediately."
+      ],
+      "differences": [
+        {
+          "label": "Meaning",
+          "first": "A setting is on",
+          "second": "The button stays pressed"
+        },
+        {
+          "label": "Look",
+          "first": "A sliding knob",
+          "second": "A filled button"
+        },
+        {
+          "label": "Announced as",
+          "first": "On/off (role=switch)",
+          "second": "Pressed (aria-pressed)"
+        },
+        {
+          "label": "Example",
+          "first": "Wi-Fi, notifications",
+          "second": "Bold, italic, mute"
+        }
+      ],
+      "summary": {
+        "question": "Is it a device or account setting?",
+        "first": "If it is",
+        "second": "If it is a tool or view option"
+      }
+    },
+    "chip-tag": {
+      "shared": ["Both put short text in a rounded box.", "Several sit side by side on one line."],
+      "differences": [
+        {
+          "label": "Who sets it",
+          "first": "The user picks",
+          "second": "The author or system adds"
+        },
+        {
+          "label": "On press",
+          "first": "The condition turns on or off",
+          "second": "Opens posts with the same label"
+        },
+        {
+          "label": "State",
+          "first": "Shows selected",
+          "second": "No state"
+        },
+        {
+          "label": "Example",
+          "first": "Free delivery, ships today",
+          "second": "#summer, #linen"
+        }
+      ],
+      "summary": {
+        "question": "Does pressing turn it on and off?",
+        "first": "If it toggles",
+        "second": "If it shows a category"
+      }
+    },
+    "tabs-accordion": {
+      "shared": [
+        "Both split content and show part of it.",
+        "Pressing a heading reveals its content."
+      ],
+      "differences": [
+        {
+          "label": "Open at once",
+          "first": "One",
+          "second": "Several"
+        },
+        {
+          "label": "Layout",
+          "first": "Headings side by side",
+          "second": "Headings stacked"
+        },
+        {
+          "label": "Fits",
+          "first": "Wide screens, few sections",
+          "second": "Narrow screens, long lists"
+        },
+        {
+          "label": "Example",
+          "first": "Details, reviews, Q&A",
+          "second": "FAQ"
+        }
+      ],
+      "summary": {
+        "question": "Would people read two sections together?",
+        "first": "If apart",
+        "second": "If together"
+      }
+    },
+    "modal-dialog-full-screen-page": {
+      "shared": [
+        "Both pause the current task to handle another.",
+        "Both return to the original screen when done."
+      ],
+      "differences": [
+        {
+          "label": "Content",
+          "first": "A sentence and a button or two",
+          "second": "Several fields"
+        },
+        {
+          "label": "Screen behind",
+          "first": "Dimmed but visible",
+          "second": "Replaced"
+        },
+        {
+          "label": "Going back",
+          "first": "Cancel or Esc",
+          "second": "Back"
+        },
+        {
+          "label": "Example",
+          "first": "Confirm address deletion",
+          "second": "Enter a new address"
+        }
+      ],
+      "summary": {
+        "question": "Is it done in a tap or two?",
+        "first": "If short",
+        "second": "If the input is long"
+      }
+    },
+    "archive-delete": {
+      "shared": ["Both clear the item from the list.", "Both leave a way back."],
+      "differences": [
+        {
+          "label": "Goes to",
+          "first": "Archive",
+          "second": "Trash"
+        },
+        {
+          "label": "Kept for",
+          "first": "Indefinitely",
+          "second": "A set period, then removed"
+        },
+        {
+          "label": "Risk",
+          "first": "Low, act right away",
+          "second": "Higher, pair with undo"
+        },
+        {
+          "label": "Example",
+          "first": "Read mail, finished chats",
+          "second": "Ad mail, a mistaken post"
+        }
+      ],
+      "summary": {
+        "question": "Might you look at it again?",
+        "first": "If so",
+        "second": "If not"
+      }
+    },
+    "save-draft-publish": {
+      "shared": ["Both save the text so nothing is lost.", "Both can be edited afterwards."],
+      "differences": [
+        {
+          "label": "Who sees it",
+          "first": "Only you",
+          "second": "Everyone"
+        },
+        {
+          "label": "Button weight",
+          "first": "Secondary",
+          "second": "Primary"
+        },
+        {
+          "label": "Confirmation",
+          "first": "None needed",
+          "second": "Show who will see it"
+        },
+        {
+          "label": "Example",
+          "first": "A half-written review",
+          "second": "A posted review"
+        }
+      ],
+      "summary": {
+        "question": "Are you still polishing it?",
+        "first": "If so",
+        "second": "If it is finished"
+      }
+    },
+    "lightbox-modal-dialog": {
+      "shared": [
+        "Both open on top of the current screen.",
+        "Both return to where you were when closed."
+      ],
+      "differences": [
+        {
+          "label": "Purpose",
+          "first": "View photos or video",
+          "second": "Answer a question"
+        },
+        {
+          "label": "Backdrop",
+          "first": "Dark, hides the page",
+          "second": "Dimmed overlay"
+        },
+        {
+          "label": "Closing",
+          "first": "Any time, even outside",
+          "second": "Answer or cancel"
+        },
+        {
+          "label": "Example",
+          "first": "Review photos, product images",
+          "second": "Choosing a report reason"
+        }
+      ],
+      "summary": {
+        "question": "Does the user have to answer?",
+        "first": "If they only look",
+        "second": "If they must answer"
+      }
+    }
+  }
+}

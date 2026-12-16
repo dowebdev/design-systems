@@ -68,7 +68,7 @@ const nav = [
   /* 원본 앱 페이지의 Tailwind 기본 초기화(preflight)와 상관없이 같게 보이도록 글꼴·크기·색을 여기서 모두 정한다 */
   .ds-header { z-index: 10; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); color: var(--ink); font: 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
   .ds-header[data-sticky] { position: sticky; top: 0; }
-  .bar { box-sizing: border-box; height: var(--header-h); max-width: var(--container, 1120px); margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 8px; }
+  .bar { box-sizing: border-box; height: var(--header-h); max-width: var(--site-width); margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 8px; }
   .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; margin-right: 12px; white-space: nowrap; }
   .logo { display: block; height: 16px; width: auto; }
   .brand-text { line-height: 1.2; }

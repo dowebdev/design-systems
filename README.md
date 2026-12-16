@@ -110,7 +110,8 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 
 - 원본 코드는 `src/vendor/ui-pattern-atlas/` 에 그대로 두고 고치지 않습니다. 원본 커밋과 라이선스는 그 폴더의 `UPSTREAM.md`, `LICENSE` 에 있습니다.
 - 원본을 최신으로 다시 가져오기: `npm run sync:atlas` (특정 버전은 `npm run sync:atlas -- --ref <태그|브랜치>`). 가져온 뒤 `npm run build` 로 확인합니다.
-- 사이트에 붙이는 코드는 `src/ui-pattern/` 에 있습니다. `AtlasApp.tsx`(원본 앱을 `/ui-pattern` 아래에서 실행), `AtlasLayout.tsx`(원본 헤더 대신 사이트 헤더 아래 검색 줄을 두고 출처를 표기), `useSiteTheme.ts`(사이트와 같은 테마 저장값 사용), `paths.ts`(만들 페이지와 제목·설명).
+- 사이트에 붙이는 코드는 `src/ui-pattern/` 에 있습니다. `AtlasApp.tsx`(원본 앱을 `/ui-pattern` 아래에서 실행), `AtlasLayout.tsx`(원본 헤더를 빼고 출처를 표기), `AtlasCatalogPage.tsx`(원본 목록 화면에서 위쪽을 공용 `PageHero` 로 바꾼 것. 원본을 다시 가져온 뒤 원본 `CatalogPage` 가 바뀌었으면 함께 반영), `atlas-overrides.css`(너비 등 덮어쓰기), `paths.ts`(만들 페이지와 제목·설명).
+- 목록 페이지 위쪽(제목·설명·검색)은 `src/components/page-hero/` 의 `PageHero`·`HeroSearch` 를 디자인 시스템과 UI 패턴이 함께 씁니다. 사이트 너비는 `src/styles/tokens.css` 의 `--site-width` 하나입니다.
 - 상단 헤더는 `src/components/SiteHeader.astro` 하나를 홈·디자인 시스템·비교와 UI 패턴 영역이 함께 씁니다. 라이트·다크 선택도 함께 기억됩니다.
 - `src/pages/ui-pattern/[...path].astro` 가 주소마다 HTML 을 만들어 정적 호스팅에서 새로고침해도 열립니다. 주소 목록·페이지 제목·설명은 `paths.ts` 가 원본 데이터(패턴, 비교, 흐름 가이드 목록)에서 만들므로 원본이 늘어도 따로 고칠 것이 없습니다. JavaScript 없이도 읽히는 요약이 함께 들어가 검색엔진에 잡힙니다.
 - Tailwind CSS 는 이 영역 페이지에만 실립니다.

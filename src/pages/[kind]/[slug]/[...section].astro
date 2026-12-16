@@ -44,7 +44,7 @@ if (page.type === 'tokens') toc = tokenKinds.map((k) => ({ id: `tokens-${k}`, te
 const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.slug !== entry.slug);
 ---
 
-<Layout title={overview ? entry.name : `${page.label} · ${entry.name}`} description={entry.summary} wide section={entry.kind}>
+<Layout title={overview ? entry.name : `${page.label} · ${entry.name}`} description={entry.summary} section={entry.kind}>
   <div class="shell">
     <nav class="side" aria-label={`${entry.name} 메뉴`}>
       <p class="sys"><a href={url(entry.href)}>{entry.name}</a></p>
@@ -259,7 +259,7 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
 </script>
 
 <style>
-  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr) 200px; gap: 48px; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr) 200px; gap: 48px; width: 100%; max-width: var(--site-width); box-sizing: border-box; margin: 0 auto; padding: 0 24px; }
   .side, .toc { position: sticky; top: var(--header-h); align-self: start; max-height: calc(100dvh - var(--header-h)); overflow-y: auto; padding: 28px 0 40px; font-size: 14px; }
   :is(.side, .toc) ul { list-style: none; margin: 0; padding: 0; }
   .sys { margin: 0 0 18px; font-weight: 700; font-size: 15px; }

@@ -1,38 +1,22 @@
 // 원본 app/layout/RootLayout.tsx (UI Pattern Atlas, MIT) 을 이 사이트에 맞게 고친 것.
-// 바뀐 점: 원본 헤더 대신 사이트 헤더(SiteHeader.astro)를 쓰고, 패턴 검색·모바일 메뉴는 그 아래 줄로 옮김.
-// 언어 전환·canonical 제거, 테마는 사이트 설정 공유(useSiteTheme), 바닥글에 출처·라이선스 표기.
+// 바뀐 점: 원본 헤더를 빼고 사이트 헤더(SiteHeader.astro) 하나만 쓴다. 패턴 검색 창은 Ctrl K 단축키로만 연다.
+// 언어 전환·canonical 제거, 테마는 사이트 헤더가 관리(<html data-theme>), 바닥글에 출처·라이선스 표기.
 import { useEffect, type CSSProperties } from "react";
-import { Link, Outlet, ScrollRestoration, useLocation, useMatch } from "react-router";
+import { Outlet, ScrollRestoration, useLocation } from "react-router";
 
 import { findPatternBySlug } from "@/entities/pattern/catalog";
-import { catalogCategoryHref } from "@/entities/pattern/catalog/roadmap";
 import { PatternCommandPalette } from "@/features/search-patterns/ui/PatternCommandPalette";
 import { useMessages } from "@/shared/i18n/messages";
-import { buttonClassName } from "@/shared/ui/primitives/Button";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 
-import { MobileNavigation } from "@/app/layout/MobileNavigation";
-
 import { SITE } from "../catalog.config";
-import { useSiteTheme } from "./useSiteTheme";
 
 const REPOSITORY_URL = "https://github.com/ydj515/ui-pattern-atlas";
 const LICENSE_URL = `${REPOSITORY_URL}/blob/main/LICENSE`;
 
-/** Where the small-screen back button on a detail page goes: the results it came from, or its topic. */
-function backHref(state: unknown, category: string): string {
-  const returnSearch =
-    state && typeof state === "object" && "returnSearch" in state ? state.returnSearch : undefined;
-  return typeof returnSearch === "string" && returnSearch.startsWith("?")
-    ? `/${returnSearch}`
-    : catalogCategoryHref(category);
-}
-
 export function AtlasLayout() {
-  const theme = useSiteTheme();
   const messages = useMessages();
-  // The catalog has its own search field, so it only needs the palette shortcut.
-  const { pathname, state } = useLocation();
+  const { pathname } = useLocation();
   // 앱 안에서 페이지를 옮겨도 탭 제목이 따라가게 한다. 첫 화면의 제목은 빌드 때 HTML 에 들어 있다.
   useEffect(() => {
     const pattern = findPatternBySlug(pathname.match(/^\/(?:patterns|concepts)\/([^/]+)/)?.[1] ?? "");
@@ -42,11 +26,6 @@ export function AtlasLayout() {
         ? `UI 패턴 사전 · ${SITE.name}`
         : document.title;
   }, [pathname]);
-  const isCatalog = pathname === "/";
-  // On small screens a pattern page adds a back button and shortens the name to fit.
-  const patternMatch = useMatch("/patterns/:slug");
-  const conceptMatch = useMatch("/concepts/:slug");
-  const detail = findPatternBySlug((patternMatch ?? conceptMatch)?.params.slug ?? "");
 
   return (
     // 사이트 헤더는 붙박이가 아니므로, 원본이 작은 화면에서 헤더 높이만큼 내려 두던 붙는 메뉴를 맨 위에 붙인다.
@@ -60,36 +39,8 @@ export function AtlasLayout() {
       >
         {messages.site.skipToContent}
       </a>
-      {/* 사이트 헤더 아래의 이 영역 전용 줄: 영역 이름, 패턴 검색(Ctrl K), 작은 화면 메뉴 */}
-      <div className="border-b border-rule bg-paper">
-        <div className="mx-auto flex h-12 max-w-page items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-1">
-            {detail ? (
-              <Link
-                to={backHref(state, detail.category)}
-                aria-label={messages.nav.back}
-                className={`-ml-2 sm:hidden ${buttonClassName("icon")} min-h-11 min-w-11`}
-              >
-                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="size-5">
-                  <path d="M12.2 4.8a1 1 0 0 1 0 1.4L8.4 10l3.8 3.8a1 1 0 0 1-1.4 1.4l-4.5-4.5a1 1 0 0 1 0-1.4l4.5-4.5a1 1 0 0 1 1.4 0Z" />
-                </svg>
-              </Link>
-            ) : null}
-            <Link to="/" className="truncate text-body-sm font-semibold">
-              UI 패턴 사전
-            </Link>
-          </div>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <PatternCommandPalette showTrigger={!isCatalog} />
-            <MobileNavigation
-              key={pathname}
-              repositoryUrl={REPOSITORY_URL}
-              theme={theme.resolved}
-              onToggleTheme={theme.toggle}
-            />
-          </div>
-        </div>
-      </div>
+      {/* 패턴 검색 창(Ctrl K)은 단축키로만 연다. 위쪽 줄은 두지 않는다 (사이트 헤더 하나로 통일) */}
+      <PatternCommandPalette showTrigger={false} />
       <main id="main" className="flex-1">
         <Outlet />
       </main>

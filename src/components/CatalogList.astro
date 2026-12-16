@@ -3,7 +3,8 @@
 // 탭을 바꿔도 위쪽(제목·설명·검색)은 그대로 두고 아래 목록만 바꾼다. 고른 유형은 주소의 ?type= 에 남는다.
 import Layout from '../layouts/Layout.astro';
 import EntryCard from './EntryCard.astro';
-import Sentences from './Sentences.astro';
+import { PageHero } from './page-hero/PageHero';
+import { HeroSearch } from './page-hero/HeroSearch';
 import { KIND_LEADS, KINDS, SEARCH_ALIASES, SITE } from '../catalog.config';
 import { getCatalog, slugify, url } from '../lib/catalog';
 
@@ -53,21 +54,9 @@ const lead = KIND_LEADS[kind] ?? `${KINDS[kind]}을 유형별로 모았습니다
 
 <Layout title={KINDS[kind]} headerSearch={false} section={kind}>
   <main id="main" data-type="" data-kind-label={KINDS[kind]} data-site-name={SITE.name}>
-    <div class="hero">
-      <h1>{KINDS[kind]}</h1>
-      <p class="lead"><Sentences text={lead} /></p>
-      <form class="search" role="search" action={url(base)}>
-        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
-        <input id="q" type="search" name="q" placeholder="이름, 태그, 컴포넌트로 찾아보세요" aria-label={`${KINDS[kind]} 검색`} autocomplete="off" />
-        <kbd aria-hidden="true">/</kbd>
-      </form>
-      {examples.length > 0 && (
-        <p class="examples">
-          <span>예:</span>
-          {examples.map((tag) => <button type="button" class="chip" data-example={tag}>{tag}</button>)}
-        </p>
-      )}
-    </div>
+    <PageHero title={KINDS[kind]} lead={lead}>
+      <HeroSearch id="q" name="q" label={`${KINDS[kind]} 검색`} placeholder="이름, 태그, 컴포넌트로 찾아보세요" action={url(base)} examples={examples} />
+    </PageHero>
 
     <nav class="tabs" aria-label="유형">
       {tabs.map((tab) => (
@@ -209,15 +198,7 @@ const lead = KIND_LEADS[kind] ?? `${KINDS[kind]}을 유형별로 모았습니다
 </script>
 
 <style>
-  main { width: 100%; max-width: 1120px; margin: 0 auto; padding: 56px 24px 96px; }
-  .hero { margin-bottom: 28px; }
-  .hero h1 { font-size: 36px; }
-  .search { display: flex; align-items: center; gap: 10px; height: 52px; max-width: 640px; padding: 0 14px 0 16px; border: 1px solid var(--field); border-radius: 12px; background: var(--paper); color: var(--muted); transition: border-color 0.15s, box-shadow 0.15s; }
-  .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
-  .examples .chip { background: none; cursor: pointer; padding: 3px 11px; }
-  .examples .chip:hover { border-color: var(--accent); color: var(--accent); }
-  .search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-  .search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font-size: 16px; color: var(--ink); }
+  main { box-sizing: border-box; width: 100%; max-width: var(--site-width); margin: 0 auto; padding: 56px 24px 96px; }
   .tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--rule); }
   .tabs a { padding: 10px 14px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; white-space: nowrap; font-size: 15px; }
   .tabs a:hover { color: var(--ink); }
@@ -232,5 +213,5 @@ const lead = KIND_LEADS[kind] ?? `${KINDS[kind]}을 유형별로 모았습니다
   .hits a:hover { border-color: var(--accent); }
   .hits span { font-size: 12px; color: var(--muted); }
   .empty { margin: 48px 0; text-align: center; color: var(--muted); }
-  @media (max-width: 760px) { main { padding: 32px 16px 72px; } .hero h1 { font-size: 28px; } .tabs a { padding: 12px 12px; } .examples .chip { padding: 7px 13px; } }
+  @media (max-width: 760px) { main { padding: 32px 16px 72px; } .tabs a { padding: 12px 12px; } }
 </style>

@@ -4,8 +4,8 @@ import { url } from '../lib/catalog';
 import SiteHeader from '../components/SiteHeader.astro';
 import '../styles/tokens.css';
 
-// wide: 항목 상세처럼 3단으로 넓게 쓰는 화면. section: 주요 메뉴에서 강조할 곳
-const { title, description = SITE.description, headerSearch = true, wide = false, section = '' } = Astro.props;
+// section: 주요 메뉴에서 강조할 곳. 너비는 모든 페이지가 tokens.css 의 --site-width 하나를 쓴다.
+const { title, description = SITE.description, headerSearch = true, section = '' } = Astro.props;
 ---
 
 <!doctype html>
@@ -36,7 +36,7 @@ const { title, description = SITE.description, headerSearch = true, wide = false
     </script>
     <noscript><style>[data-panel][hidden] { display: block !important; }</style></noscript>
   </head>
-  <body style={`--container:${wide ? 1440 : 1120}px`}>
+  <body>
     <a class="skip" href="#main">본문으로 건너뛰기</a>
     <SiteHeader section={section} headerSearch={headerSearch} />
     <slot />
@@ -117,7 +117,7 @@ const { title, description = SITE.description, headerSearch = true, wide = false
   .grow { flex: 1; }
   kbd { padding: 1px 6px; border: 1px solid var(--rule); border-radius: 4px; font-size: 11px; color: var(--muted); }
   .site-footer { margin-top: auto; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
-  .site-footer p { max-width: var(--container); margin: 0 auto; padding: 20px 24px; }
+  .site-footer p { box-sizing: border-box; max-width: var(--site-width); margin: 0 auto; padding: 20px 24px; }
   .search-link { display: none; }
   .toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 12px; padding: 8px 14px; border-radius: 9px; background: var(--ink); color: var(--paper); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.15s, translate 0.15s; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; z-index: 30; }
   .toast[data-show] { opacity: 1; translate: -50% 0; }

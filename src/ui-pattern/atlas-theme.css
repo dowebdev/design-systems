@@ -1,0 +1,9 @@
+/*
+ * 원본 UI Pattern Atlas 의 노란 강조색(--color-marker)을 우리기획 로고의 민트색으로 바꾼다.
+ * 선택된 탭·검색어 강조·현재 위치 점 등에 쓰인다. 원본 파일(vendor)은 고치지 않는다.
+ * 원본 값은 @layer theme 안에 있어, 층(layer) 밖에 둔 이 규칙이 이긴다.
+ */
+:root {
+  --color-marker: #45b5b6;
+  --color-marker-ink: #0f1f20;
+}

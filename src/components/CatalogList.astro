@@ -52,7 +52,7 @@ const hits = entries.flatMap((e) =>
 const tagCount = new Map<string, number>();
 for (const tag of entries.flatMap((e) => e.tags)) tagCount.set(tag, (tagCount.get(tag) ?? 0) + 1);
 const examples = [...tagCount].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([tag]) => tag);
-const lead = '디자인 시스템과 SDK를 유형별로 모았습니다. 하나를 골라 미리보기, 토큰, 적용 가이드를 확인하세요.';
+const lead = '우리기획 사내 디자인 시스템과 SDK를 유형별로 모았습니다. 하나를 골라 미리보기, 토큰, 적용 가이드를 확인하세요.';
 ---
 
 <Layout title={kind && KINDS[kind]} headerSearch={false}>

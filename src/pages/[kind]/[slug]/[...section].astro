@@ -273,7 +273,7 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
   .toc p { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
   .toc a { display: block; padding: 4px 0 4px 12px; border-left: 2px solid var(--rule); color: var(--muted); text-decoration: none; font-size: 13px; }
   .toc a:hover { color: var(--ink); }
-  .toc a[aria-current] { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+  .toc a[aria-current] { color: var(--ink); border-left-color: var(--brand); font-weight: 600; } /* 시그니처 색은 이런 작은 표시에만 */
 
   main { padding: 28px 0 96px; min-width: 0; }
   main.doc { max-width: 760px; } /* 글 위주의 페이지는 읽기 좋은 폭으로 */

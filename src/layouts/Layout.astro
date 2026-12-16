@@ -19,7 +19,9 @@ const { title, description = SITE.description, headerSearch = true, wide = false
     <meta property="og:description" content={description} />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="icon" href={url('/favicon.ico')} sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('/favicon-32.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
       rel="stylesheet"
@@ -41,7 +43,7 @@ const { title, description = SITE.description, headerSearch = true, wide = false
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <footer class="site-footer">
       <p>
-        디자인 시스템과 SDK를 한곳에 쌓아 두는 개인 카탈로그입니다. 항목 추가 방법은{' '}
+        우리기획 사내 디자인 시스템과 SDK를 한곳에 모은 카탈로그입니다. 항목 추가 방법은{' '}
         <a href={SITE.repo} target="_blank" rel="noopener">GitHub 저장소</a>의 README에 있습니다.
       </p>
     </footer>

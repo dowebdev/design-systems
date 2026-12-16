@@ -13,6 +13,7 @@ import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 
 import { MobileNavigation } from "@/app/layout/MobileNavigation";
 
+import { SITE } from "../catalog.config";
 import { useSiteTheme } from "./useSiteTheme";
 
 const REPOSITORY_URL = "https://github.com/ydj515/ui-pattern-atlas";
@@ -36,9 +37,9 @@ export function AtlasLayout() {
   useEffect(() => {
     const pattern = findPatternBySlug(pathname.match(/^\/(?:patterns|concepts)\/([^/]+)/)?.[1] ?? "");
     document.title = pattern
-      ? `${pattern.nameKo} ${pattern.name} · UI 패턴 · Design Systems`
+      ? `${pattern.nameKo} ${pattern.name} · UI 패턴 · ${SITE.name}`
       : pathname === "/" || pathname === ""
-        ? "UI 패턴 사전 · Design Systems"
+        ? `UI 패턴 사전 · ${SITE.name}`
         : document.title;
   }, [pathname]);
   const isCatalog = pathname === "/";

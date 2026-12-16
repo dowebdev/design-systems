@@ -7,6 +7,8 @@ import { patternPath } from "@/entities/pattern/model/pattern";
 import { MESSAGES } from "@/shared/i18n/messages";
 import { GUIDES } from "@/widgets/situation-guide/model/guides";
 
+import { SITE } from "../catalog.config";
+
 export const ATLAS_BASE = "/ui-pattern";
 const SITE_NAME = "UI 패턴";
 
@@ -157,5 +159,5 @@ export async function atlasPages(): Promise<AtlasPage[]> {
 }
 
 export function pageTitle(page: AtlasPage): string {
-  return page.path === "" ? `${page.title} · Design Systems` : `${page.title} · ${SITE_NAME} · Design Systems`;
+  return page.path === "" ? `${page.title} · ${SITE.name}` : `${page.title} · ${SITE_NAME} · ${SITE.name}`;
 }

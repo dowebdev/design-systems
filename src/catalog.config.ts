@@ -1,9 +1,9 @@
 // 사이트 전체 설정. 새 종류(kind)를 받으려면 KINDS 에 한 줄만 추가한다.
 
 export const SITE = {
-  name: 'Design Systems',
-  description: '디자인 시스템과 SDK를 유형별로 모아 미리보기, 토큰, 적용 가이드를 보여 주는 카탈로그.',
-  repo: 'https://github.com/gyeolhwi/design-systems',
+  name: '우리기획 디자인 시스템',
+  description: '우리기획 사내 디자인 시스템과 SDK를 유형별로 모아 미리보기, 토큰, 적용 가이드를 보여 주는 카탈로그.',
+  repo: 'https://github.com/dowebdev/design-systems',
 };
 
 /** 항목 종류. 키는 URL(/<kind>/<slug>/)과 entry.json 의 kind 값으로 쓰인다. */

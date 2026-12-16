@@ -1,0 +1,11 @@
+---
+// 제목 아래 설명처럼 여러 문장으로 된 글을 문장마다 줄을 바꿔 보여 준다.
+// 마침표·물음표·느낌표 뒤의 공백에서 나눈다. "1.5px" 처럼 공백 없는 마침표는 나누지 않는다.
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+---
+
+{sentences.map((sentence, i) => <>{i > 0 && <br />}{sentence}</>)}

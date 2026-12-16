@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import Specimen from '../../../components/Specimen.astro';
+import Sentences from '../../../components/Sentences.astro';
 import { SITE, TOKEN_KINDS } from '../../../catalog.config';
 import { getCatalog, url, type Entry, type Page } from '../../../lib/catalog';
 
@@ -105,7 +106,7 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
 
       {overview && (
         <>
-          <p class="lead">{entry.summary}</p>
+          <p class="lead"><Sentences text={entry.summary} /></p>
           <dl class="facts">
             <div><dt>종류</dt><dd>{entry.kindLabel}</dd></div>
             <div><dt>분류</dt><dd>{entry.category}</dd></div>
@@ -131,7 +132,7 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
       {page.type === 'tokens' && (
         <>
           <p class="lead">
-            {entry.name}의 디자인 토큰 {entry.tokens.length}개입니다. 이름을 누르면 <code>var(--이름)</code> 형태로 복사됩니다.
+            {entry.name}의 디자인 토큰 {entry.tokens.length}개입니다.<br />이름을 누르면 <code>var(--이름)</code> 형태로 복사됩니다.
           </p>
           <label class="filter">
             <span>토큰 찾기</span>

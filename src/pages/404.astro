@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Sentences from '../components/Sentences.astro';
 import { url } from '../lib/catalog';
 ---
 
 <Layout title="페이지를 찾을 수 없어요" section="">
   <main id="main" style="max-width:640px;margin:0 auto;padding:96px 24px;text-align:center">
     <h1>페이지를 찾을 수 없어요</h1>
-    <p class="lead" style="margin-inline:auto">주소가 바뀌었거나 아직 없는 항목입니다. 카탈로그에서 다시 찾아보세요.</p>
-    <a class="btn" href={url('/')}>카탈로그로 돌아가기</a>
+    <p class="lead" style="margin-inline:auto"><Sentences text="주소가 바뀌었거나 아직 없는 항목입니다. 홈에서 다시 찾아보세요." /></p>
+    <a class="btn" href={url('/')}>홈으로 돌아가기</a>
   </main>
 </Layout>

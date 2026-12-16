@@ -1,0 +1,96 @@
+---
+// UI 패턴 영역(/ui-pattern/...). 화면은 원본 UI Pattern Atlas 앱이 브라우저에서 그리고,
+// 여기서는 주소마다 HTML 을 만들어 새로고침·직접 접속에도 열리게 한다.
+// 헤더는 사이트 공통(SiteHeader). 사이트 Layout 의 전역 CSS 는 원본 화면을 덮어쓰므로 쓰지 않는다.
+import SiteHeader from '../../components/SiteHeader.astro';
+import '../../styles/tokens.css';
+import AtlasApp from '../../ui-pattern/AtlasApp';
+import { atlasPages, pageTitle, type AtlasPage } from '../../ui-pattern/paths';
+
+export async function getStaticPaths() {
+  const pages = await atlasPages();
+  return pages.map((page) => ({ params: { path: page.path || undefined }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: AtlasPage };
+const title = pageTitle(page);
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={page.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={page.description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <!--
+      사이트와 같은 테마 저장값('theme')을 첫 그리기 전에 적용한다. 원본 화면은 data-theme 가 늘 있어야 하므로
+      저장값이 없으면 시스템 설정으로 채운다. data-js: JavaScript 가 켜져 있으면 아래 정적 요약을 숨긴다.
+    -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.dataset.js = '';
+        var saved = null;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch (error) {}
+        root.dataset.theme =
+          saved === 'light' || saved === 'dark'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <SiteHeader section="ui-pattern" headerSearch={false} sticky={false} />
+    <AtlasApp client:only="react" />
+    <!-- 검색엔진·JavaScript 없는 환경용 요약. JavaScript 가 켜지면 원본 앱이 같은 내용을 그린다. -->
+    <main class="atlas-static">
+      <h1>{page.heading}</h1>
+      {page.lead && <p>{page.lead}</p>}
+      {page.sections.map((section) => (
+        (section.items?.length || section.links?.length) ? (
+          <section>
+            <h2>{section.heading}</h2>
+            <ul>
+              {section.items?.map((item) => <li>{item}</li>)}
+              {section.links?.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+            </ul>
+          </section>
+        ) : null
+      ))}
+      <p>
+        이 영역은 <a href="https://github.com/ydj515/ui-pattern-atlas">UI Pattern Atlas</a>(MIT, © ydj515)를 참고용으로 옮긴
+        것입니다. 미리보기와 코드는 JavaScript 가 켜져 있어야 보입니다.
+      </p>
+    </main>
+  </body>
+</html>
+
+<style>
+  html[data-js] .atlas-static { display: none; }
+  .atlas-static { max-width: 72rem; margin: 0 auto; padding: 32px 24px; font: 15px/1.7 var(--sans); color: var(--ink); }
+  .atlas-static h1 { font-size: 28px; margin: 0 0 12px; }
+  .atlas-static h2 { font-size: 18px; margin: 28px 0 8px; }
+  .atlas-static ul { padding-left: 20px; list-style: disc; }
+  .atlas-static a { color: var(--accent); text-decoration: underline; }
+</style>

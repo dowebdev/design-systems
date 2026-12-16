@@ -1,6 +1,14 @@
 # design-systems
 
-디자인 시스템과 SDK를 유형별로 쌓아 두고 미리보기·토큰·가이드를 보여 주는 정적 카탈로그 사이트입니다.
+우리기획 사내 디자인 시스템과 UI 패턴을 한곳에 모은 정적 사이트입니다.
+
+| 주소 | 화면 |
+|---|---|
+| `/` | 홈. 디자인 시스템과 UI 패턴 두 영역을 소개하고 안내 |
+| `/design-system/` | 디자인 시스템 목록. 탭은 유형(`category`: 관리자·웹사이트 …)이며 항목에서 자동으로 생김. 고른 유형은 `?type=` 에 남음 |
+| `/design-system/<slug>/` | 디자인 시스템 상세 |
+| `/compare/` | 같은 유형끼리 비교 (페이지는 있으나 메뉴에서 숨김) |
+| `/ui-pattern/` | UI 패턴 사전 (아래 "UI 패턴" 참고) |
 
 ## 실행
 
@@ -44,7 +52,7 @@ npm run build    # dist/ 에 정적 파일 생성. 항목 규칙에 어긋나면
 |---|---|---|
 | `name` | 필수 | 화면에 보이는 이름 |
 | `kind` | 필수 | 종류. `src/catalog.config.ts` 의 `KINDS` 키 중 하나 (`design-system`, `sdk`) |
-| `category` | 필수 | 종류 안의 분류. 자유 문자열이며 같은 값끼리 묶이고 비교표가 만들어짐 |
+| `category` | 필수 | 종류 안의 유형(예: 관리자, 웹사이트). 자유 문자열이며 같은 값끼리 묶이고, 목록 페이지의 탭과 비교표가 만들어짐 |
 | `summary` | 필수 | 한두 문장 소개 |
 | `facts` | 선택 | 이름-값 쌍. 개요 상단과 비교표에 나옴. 같은 분류끼리 같은 이름을 쓰면 비교가 맞춰짐 |
 | `tags` | 선택 | 검색과 카드에 쓰이는 태그 |
@@ -94,7 +102,19 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 
 ### 새 종류 추가
 
-`src/catalog.config.ts` 의 `KINDS` 에 한 줄을 추가하면 탭, 목록 페이지(`/<kind>/`), 주소가 함께 생깁니다. 키는 주소의 첫 마디가 되므로 `catalog`, `compare`, `404`, `_astro` 는 쓸 수 없습니다.
+`src/catalog.config.ts` 의 `KINDS` 에 한 줄을 추가하면 목록 페이지(`/<kind>/`)와 주소가 생깁니다. 목록 제목 아래 설명은 `KIND_LEADS` 에 적습니다. 상단 메뉴에 넣으려면 `src/components/SiteHeader.astro` 의 `nav` 에 더합니다. 키는 주소의 첫 마디가 되므로 `catalog`, `compare`, `404`, `_astro` 는 쓸 수 없습니다.
+
+## UI 패턴 (`/ui-pattern/`)
+
+[UI Pattern Atlas](https://github.com/ydj515/ui-pattern-atlas)(MIT)를 참고용으로 옮겨 온 영역입니다. 우리 디자인 시스템과는 별개이며, 원본 모양(Tailwind 기본 팔레트)을 그대로 씁니다. 영어판만 빼고 패턴·개념 상세, 헷갈리는 UI 비교, 전체 주제, 흐름 가이드가 모두 들어 있습니다.
+
+- 원본 코드는 `src/vendor/ui-pattern-atlas/` 에 그대로 두고 고치지 않습니다. 원본 커밋과 라이선스는 그 폴더의 `UPSTREAM.md`, `LICENSE` 에 있습니다.
+- 원본을 최신으로 다시 가져오기: `npm run sync:atlas` (특정 버전은 `npm run sync:atlas -- --ref <태그|브랜치>`). 가져온 뒤 `npm run build` 로 확인합니다.
+- 사이트에 붙이는 코드는 `src/ui-pattern/` 에 있습니다. `AtlasApp.tsx`(원본 앱을 `/ui-pattern` 아래에서 실행), `AtlasLayout.tsx`(원본 헤더를 빼고 출처를 표기), `AtlasCatalogPage.tsx`(원본 목록 화면에서 위쪽을 공용 `PageHero` 로 바꾼 것. 원본을 다시 가져온 뒤 원본 `CatalogPage` 가 바뀌었으면 함께 반영), `atlas-overrides.css`(너비 등 덮어쓰기), `paths.ts`(만들 페이지와 제목·설명).
+- 목록 페이지 위쪽(제목·설명·검색)은 `src/components/page-hero/` 의 `PageHero`·`HeroSearch` 를 디자인 시스템과 UI 패턴이 함께 씁니다. 사이트 너비는 `src/styles/tokens.css` 의 `--site-width` 하나입니다.
+- 상단 헤더는 `src/components/SiteHeader.astro` 하나를 홈·디자인 시스템·비교와 UI 패턴 영역이 함께 씁니다. 라이트·다크 선택도 함께 기억됩니다.
+- `src/pages/ui-pattern/[...path].astro` 가 주소마다 HTML 을 만들어 정적 호스팅에서 새로고침해도 열립니다. 주소 목록·페이지 제목·설명은 `paths.ts` 가 원본 데이터(패턴, 비교, 흐름 가이드 목록)에서 만들므로 원본이 늘어도 따로 고칠 것이 없습니다. JavaScript 없이도 읽히는 요약이 함께 들어가 검색엔진에 잡힙니다.
+- Tailwind CSS 는 이 영역 페이지에만 실립니다.
 
 ## 구조
 
@@ -104,5 +124,8 @@ src/catalog.config.ts      종류, 메뉴 묶음, 이름표
 src/content.config.ts      entry.json · _ds_manifest.json 규칙 (zod)
 src/lib/catalog.ts         항목 폴더 → 페이지 목록
 src/components/            목록, 카드, 미리보기
-src/pages/                 /, /<kind>/, /<kind>/<slug>/..., /compare/
+src/pages/                 /, /<kind>/, /<kind>/<slug>/..., /compare/, /ui-pattern/...
+src/ui-pattern/            UI 패턴 영역 연결 코드
+src/vendor/ui-pattern-atlas/  UI Pattern Atlas 원본 (npm run sync:atlas 로 갱신)
+scripts/                   원본 가져오기 스크립트
 ```

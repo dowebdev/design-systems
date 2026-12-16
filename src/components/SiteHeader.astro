@@ -1,0 +1,104 @@
+---
+// 사이트 상단 헤더. Layout(홈·디자인 시스템·비교)과 UI 패턴 영역(원본 앱 페이지)이 함께 쓴다.
+// UI 패턴 페이지에는 Layout 의 전역 CSS 가 실리지 않으므로, 헤더 모양은 전부 이 파일 안(범위 한정 스타일)에 둔다.
+// section: 강조할 메뉴. headerSearch: 디자인 시스템 검색칸. sticky: 스크롤해도 위에 붙어 있을지.
+import { SITE } from '../catalog.config';
+import { url } from '../lib/catalog';
+
+interface Props {
+  section?: string;
+  headerSearch?: boolean;
+  sticky?: boolean;
+}
+
+const { section = '', headerSearch = true, sticky = true } = Astro.props;
+const nav = [
+  { href: '/design-system/', label: '디자인 시스템', current: section === 'design-system' },
+  // 비교(/compare/)는 페이지는 두고 메뉴에서만 숨김 (2026-12-16 결정). 다시 보이려면 아래 줄의 주석을 푼다.
+  // { href: '/compare/', label: '비교', current: section === 'compare' },
+  { href: '/ui-pattern/', label: 'UI 패턴', current: section === 'ui-pattern' },
+];
+---
+
+<header class="ds-header" data-sticky={sticky ? '' : undefined}>
+  <div class="bar">
+    <a class="brand" href={url('/')} aria-label={SITE.name}>
+      <!-- 우리기획 로고(시그니처 빨강 #C93617). 원본 492×95 -->
+      <img class="logo" src={url('/brand/woori-logo.png')} alt="" width="492" height="95" />
+      <span class="brand-text">Design Systems</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      {nav.map((n) => <a href={url(n.href)} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <span class="spacer"></span>
+    {headerSearch && (
+      <form class="header-search" role="search" action={url('/design-system/')}>
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        <input type="search" name="q" placeholder="검색" aria-label="디자인 시스템 검색" autocomplete="off" />
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+    )}
+    {headerSearch && (
+      <a class="icon-btn search-link" href={url('/design-system/#q')} aria-label="디자인 시스템 검색">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      </a>
+    )}
+    <a class="icon-btn" href={SITE.repo} aria-label="GitHub 저장소" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"></path></svg>
+    </a>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="라이트·다크 테마 전환">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"></path></svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  // 테마는 <html data-theme> 와 localStorage 'theme' 하나로 사이트 전체(UI 패턴 영역 포함)가 공유한다.
+  const root = document.documentElement;
+  document.getElementById('theme-toggle')!.addEventListener('click', () => {
+    const current = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    root.dataset.theme = current === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem('theme', root.dataset.theme);
+    } catch {}
+  });
+</script>
+
+<style>
+  /* 원본 앱 페이지의 Tailwind 기본 초기화(preflight)와 상관없이 같게 보이도록 글꼴·크기·색을 여기서 모두 정한다 */
+  .ds-header { z-index: 10; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); color: var(--ink); font: 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  .ds-header[data-sticky] { position: sticky; top: 0; }
+  .bar { box-sizing: border-box; height: var(--header-h); max-width: var(--site-width); margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; margin-right: 12px; white-space: nowrap; }
+  .logo { display: block; height: 16px; width: auto; }
+  .brand-text { line-height: 1.2; }
+  .main-nav { display: flex; gap: 2px; }
+  .main-nav a { white-space: nowrap; padding: 6px 10px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 14px; }
+  .main-nav a:hover { color: var(--ink); }
+  .main-nav a[aria-current] { color: var(--ink); font-weight: 600; }
+  .spacer { flex: 1; }
+  .header-search { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px 0 10px; width: 220px; border: 1px solid var(--field); border-radius: 8px; color: var(--muted); }
+  .header-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .header-search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: inherit; font-size: 14px; color: var(--ink); }
+  .header-search input::placeholder { color: var(--muted); opacity: 1; }
+  kbd { padding: 1px 6px; border: 1px solid var(--rule); border-radius: 4px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .icon-btn { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+  .icon-btn:hover { background: var(--panel); color: var(--ink); }
+  .search-link { display: none; }
+  @media (max-width: 760px) {
+    .bar { padding: 0 16px; gap: 4px; }
+    .brand { margin-right: 4px; }
+    .header-search { display: none; }
+    .search-link { display: grid; }
+    /* 손가락으로 누르기 쉬운 크기 */
+    .icon-btn { width: 40px; height: 40px; }
+    .main-nav a { padding: 12px 8px; }
+  }
+  /* 메뉴 3개와 아이콘이 한 줄에 들어가도록 아주 좁은 화면에서는 로고만 보인다 (이름은 화면 낭독기에 남긴다) */
+  @media (max-width: 480px) {
+    .bar { padding: 0 12px; gap: 2px; }
+    .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .main-nav a { padding: 12px 6px; }
+  }
+  @media (hover: none) { kbd { display: none; } }
+</style>

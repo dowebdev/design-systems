@@ -1,0 +1,12 @@
+/*
+ * 원본 UI Pattern Atlas 화면을 사이트에 맞추는 덮어쓰기. 원본 파일(vendor)은 고치지 않는다.
+ * 원본 값은 @layer theme 안에 있어, 층(layer) 밖에 둔 이 규칙이 이긴다.
+ */
+:root {
+  /* 본문 너비를 사이트 공통 너비(tokens.css --site-width)에 맞춘다. 원본은 72rem */
+  --container-page: var(--site-width);
+}
+
+/* 목록 위쪽(PageHero)의 위 여백을 디자인 시스템 목록과 같게 */
+.atlas-hero { padding-top: 56px; }
+@media (max-width: 760px) { .atlas-hero { padding-top: 32px; } }

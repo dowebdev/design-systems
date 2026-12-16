@@ -1,5 +1,99 @@
 ---
-import CatalogList from '../components/CatalogList.astro';
+// 홈(로고를 누르면 오는 곳). 사이트의 두 영역, 디자인 시스템과 UI 패턴을 함께 소개하고 각 영역으로 안내한다.
+import Layout from '../layouts/Layout.astro';
+import EntryCard from '../components/EntryCard.astro';
+import Sentences from '../components/Sentences.astro';
+import { KINDS, SITE } from '../catalog.config';
+import { getCatalog, url } from '../lib/catalog';
+import { PATTERNS } from '@/entities/pattern/catalog';
+import { CATALOG_SECTIONS, COMPARISON_TOPIC, ROADMAP_TOPICS } from '@/entities/pattern/catalog/roadmap';
+import { GUIDES } from '@/widgets/situation-guide/model/guides';
+
+const systems = (await getCatalog()).filter((e) => e.kind === 'design-system');
+const types = [...new Set(systems.map((e) => e.category))].map((category) => ({
+  label: category,
+  count: systems.filter((e) => e.category === category).length,
+  href: url(`/design-system/?type=${encodeURIComponent(category)}`),
+}));
+
+// UI 패턴 영역의 큰 묶음(원본 사이트의 탭)과 개수
+const comparisons = COMPARISON_TOPIC?.entries.length ?? 0;
+const patternGroups = [
+  ...CATALOG_SECTIONS.map((section) => {
+    const topics = new Set(ROADMAP_TOPICS.filter((topic) => section.includes(topic)).map((topic) => topic.id));
+    const count = section.id === 'ui-comparison' ? comparisons : PATTERNS.filter((p) => topics.has(p.category)).length;
+    return { label: section.label, count, href: url(`/ui-pattern/?category=${section.id}`) };
+  }),
+  { label: '사용 흐름', count: GUIDES.length, href: url('/ui-pattern/?category=flows') },
+].filter((group) => group.count > 0);
+
+const lead = '우리기획에서 쓰는 디자인 시스템과 UI 패턴을 한곳에 모았습니다. 만들 화면에 맞는 디자인 시스템을 고르고, 필요한 패턴을 찾아 바로 쓰세요.';
 ---
 
-<CatalogList />
+<Layout headerSearch={false} section="home">
+  <main id="main">
+    <div class="hero">
+      <h1>{SITE.name}</h1>
+      <p class="lead"><Sentences text={lead} /></p>
+    </div>
+
+    <div class="doors">
+      <section class="door" aria-labelledby="door-ds">
+        <p class="eyebrow">{systems.length}개</p>
+        <h2 id="door-ds"><a href={url('/design-system/')}>{KINDS['design-system']}</a></h2>
+        <p class="desc"><Sentences text="프로젝트 유형에 맞는 사내 디자인 시스템을 고릅니다. 미리보기, 토큰, 적용 가이드를 함께 봅니다." /></p>
+        <ul class="links" aria-label="유형">
+          {types.map((type) => <li><a href={type.href}>{type.label} <span>{type.count}</span></a></li>)}
+        </ul>
+      </section>
+
+      <section class="door" aria-labelledby="door-ui">
+        <p class="eyebrow">패턴 {PATTERNS.length} · 비교 {comparisons} · 흐름 {GUIDES.length}</p>
+        <h2 id="door-ui"><a href={url('/ui-pattern/')}>UI 패턴</a></h2>
+        <p class="desc"><Sentences text="화면에 자주 쓰는 패턴을 직접 눌러 보고 선택 기준을 확인합니다. React와 Tailwind 코드를 바로 복사해 씁니다." /></p>
+        <ul class="links" aria-label="패턴 묶음">
+          {patternGroups.map((group) => <li><a href={group.href}>{group.label} <span>{group.count}</span></a></li>)}
+        </ul>
+      </section>
+    </div>
+
+    {/* 비교(/compare/) 안내는 메뉴와 함께 숨김 */}
+
+    {systems.length > 0 && (
+      <section class="recent" aria-labelledby="recent-title">
+        <div class="recent-head">
+          <h2 id="recent-title">디자인 시스템</h2>
+          <a href={url('/design-system/')}>전체 보기 →</a>
+        </div>
+        <ul class="grid">
+          {systems.slice(0, 6).map((entry) => <EntryCard entry={entry} />)}
+        </ul>
+      </section>
+    )}
+  </main>
+</Layout>
+
+<style>
+  main { box-sizing: border-box; width: 100%; max-width: var(--site-width); margin: 0 auto; padding: 56px 24px 96px; }
+  .hero { margin-bottom: 32px; }
+  .hero h1 { font-size: 36px; }
+  .doors { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .door { display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--rule); border-radius: 16px; background: var(--paper); transition: border-color 0.15s; }
+  .door:hover { border-color: var(--ink); }
+  .door h2 { margin: 4px 0 8px; font-size: 24px; }
+  .door h2 a { color: var(--ink); text-decoration: none; }
+  .door h2 a::after { content: ' →'; color: var(--muted); font-weight: 400; }
+  .door h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .eyebrow { margin: 0; font-size: 13px; color: var(--muted); }
+  .desc { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+  .links { list-style: none; padding: 0; margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .links a { display: inline-block; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 13px; }
+  .links a:hover { border-color: var(--ink); }
+  .links span { color: var(--muted); margin-left: 2px; }
+  .recent { margin-top: 56px; }
+  .recent-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .recent-head h2 { margin: 0 0 16px; }
+  .recent-head a { color: var(--muted); font-size: 14px; }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  @media (max-width: 760px) { main { padding: 32px 16px 72px; } .hero h1 { font-size: 28px; } .door { padding: 22px; } .links a { padding: 8px 13px; } }
+</style>

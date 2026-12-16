@@ -1,0 +1,24 @@
+/*
+ * 목록 페이지 위쪽(PageHero · HeroSearch). 색·글꼴은 src/styles/tokens.css 변수만 쓴다.
+ * UI 패턴 페이지의 Tailwind 초기화(preflight)는 층(layer) 안에 있어, 층 밖의 이 규칙이 이긴다.
+ */
+.page-hero { margin-bottom: 28px; font-family: var(--sans); color: var(--ink); }
+.page-hero__title { margin: 0 0 8px; font-size: 36px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.page-hero__lead { margin: 0 0 24px; max-width: 64ch; color: var(--muted); font-size: 16px; line-height: 1.65; text-wrap: pretty; }
+
+.hero-search { display: flex; align-items: center; gap: 10px; box-sizing: border-box; height: 52px; max-width: 640px; padding: 0 14px 0 16px; border: 1px solid var(--field); border-radius: 12px; background: var(--paper); color: var(--muted); transition: border-color 0.15s, box-shadow 0.15s; }
+.hero-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.hero-search__icon { flex: none; display: block; }
+.hero-search input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; background: none; outline: none; font: inherit; font-size: 16px; color: var(--ink); }
+.hero-search input::placeholder { color: var(--muted); opacity: 1; }
+.hero-search kbd { padding: 1px 6px; border: 1px solid var(--rule); border-radius: 4px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+.hero-search__examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.hero-search__chip { display: inline-block; max-width: 100%; padding: 3px 11px; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 12px; line-height: 1.6; white-space: nowrap; cursor: pointer; }
+.hero-search__chip:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 760px) {
+  .page-hero__title { font-size: 28px; }
+  .hero-search__chip { padding: 7px 13px; }
+}
+@media (hover: none) { .hero-search kbd { display: none; } }

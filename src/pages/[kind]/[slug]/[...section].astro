@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import Specimen from '../../../components/Specimen.astro';
+import Sentences from '../../../components/Sentences.astro';
 import { SITE, TOKEN_KINDS } from '../../../catalog.config';
 import { getCatalog, url, type Entry, type Page } from '../../../lib/catalog';
 
@@ -43,7 +44,7 @@ if (page.type === 'tokens') toc = tokenKinds.map((k) => ({ id: `tokens-${k}`, te
 const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.slug !== entry.slug);
 ---
 
-<Layout title={overview ? entry.name : `${page.label} · ${entry.name}`} description={entry.summary} wide>
+<Layout title={overview ? entry.name : `${page.label} · ${entry.name}`} description={entry.summary} section={entry.kind}>
   <div class="shell">
     <nav class="side" aria-label={`${entry.name} 메뉴`}>
       <p class="sys"><a href={url(entry.href)}>{entry.name}</a></p>
@@ -70,8 +71,9 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
 
     <main id="main" class:list={{ doc: page.type === 'doc' }}>
       <nav class="crumbs" aria-label="현재 위치">
-        <a href={url('/')}>카탈로그</a><span aria-hidden="true">›</span>
+        <a href={url('/')}>홈</a><span aria-hidden="true">›</span>
         <a href={url(`/${entry.kind}/`)}>{entry.kindLabel}</a><span aria-hidden="true">›</span>
+        <a href={url(`/${entry.kind}/?type=${encodeURIComponent(entry.category)}`)}>{entry.category}</a><span aria-hidden="true">›</span>
         {overview ? <span aria-current="page">{entry.name}</span> : (
           <><a href={url(entry.href)}>{entry.name}</a><span aria-hidden="true">›</span><span aria-current="page">{page.label}</span></>
         )}
@@ -105,7 +107,7 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
 
       {overview && (
         <>
-          <p class="lead">{entry.summary}</p>
+          <p class="lead"><Sentences text={entry.summary} /></p>
           <dl class="facts">
             <div><dt>종류</dt><dd>{entry.kindLabel}</dd></div>
             <div><dt>분류</dt><dd>{entry.category}</dd></div>
@@ -131,7 +133,7 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
       {page.type === 'tokens' && (
         <>
           <p class="lead">
-            {entry.name}의 디자인 토큰 {entry.tokens.length}개입니다. 이름을 누르면 <code>var(--이름)</code> 형태로 복사됩니다.
+            {entry.name}의 디자인 토큰 {entry.tokens.length}개입니다.<br />이름을 누르면 <code>var(--이름)</code> 형태로 복사됩니다.
           </p>
           <label class="filter">
             <span>토큰 찾기</span>
@@ -257,7 +259,7 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
 </script>
 
 <style>
-  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr) 200px; gap: 48px; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr) 200px; gap: 48px; width: 100%; max-width: var(--site-width); box-sizing: border-box; margin: 0 auto; padding: 0 24px; }
   .side, .toc { position: sticky; top: var(--header-h); align-self: start; max-height: calc(100dvh - var(--header-h)); overflow-y: auto; padding: 28px 0 40px; font-size: 14px; }
   :is(.side, .toc) ul { list-style: none; margin: 0; padding: 0; }
   .sys { margin: 0 0 18px; font-weight: 700; font-size: 15px; }
@@ -273,7 +275,7 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
   .toc p { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
   .toc a { display: block; padding: 4px 0 4px 12px; border-left: 2px solid var(--rule); color: var(--muted); text-decoration: none; font-size: 13px; }
   .toc a:hover { color: var(--ink); }
-  .toc a[aria-current] { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+  .toc a[aria-current] { color: var(--ink); border-left-color: var(--brand); font-weight: 600; } /* 시그니처 색은 이런 작은 표시에만 */
 
   main { padding: 28px 0 96px; min-width: 0; }
   main.doc { max-width: 760px; } /* 글 위주의 페이지는 읽기 좋은 폭으로 */

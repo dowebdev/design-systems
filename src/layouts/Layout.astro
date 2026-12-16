@@ -7,6 +7,8 @@ const { title, description = SITE.description, headerSearch = true, wide = false
 const nav = [
   { href: '/', label: '카탈로그', current: section === 'catalog' },
   { href: '/compare/', label: '비교', current: section === 'compare' },
+  // 원본 UI Pattern Atlas 앱이 그리는 별도 영역(src/pages/ui-pattern). 이 Layout 을 쓰지 않는다.
+  { href: '/ui-pattern/', label: 'UI 패턴', current: false },
 ];
 ---
 

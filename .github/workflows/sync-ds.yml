@@ -42,9 +42,10 @@ jobs:
           fi
           auth=$(printf 'x-access-token:%s' "$DOCS_TOKEN" | base64 -w0)
           echo "::add-mask::$auth"
-          # 커밋 기록만 받는다(파일 내용 없음) → 디자인 시스템 폴더별 마지막 커밋을 _ds_source.json 과 비교
-          git -c credential.helper= -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
-            clone -q --filter=tree:0 --no-checkout --single-branch --branch "$branch" "https://github.com/$repo.git" "$RUNNER_TEMP/src" \
+          # 커밋·폴더 구조만 받는다(파일 내용 없음, blob:none) → 디자인 시스템 폴더별 마지막 커밋을 _ds_source.json 과 비교
+          # tree:0 은 git log -- <폴더> 때 나머지를 다시 받아야 해서 쓰지 않는다. 머리글은 --config 로 저장해 뒤 명령도 인증되게 한다
+          git -c credential.helper= clone -q --config credential.helper= --config "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            --filter=blob:none --no-checkout --single-branch --branch "$branch" "https://github.com/$repo.git" "$RUNNER_TEMP/src" \
             || { echo "원본 저장소를 읽지 못했습니다. DOCS_TOKEN 을 확인하세요."; exit 1; }
           head=$(git -C "$RUNNER_TEMP/src" rev-parse HEAD)
           echo "head=$head" >> "$GITHUB_OUTPUT"

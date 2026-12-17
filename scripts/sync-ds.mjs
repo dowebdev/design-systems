@@ -94,7 +94,7 @@ function loadPrivateRules(srcDir) {
   const tries = [
     rulesArg && { from: rulesArg, text: () => readFileSync(rulesArg, 'utf8') },
     process.env.DS_PUBLISH_RULES && { from: '환경변수 DS_PUBLISH_RULES', text: () => process.env.DS_PUBLISH_RULES },
-    { from: `원본 ${config.source.root}/_publish-rules.json`, path: join(srcDir, config.source.root, '_publish-rules.json') },
+    { from: "원본 저장소의 _publish-rules.json", path: join(srcDir, config.source.root, '_publish-rules.json') },
     { from: '.ds-publish-rules.json', path: join(root, '.ds-publish-rules.json') },
   ].filter(Boolean);
   for (const t of tries) {

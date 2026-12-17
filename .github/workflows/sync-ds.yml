@@ -36,6 +36,10 @@ jobs:
         run: |
           repo=$(node -p "require('./scripts/ds-sync.config.json').source.repo")
           branch=$(node -p "require('./scripts/ds-sync.config.json').source.branch")
+          if [ -z "$DOCS_TOKEN" ]; then
+            echo "::warning::DOCS_TOKEN 이 없어 건너뜁니다 (README '자동 가져오기 준비')"
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           auth=$(printf 'x-access-token:%s' "$DOCS_TOKEN" | base64 -w0)
           echo "::add-mask::$auth"
           # 커밋 기록만 받는다(파일 내용 없음) → 디자인 시스템 폴더별 마지막 커밋을 _ds_source.json 과 비교

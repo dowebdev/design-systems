@@ -104,6 +104,21 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 
 `src/catalog.config.ts` 의 `KINDS` 에 한 줄을 추가하면 목록 페이지(`/<kind>/`)와 주소가 생깁니다. 목록 제목 아래 설명은 `KIND_LEADS` 에 적습니다. 상단 메뉴에 넣으려면 `src/components/SiteHeader.astro` 의 `nav` 에 더합니다. 키는 주소의 첫 마디가 되므로 `catalog`, `compare`, `404`, `_astro` 는 쓸 수 없습니다.
 
+## AI 로 디자인 시스템 쓰기 (MCP)
+
+직원이 Claude Code·Codex 로 작업할 때 디자인 시스템을 원본 그대로 불러 쓰도록 읽기 전용 MCP 를 둡니다.
+
+- 등록(한 번): `claude mcp add --transport http woori-design https://design.doweb.kr/mcp/` · `codex mcp add woori-design --url https://design.doweb.kr/mcp/`
+- 작업할 때: "우리기획 디자인으로 이 화면 만들어 줘" → AI 가 목록을 보여 주고 고르게 한 뒤 필요한 것을 묻고, 파일을 받아 체크섬 확인 → 견본 HTML 의 클래스로 화면을 만들거나 기존 화면에 입힘 → 기준 캡처와 비교
+- 창구: `public/mcp/index.php` (PHP 5.6 호환, 무상태 Streamable HTTP). 도구 `list_design_systems` · `get_design_system` · `get_install` · `get_component` · `get_reference`, 프롬프트 `apply_design`
+- 자료: `public/ds/` (`index.json`, `<slug>/manifest.json`, `components/*.html` 견본 HTML, `reference/*.png` 기준 캡처). MCP 는 이 정적 파일만 읽습니다
+
+### 디자인 시스템을 MCP 에 올리기
+
+1. `public/catalog/<slug>/ds-package.json` 을 둡니다 — 넣을 파일(`install.css`·`install.react`), 규칙(`rules`), 물어볼 질문(`questions`), 강조색 바꾸는 법, 아이콘. 예: `admin-basic`
+2. `npm run ds:package -- <slug>` — 견본 카드(`_ds_manifest.json` 의 cards)를 브라우저로 그려 실제 HTML·기준 캡처를 뽑고, 파일 sha256 과 버전을 담은 `public/ds/<slug>/` 를 만듭니다 (Playwright·인터넷 필요). 생성물은 커밋합니다
+3. 디자인 시스템 파일이나 견본을 바꾸면 2를 다시 실행하고 배포합니다. 상세 페이지에 "AI로 이 디자인 쓰기" 상자가 자동으로 나타납니다
+
 ## UI 패턴 (`/ui-pattern/`)
 
 [UI Pattern Atlas](https://github.com/ydj515/ui-pattern-atlas)(MIT)를 참고용으로 옮겨 온 영역입니다. 우리 디자인 시스템과는 별개이며, 원본 모양(Tailwind 기본 팔레트)을 그대로 씁니다. 영어판만 빼고 패턴·개념 상세, 헷갈리는 UI 비교, 전체 주제, 흐름 가이드가 모두 들어 있습니다.
@@ -127,5 +142,7 @@ src/components/            목록, 카드, 미리보기
 src/pages/                 /, /<kind>/, /<kind>/<slug>/..., /compare/, /ui-pattern/...
 src/ui-pattern/            UI 패턴 영역 연결 코드
 src/vendor/ui-pattern-atlas/  UI Pattern Atlas 원본 (npm run sync:atlas 로 갱신)
-scripts/                   원본 가져오기 스크립트
+scripts/                   원본 가져오기 · MCP 패키지 생성 스크립트
+public/ds/                 MCP 패키지 (npm run ds:package 로 생성)
+public/mcp/                MCP 창구 (PHP)
 ```

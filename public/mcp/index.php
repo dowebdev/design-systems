@@ -356,6 +356,7 @@ function tool_get_reference($args) {
   }
   $lines[] = '';
   $lines[] = '비교 기준: 글자·데이터가 다른 곳 말고 색·간격·모양·둥글기·글꼴이 다르면 마크업(클래스 누락, 기존 CSS 간섭)을 고친다.';
+  $lines[] = '허용: 라디오·체크박스 같은 브라우저 기본 입력 요소의 가장자리는 찍을 때마다 몇 픽셀(전체의 0.1% 이하) 달라질 수 있다.';
   return tool_result(implode("\n", $lines), array('slug' => $m['slug'], 'references' => $out));
 }
 

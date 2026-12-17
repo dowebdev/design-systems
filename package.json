@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "sync:atlas": "node scripts/sync-ui-pattern-atlas.mjs"
+    "sync:atlas": "node scripts/sync-ui-pattern-atlas.mjs",
+    "ds:package": "node scripts/build-ds-package.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

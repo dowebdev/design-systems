@@ -9,6 +9,7 @@
 | `/design-system/<slug>/` | 디자인 시스템 상세 |
 | `/compare/` | 같은 유형끼리 비교 (페이지는 있으나 메뉴에서 숨김) |
 | `/ui-pattern/` | UI 패턴 사전 (아래 "UI 패턴" 참고) |
+| `/ai/` | AI로 쓰기 — 직원용 MCP 등록·사용 안내, 고를 수 있는 스타일 목록 |
 
 ## 한눈에 보기
 
@@ -38,7 +39,7 @@ flowchart TB
 
 ### 직원 사용법 (3단계)
 
-**① 처음 한 번 — 내 PC 에 등록** (사이트 상세 페이지 "AI로 이 디자인 쓰기" 상자에 복사 버튼이 있습니다)
+**① 처음 한 번 — 내 PC 에 등록** (사이트 상단 메뉴 [AI로 쓰기](https://design.doweb.kr/ai/) 에 복사 버튼이 있습니다)
 
 ```sh
 # Claude Code
@@ -49,7 +50,9 @@ codex mcp add woori-design --url https://design.doweb.kr/mcp/
 
 **② 작업할 때 — AI 에게 이렇게 말하기**
 
-> 우리기획 디자인(관리자 디자인 Basic)으로 이 화면 만들어 줘
+> 우리기획 디자인 시스템으로 이 화면 만들어 줘
+
+스타일 이름은 말하지 않아도 됩니다. AI 가 고를 수 있는 스타일 목록을 보여 주면 그때 고릅니다(이름을 말해도 목록을 보여 주고 확인합니다). 사이트의 [AI로 쓰기](https://design.doweb.kr/ai/) 페이지에 같은 안내와 복사 버튼이 있습니다.
 
 **③ AI 가 알아서 하는 일**
 
@@ -58,9 +61,9 @@ sequenceDiagram
     actor 직원
     participant AI as AI (Claude Code·Codex)
     participant MCP as MCP (design.doweb.kr)
-    직원->>AI: "우리기획 디자인으로 만들어 줘"
+    직원->>AI: "우리기획 디자인 시스템으로 만들어 줘"
     AI->>MCP: 디자인 시스템 목록
-    AI->>직원: 어느 디자인 시스템? 새 화면/기존 화면? 기술·테마는?
+    AI->>직원: 스타일 목록 → 어느 스타일? 새 화면/기존 화면? 테마는?
     직원->>AI: 답변
     AI->>MCP: 넣을 파일 주소·체크섬, 규칙, 견본 HTML
     AI->>AI: 파일을 그대로 받아 체크섬 확인 → 견본 클래스로 화면 작성
@@ -224,7 +227,7 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 직원이 Claude Code·Codex 로 작업할 때 디자인 시스템을 원본 그대로 불러 쓰도록 읽기 전용 MCP 를 둡니다.
 
 - 등록(한 번): `claude mcp add --transport http woori-design https://design.doweb.kr/mcp/` · `codex mcp add woori-design --url https://design.doweb.kr/mcp/`
-- 작업할 때: "우리기획 디자인으로 이 화면 만들어 줘" → AI 가 목록을 보여 주고 고르게 한 뒤 필요한 것을 묻고, 파일을 받아 체크섬 확인 → 견본 HTML 의 클래스로 화면을 만들거나 기존 화면에 입힘 → 기준 캡처와 비교
+- 작업할 때: "우리기획 디자인 시스템으로 이 화면 만들어 줘" → AI 가 스타일 목록을 보여 주고 고르게 한 뒤(이름을 말해도 확인) 필요한 것을 묻고, 파일을 받아 체크섬 확인 → 견본 HTML 의 클래스로 화면을 만들거나 기존 화면에 입힘 → 기준 캡처와 비교
 - 창구: `public/mcp/index.php` (PHP 5.6 호환, 무상태 Streamable HTTP). 도구 `list_design_systems` · `get_design_system` · `get_install` · `get_component` · `get_reference`, 프롬프트 `apply_design`
 - 자료: `public/ds/` (`index.json`, `<slug>/manifest.json`, `components/*.html` 견본 HTML, `reference/*.png` 기준 캡처). MCP 는 이 정적 파일만 읽습니다
 
@@ -232,7 +235,7 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 
 1. 원본 `site.json` 의 `package` 에 적습니다(가져오면 `public/catalog/<slug>/ds-package.json` 이 됨) — 넣을 파일(`install.css`·`install.react`), 규칙(`rules`), 물어볼 질문(`questions`), 강조색 바꾸는 법, 아이콘. 예: `admin-basic`
 2. `npm run ds:package -- <slug>` — 견본 카드(`_ds_manifest.json` 의 cards)를 브라우저로 그려 실제 HTML·기준 캡처를 뽑고, 파일 sha256 과 버전을 담은 `public/ds/<slug>/` 를 만듭니다 (Playwright·인터넷 필요). 생성물은 커밋합니다
-3. 디자인 시스템 파일이나 견본이 바뀌면 2를 다시 실행하고 배포합니다(아래 "원본 가져오기" 가 자동으로 함께 합니다). 상세 페이지에 "AI로 이 디자인 쓰기" 상자가 자동으로 나타납니다
+3. 디자인 시스템 파일이나 견본이 바뀌면 2를 다시 실행하고 배포합니다(아래 "원본 가져오기" 가 자동으로 함께 합니다). 패키지가 있으면 상세 페이지에 "AI 사용 가능" 표시가 붙고 [AI로 쓰기](/ai/) 의 스타일 목록에 나옵니다
 
 ## 디자인 시스템 원본 가져오기
 

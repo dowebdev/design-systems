@@ -7,6 +7,7 @@
   },
   "exclude": ["uploads", ".DS_Store", "Thumbs.db"],
   "textExtensions": [".md", ".mdx", ".css", ".scss", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".vue", ".json", ".html", ".htm", ".txt", ".svg", ".xml", ".yml", ".yaml", ".csv"],
+  "binaryExtensions": [".otf", ".ttf", ".woff", ".woff2", ".eot", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".ico"],
   "replace": [
     { "id": "issue-ref", "find": " \\(#\\d{2,4}(?:·#?\\d{2,4})*\\)", "replace": "" },
     { "id": "issue-ref-in-date", "find": "\\((\\d{4}-\\d{2}), #\\d{2,4}(?:·#?\\d{2,4})*\\)", "replace": "($1)" },

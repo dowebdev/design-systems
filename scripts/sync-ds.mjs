@@ -142,28 +142,17 @@ function walk(dir, base = dir, out = []) {
 const excluded = (rel) => rel.split('/').some((part) => config.exclude.includes(part));
 // 목록에 있는 확장자이거나, 앞 8KB 에 NUL 바이트가 없으면 글 파일로 보고 손질·검사한다 (yaml·csv 등 목록 밖 글 파일도 놓치지 않게)
 const isListed = (rel) => config.textExtensions.includes(extname(rel).toLowerCase());
-const isText = (rel, buf) => isListed(rel) || (buf !== undefined && !buf.subarray(0, 8192).includes(0));
-// UTF-16(메모장 '유니코드' 저장 등)은 UTF-8 로 읽으면 글자 사이에 NUL 이 끼어 검사를 빠져나가므로 찾아서 멈춘다
-function isUtf16(buf) {
-  if (buf.length >= 2 && ((buf[0] === 0xff && buf[1] === 0xfe) || (buf[0] === 0xfe && buf[1] === 0xff))) return true;
-  const n = Math.min(buf.length, 512) & ~1;
-  if (n < 16) return false;
-  let zeroOdd = 0;
-  let zeroEven = 0;
-  for (let i = 0; i < n; i += 2) {
-    if (buf[i] === 0) zeroEven++;
-    if (buf[i + 1] === 0) zeroOdd++;
+const isBinaryAllowed = (rel) => config.binaryExtensions.includes(extname(rel).toLowerCase());
+// 바이너리 허용 확장자(글꼴·이미지)가 아니면 모두 글 파일이어야 한다: NUL 없는 올바른 UTF-8 이 아니면 멈춘다(실패 닫힘).
+// UTF-16·다른 인코딩·알 수 없는 바이너리는 내용을 검사할 수 없으므로 공개하지 않는다
+const utf8 = new TextDecoder('utf-8', { fatal: true });
+function readText(buf) {
+  if (buf.includes(0)) return null;
+  try {
+    return utf8.decode(buf);
+  } catch {
+    return null;
   }
-  return zeroOdd / (n / 2) > 0.6 || zeroEven / (n / 2) > 0.6;
-}
-// BOM 없는 목록 밖 파일: UTF-16 으로 읽었을 때 거의 다 읽히는 글자면 글 파일로 본다 (글꼴·이미지는 여기서 걸러짐)
-function looksLikeUtf16Text(buf) {
-  const head = buf.subarray(0, Math.min(buf.length, 1024) & ~1);
-  const le = head.toString('utf16le');
-  const be = Buffer.from(head).swap16().toString('utf16le');
-  const printable = (c) => { const n = c.charCodeAt(0); return n === 9 || n === 10 || n === 13 || (n >= 32 && n < 127) || (n >= 160 && n < 0xd800) || (n >= 0xe000 && n < 0xfffe); };
-  const ok = (t) => [...t].filter(printable).length / Math.max(t.length, 1) > 0.95;
-  return ok(le) || ok(be);
 }
 const appliesTo = (rule, rel) => !rule.files || rule.files.includes(extname(rel).toLowerCase());
 
@@ -222,7 +211,7 @@ function prepare(sys, srcDir, rules) {
   for (const [rel, raw] of sourceFiles) {
     let buf = raw;
     // 손질(replace·줄바꿈 정리)은 목록에 있는 확장자만. 목록 밖 글 파일은 바이트를 바꾸지 않고 검사만 한다
-    if (isListed(rel) && !isUtf16(buf)) {
+    if (isListed(rel) && readText(buf) !== null) {
       let text = buf.toString('utf8').replace(/\r\n/g, '\n');
       for (const r of rules.replace) {
         if (!appliesTo(r, rel)) continue;
@@ -254,11 +243,11 @@ function prepare(sys, srcDir, rules) {
     }
   }
   for (const [rel, buf] of files) {
-    if (isUtf16(buf) && (isListed(rel) || buf[0] === 0xff || buf[0] === 0xfe || looksLikeUtf16Text(buf))) {
-      hits.push({ rel, where: 'UTF-16 인코딩 (UTF-8 로 다시 저장해 주세요)', id: 'encoding' });
+    if (isBinaryAllowed(rel)) continue; // 글꼴·이미지: 내용은 보지 않고 파일 이름만 위에서 검사
+    if (readText(buf) === null) {
+      hits.push({ rel, where: 'UTF-8 글 파일이 아님 (UTF-8 로 다시 저장하거나, 글꼴·이미지면 binaryExtensions 확인)', id: 'encoding' });
       continue;
     }
-    if (!isText(rel, buf)) continue;
     const lines = buf.toString('utf8').split('\n');
     for (const r of rules.forbid) {
       if (!appliesTo(r, rel)) continue;

@@ -170,7 +170,7 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 
 ### 공개 전 검사
 
-사이트와 MCP 는 로그인 없이 열리므로, 가져올 때 고객 이름·고객 저장소·사내 경로·이슈 번호를 지우고(`replace`) 남은 것이 있으면 멈춥니다(`forbid`). 텍스트 파일 내용과 모든 파일 이름을 검사하고, 글꼴·이미지 같은 바이너리 내용은 보지 않습니다. 멈추면 사이트 파일은 그대로이고 `파일 줄 [규칙]` 만 알려 줍니다(실행 기록에 걸린 내용은 찍지 않고, Actions 에서는 이름이 걸린 파일의 경로도 가림).
+사이트와 MCP 는 로그인 없이 열리므로, 가져올 때 고객 이름·고객 저장소·사내 경로·이슈 번호를 지우고(`replace`) 남은 것이 있으면 멈춥니다(`forbid`). 모든 파일 이름과 글 파일 내용을 검사합니다. 글꼴·이미지(`binaryExtensions`)만 내용을 보지 않고, 그 밖의 파일은 올바른 UTF-8 글이어야 합니다 — UTF-16 등 다른 인코딩이나 알 수 없는 바이너리는 검사할 수 없어 멈춥니다. 손질(`replace`)은 `textExtensions` 파일에만 하고, 목록 밖 글 파일은 검사만 합니다(지울 내용이 있으면 멈춤). 멈추면 사이트 파일은 그대로이고 `파일 줄 [규칙]` 만 알려 줍니다(실행 기록에 걸린 내용은 찍지 않고, Actions 에서는 이름이 걸린 파일의 경로도 가림).
 
 - 공개해도 되는 일반 규칙: `scripts/ds-sync.config.json` 의 `replace`·`forbid`
 - 고객 이름이 든 비공개 규칙: 같은 형식의 JSON(`{"replace":[{"id","find","replace"}],"forbid":[{"id","find"}]}`, `find` 는 정규식). 고객 이름 `forbid` 가 1개 이상 없으면(빈 JSON·키 오타 포함) 멈춥니다. 찾는 순서 `--rules <파일>` → 환경변수 `DS_PUBLISH_RULES` → 원본 저장소의 `docs/02-디자인시스템/_publish-rules.json` → 이 저장소 루트의 `.ds-publish-rules.json`(커밋 금지, gitignore). 하나도 없으면 멈춥니다

@@ -1,0 +1,28 @@
+{
+  "$comment": "우리기획_문서(원본) → public/catalog/<slug>/ 가져오기 설정. 이 저장소는 공개이므로 고객 이름 같은 비공개 규칙은 여기 두지 않는다 (README '디자인 시스템 원본 가져오기' 참고).",
+  "source": {
+    "repo": "dowebdev/woori-internal-docs",
+    "branch": "main",
+    "root": "docs/02-디자인시스템"
+  },
+  "systems": {
+    "admin-basic": { "folder": "관리자 디자인(Basic)" },
+    "admin-company": { "folder": "관리자 디자인(Company)" }
+  },
+  "exclude": ["uploads", ".DS_Store", "Thumbs.db"],
+  "siteOnly": ["entry.json", "_ds_manifest.json", "ds-package.json", "_ds_source.json"],
+  "textExtensions": [".md", ".css", ".js", ".mjs", ".ts", ".tsx", ".json", ".html", ".txt", ".svg"],
+  "replace": [
+    { "id": "issue-ref", "find": " \\(#\\d{2,4}(?:·#?\\d{2,4})*\\)", "replace": "" },
+    { "id": "issue-ref-in-date", "find": "\\((\\d{4}-\\d{2}), #\\d{2,4}(?:·#?\\d{2,4})*\\)", "replace": "($1)" },
+    { "id": "build-script-header", "find": "원본을 고친 뒤 node scripts/build-basic\\.mjs", "replace": "원본을 고친 뒤 다시 생성한다" },
+    { "id": "build-script-readme", "find": "`node scripts/build-basic\\.mjs` 로 다시 만든다", "replace": "생성 스크립트로 다시 만든다" },
+    { "id": "storage-section", "find": "\\n+## 보관 위치\\n[\\s\\S]*?(?=\\n## |$)", "replace": "\n" }
+  ],
+  "forbid": [
+    { "id": "drive-path", "find": "(?<![\\w])[A-Za-z]:\\\\[^\\s\\\\]" },
+    { "id": "issue-ref", "find": "(?:PR|이슈|[Ii]ssue)\\s*#\\d+| \\(#\\d{2,4}(?:·#?\\d{2,4})*\\)|, #\\d{2,4}(?:·#?\\d{2,4})*\\)" },
+    { "id": "internal-repo", "find": "woori-internal-docs|우리기획_문서" },
+    { "id": "build-script", "find": "build-basic\\.mjs" }
+  ]
+}

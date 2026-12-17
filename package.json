@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "sync:atlas": "node scripts/sync-ui-pattern-atlas.mjs",
-    "ds:package": "node scripts/build-ds-package.mjs"
+    "ds:package": "node scripts/build-ds-package.mjs",
+    "sync:ds": "node scripts/sync-ds.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

@@ -90,6 +90,13 @@
       "name": "Table",
       "subtitle": "CardHead · TableToolbar · 표(s-tbl) · 머리글 필터(ColumnFilter·CycleFilter·SortHeader) · Pagination·PerPageToggle",
       "viewport": "960x560"
+    },
+    {
+      "path": "preview/components-items.html",
+      "group": "Components",
+      "name": "Items",
+      "subtitle": "ItemButton card·menu · Chip · TextButton · Range · 모양 없는 버튼(Box as=button bare)",
+      "viewport": "760x640"
     }
   ],
   "tokens": [

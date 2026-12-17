@@ -62,6 +62,7 @@ import { Button, Card, Row, Stack, Text, Muted } from "@/components/admin/ui";
 | `accent-swap.html` | 강조색 기본(검정) ↔ 민트 |
 | `theme-dark.html` | 다크 모드 - `data-theme="dark"` 하나로 색 토큰만 바뀜 |
 | `components-buttons.html` | Button variant × size·상태, IconButton, Icon 크기, FileButton, Toggle |
+| `components-items.html` | ItemButton card·menu, Chip, TextButton, Range, Input filled, 모양 없는 버튼(`Row as="button" bare`) |
 | `components-forms.html` | Input size·state, Textarea, Select, Checkbox, Radio, SearchInput, Tabs |
 | `components-badges.html` | Badge tone·size·pill, StatusDot, Field, Divider, SectionTitle |
 | `components-feedback.html` | Callout, ProgressBar, EmptyState, 표 안내 줄 |

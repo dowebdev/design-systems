@@ -112,6 +112,46 @@ export function Toggle({ checked, label, className, ...rest }: Omit<ButtonHTMLAt
   );
 }
 
+/** 목록 한 줄·카드를 통째로 누르는 버튼 - 도움말 목록·선택지·목차 */
+export function ItemButton(props: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "style"> & LayoutProps & {
+  /** card 테두리 카드(기본) · menu 바탕 없는 메뉴 줄(글자와 끝 아이콘 양쪽 정렬) */
+  variant?: "card" | "menu";
+  /** card 크기 - md(기본) · sm 안쪽 여백·글자 한 단계 작게 */
+  size?: "md" | "sm";
+  /** card 안 배치 - column 제목 아래 설명(기본) · row 아이콘·글자 한 줄 */
+  direction?: "column" | "row";
+  /** menu 지금 고른 줄 */
+  active?: boolean;
+  ref?: Ref<HTMLButtonElement>;
+}) {
+  const [layout, { variant = "card", size = "md", direction = "column", active, className, type = "button", ...rest }] = pickLayout(props);
+  return (
+    <button
+      type={type}
+      style={layout}
+      className={cx("s-item-btn", `is-${variant}`, size === "sm" && "is-sm", direction === "row" && "is-row", active && "is-active", className)}
+      {...rest}
+    />
+  );
+}
+
+/** 누르는 칩 - 자주 찾는 말·추천 검색어 */
+export function Chip(props: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "style"> & LayoutProps & { ref?: Ref<HTMLButtonElement> }) {
+  const [layout, { className, type = "button", ...rest }] = pickLayout(props);
+  return <button type={type} style={layout} className={cx("s-chip", className)} {...rest} />;
+}
+
+/** 글자 버튼 - 뒤로·대화 지우기(muted, 올리면 진하게)·다른 가이드 링크(info, 올리면 밑줄). 아이콘은 children 에 */
+export function TextButton(props: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "style"> & LayoutProps & {
+  tone?: "muted" | "info";
+  /** 아이콘과 글자 사이 - 기본 4 */
+  gap?: 4 | 6 | 8;
+  ref?: Ref<HTMLButtonElement>;
+}) {
+  const [layout, { tone = "muted", gap, className, type = "button", ...rest }] = pickLayout(props);
+  return <button type={type} style={gap ? { ...layout, gap: `var(--s-${gap})` } : layout} className={cx("s-text-btn", `is-${tone}`, className)} {...rest} />;
+}
+
 // ─── 입력 ────────────────────────────────────────────
 
 type FieldSize = "sm" | "md" | "lg";
@@ -120,10 +160,18 @@ type FieldState = { /** danger 확인 필요(얇은 붉은 테두리) · invalid
 export function Input(props: Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "style"> & FieldState & LayoutProps & {
   /** sm 32 · md 36 · lg 40(기본) */
   size?: FieldSize;
+  /** 바탕을 한 단계 어둡게(--bg-canvas) - 패널 아래 붙은 입력 줄처럼 흰 바탕과 나눌 때 */
+  filled?: boolean;
   ref?: Ref<HTMLInputElement>;
 }) {
-  const [layout, { size = "lg", state, className, ref, ...rest }] = pickLayout(props);
-  return <input ref={ref} style={layout} className={cx("s-input", `is-${size}`, state && `is-${state}`, className)} {...rest} />;
+  const [layout, { size = "lg", state, filled, className, ref, ...rest }] = pickLayout(props);
+  return <input ref={ref} style={layout} className={cx("s-input", `is-${size}`, state && `is-${state}`, filled && "is-filled", className)} {...rest} />;
+}
+
+/** 범위 슬라이더 - 막대 색은 강조색(--c-accent). 너비는 w */
+export function Range(props: Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "style"> & LayoutProps) {
+  const [layout, { className, ...rest }] = pickLayout(props);
+  return <input type="range" style={layout} className={cx("s-range", className)} {...rest} />;
 }
 
 export function Textarea(props: Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "style"> & LayoutProps & {

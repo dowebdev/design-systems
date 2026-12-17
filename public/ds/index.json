@@ -5,10 +5,10 @@
       "name": "관리자 디자인 Basic",
       "category": "관리자",
       "summary": "실제 운영 중인 관리자 화면에서 다듬은 사내 공통 React 요소·토큰 묶음. 부드러운 SnowUI 톤에 표·필터·모달 같은 실무 요소를 갖춰 백오피스, 목록과 표 위주의 관리 화면에 맞습니다.",
-      "version": "d1eafbaa996b",
+      "version": "792f243b4200",
       "site": "https://design.doweb.kr/design-system/admin-basic/",
-      "components": 13
+      "components": 14
     }
   ],
-  "generatedAt": "2026-12-17T02:17:42.492Z"
+  "generatedAt": "2026-12-17T04:04:48.628Z"
 }

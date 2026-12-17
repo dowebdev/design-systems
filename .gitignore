@@ -33,3 +33,6 @@ pnpm-debug.log*
 !.issue/*/evidence/**
 .issue/**/.auth.json
 .issue/**/storage-state.json
+
+# 디자인 시스템 가져오기 비공개 규칙 (고객 이름 등, 커밋 금지)
+.ds-publish-rules.json

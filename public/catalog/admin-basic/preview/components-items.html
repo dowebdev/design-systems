@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Items" subtitle="ItemButton card·menu · Chip · TextButton · Range · 모양 없는 버튼(Box as=button bare)" viewport="760x640" -->
+<html><head><meta charset="utf-8"><script src="_card.js"></script></head>
+<body class="admin-root"><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Stack, Row, Box, Text, Icon, ItemButton, Chip, TextButton, Range, Input } = ui;
+  return h(Stack, { gap: 20 },
+    labeled(h, ui, "ItemButton card - size md(기본)·sm, direction row, 누를 수 없음",
+      h(Row, { gap: 12, align: "start" },
+        h(Stack, { gap: 4, w: 240 },
+          h(ItemButton, null, h(Text, null, "알림 보내기"), h(Text, { size: "caption", tone: "muted" }, "회원 관리 · 승인")),
+          h(ItemButton, { size: "sm" }, h(Text, null, "목록 엑셀 내려받기"), h(Text, { size: "caption", tone: "muted" }, "주문 관리")),
+          h(ItemButton, { size: "sm", disabled: true }, h(Text, null, "누를 수 없음"), h(Text, { size: "caption", tone: "muted" }, "disabled"))),
+        h(Stack, { gap: 4, w: 240 },
+          h(ItemButton, { direction: "row" }, h(Icon, { name: "list" }), h(Text, { flex: 1 }, "목차 · 3 / 24"), h(Icon, { name: "caret-down", size: 14 }))))),
+    labeled(h, ui, "ItemButton menu - 지금 고른 줄은 active",
+      h(Stack, { gap: 2, w: 260 },
+        h(ItemButton, { variant: "menu" }, "관리자 로그인"),
+        h(ItemButton, { variant: "menu", active: true }, "알림 보내기"),
+        h(ItemButton, { variant: "menu" }, "정산 확정", h(Icon, { name: "warning", size: 12, color: "var(--c-danger)" })))),
+    labeled(h, ui, "Chip · 누를 수 없음",
+      h(Row, { gap: 6, wrap: true },
+        ["알림 보내기", "정산 확정", "영수증 발급"].map((q) => h(Chip, { key: q }, q)),
+        h(Chip, { disabled: true }, "신청 마감"))),
+    labeled(h, ui, "TextButton tone muted(기본)·info, gap",
+      h(Row, { gap: 20, align: "center" },
+        h(TextButton, null, h(Icon, { name: "arrow-left", size: 14 }), "목록으로"),
+        h(TextButton, { tone: "info", gap: 6 }, h(Icon, { name: "arrow-right", size: 14 }), "비슷한 가이드"))),
+    labeled(h, ui, "Range (w 160) · Input filled",
+      h(Row, { gap: 20, align: "center" },
+        h(Range, { min: 0, max: 100, defaultValue: 40, w: 160, "aria-label": "위치" }),
+        h(Input, { filled: true, placeholder: "물어볼 말을 적어 주세요", w: 260 }))),
+    labeled(h, ui, "모양 없는 버튼 - Row as=button bare clickable (사진 줄 펼치기)",
+      h(Row, { as: "button", type: "button", bare: true, clickable: true, wrap: true, align: "center", gap: 4 },
+        [0, 1, 2].map((i) => h(Box, { key: i, w: 56, h: 42, radius: "sm", bg: "hover" })),
+        h(Text, { size: "sub", tone: "muted" }, "외 3장"))));
+});
+</script></body></html>

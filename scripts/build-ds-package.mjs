@@ -130,6 +130,8 @@ async function buildOne(slug, browser, port) {
     summary: entry.summary,
     version,
     generatedAt: new Date().toISOString(),
+    // 원본(우리기획_문서) 어느 커밋에서 가져왔는지 - npm run sync:ds 가 남긴 _ds_source.json
+    source: existsSync(join(dir, '_ds_source.json')) ? JSON.parse(readFileSync(join(dir, '_ds_source.json'), 'utf8')) : null,
     site: `${SITE_URL}/${entry.kind}/${slug}/`,
     rootClass: pkg.rootClass,
     themes: pkg.themes,

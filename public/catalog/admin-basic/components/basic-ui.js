@@ -59,6 +59,7 @@ var BasicUI = (() => {
     Card: () => Card,
     CardHead: () => CardHead,
     Checkbox: () => Checkbox,
+    Chip: () => Chip,
     ColumnFilter: () => ColumnFilter,
     CycleFilter: () => CycleFilter,
     Divider: () => Divider,
@@ -71,6 +72,7 @@ var BasicUI = (() => {
     Icon: () => Icon,
     IconButton: () => IconButton,
     Input: () => Input,
+    ItemButton: () => ItemButton,
     MetricCard: () => MetricCard,
     MetricGrid: () => MetricGrid,
     Modal: () => Modal,
@@ -79,6 +81,7 @@ var BasicUI = (() => {
     PerPageToggle: () => PerPageToggle,
     ProgressBar: () => ProgressBar,
     Radio: () => Radio,
+    Range: () => Range,
     ResetFiltersButton: () => ResetFiltersButton,
     Row: () => Row,
     ScrollX: () => ScrollX,
@@ -93,6 +96,7 @@ var BasicUI = (() => {
     TableToolbar: () => TableToolbar,
     Tabs: () => Tabs,
     Text: () => Text,
+    TextButton: () => TextButton,
     Textarea: () => Textarea,
     Toggle: () => Toggle,
     ToolbarCount: () => ToolbarCount,
@@ -401,9 +405,33 @@ var BasicUI = (() => {
   function Toggle({ checked, label, className, ...rest }) {
     return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", role: "switch", "aria-checked": checked, "aria-label": label, className: cx("s-toggle", checked && "is-on", className), ...rest, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "s-toggle-knob" }) });
   }
+  function ItemButton(props) {
+    const [layout, { variant = "card", size = "md", direction = "column", active, className, type = "button", ...rest }] = pickLayout(props);
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+      "button",
+      {
+        type,
+        style: layout,
+        className: cx("s-item-btn", `is-${variant}`, size === "sm" && "is-sm", direction === "row" && "is-row", active && "is-active", className),
+        ...rest
+      }
+    );
+  }
+  function Chip(props) {
+    const [layout, { className, type = "button", ...rest }] = pickLayout(props);
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type, style: layout, className: cx("s-chip", className), ...rest });
+  }
+  function TextButton(props) {
+    const [layout, { tone = "muted", gap, className, type = "button", ...rest }] = pickLayout(props);
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type, style: gap ? { ...layout, gap: `var(--s-${gap})` } : layout, className: cx("s-text-btn", `is-${tone}`, className), ...rest });
+  }
   function Input(props) {
-    const [layout, { size = "lg", state, className, ref, ...rest }] = pickLayout(props);
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { ref, style: layout, className: cx("s-input", `is-${size}`, state && `is-${state}`, className), ...rest });
+    const [layout, { size = "lg", state, filled, className, ref, ...rest }] = pickLayout(props);
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { ref, style: layout, className: cx("s-input", `is-${size}`, state && `is-${state}`, filled && "is-filled", className), ...rest });
+  }
+  function Range(props) {
+    const [layout, { className, ...rest }] = pickLayout(props);
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "range", style: layout, className: cx("s-range", className), ...rest });
   }
   function Textarea(props) {
     const [layout, { resize = "vertical", className, ref, ...rest }] = pickLayout(props);

@@ -1,50 +1,45 @@
-## 작업 요약
+## 실사용 검증 — Claude Code · Codex
 
-직원이 Claude Code·Codex 에서 우리기획 디자인 시스템을 **원본 그대로** 불러 쓰는 MCP 를 만들고, 새 AI 세션으로 실제 검증했습니다.
+실제 업무처럼 견본과 다른 화면을 만들고, 기존 화면(부트스트랩)에 입혀 봤습니다. 견본과 화면이 다르므로 픽셀 비교 대신 아래로 확인했습니다.
+- **지어낸 스타일 검사**: 결과 파일에서 디자인 시스템에 없는 색 코드·px·새 CSS 규칙 찾기 (견본에 있는 값·강조색 덮기는 허용)
+- **같은 클래스 = 같은 모양**: 결과의 디자인 시스템 요소 전부를 견본의 같은 클래스 요소와 배경·테두리·둥글기·안쪽 여백·그림자로 비교 (강조색·다크는 같은 조건으로)
+- **동작**: 모달·서랍 열고 닫기, 검색, 다크 전환·새로고침 유지
 
-- **MCP**: `https://design.doweb.kr/mcp/` (지금 서버 PHP 5.6, 로그인 없음, 읽기 전용) — 도구 5개 + 절차 프롬프트 `apply_design`
-- **패키지**: 관리자 디자인 Basic — 견본 카드 13개를 브라우저로 그린 실제 HTML, 라이트·다크 기준 캡처, 넣을 파일과 sha256 (`npm run ds:package`)
-- **사이트**: 상세 개요에 "AI로 이 디자인 쓰기" (등록 명령·부르는 말 복사)
+| 시험 | 도구 | 지어낸 스타일 | 같은 모양 | 동작 |
+| --- | --- | --- | --- | --- |
+| 막연한 요청 → 디자인 시스템 고르기·질문 | Codex | — | — | 목록을 보여 주고 디자인 시스템·화면·테마·강조색을 질문 (자동 실행 모드라 답이 없어 기본값으로 진행) |
+| 회원 관리 (검색·필터·정렬·추가 모달·CSV) — HTML | Codex | 0 | 52/53 (1건은 위험/정보 알림 종류 차이) | 모달·검색 정상 |
+| 주문 관리 (건수 카드·필터·서랍) — PHP, 강조색 #37AC96, 다크 | Claude Code | 0 (칸·서랍 너비만 지정) | 라이트 40/40 · 다크 40/40 | 서랍·다크 전환·유지 정상 |
+| 서비스 설정 (탭·토글·선택칸) — HTML, 강조색, 다크 | Codex | 0 (강조색 덮기만) | 29/31 (2건은 카드 안 배치에 따른 원래 동작) | 선택 탭 강조색이 라이트·다크 모두 #37AC96 |
+| 부트스트랩 5 그누보드 화면 입히기 | Claude Code | 0 | 42/42 | 모달 정상 (부트스트랩 JS 로 동작 유지) |
+| 같은 화면 입히기 | Codex | 0 | 41/41 | 모달 정상 |
 
-## 종단 검증 (MCP 만 연결한 새 Claude Code 세션)
+| 부트스트랩 화면: 원래 · Claude Code · Codex |
+| --- |
+| ![bootstrap](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/after/real-bootstrap-apply.webp) |
 
-| 시험 | 결과 |
-| --- | --- |
-| 막연한 요청 "우리기획 디자인으로 대시보드 만들어 줘" | MCP 목록을 받아 **Basic 을 보여 주고 고르게 함** + 다크 모드·강조색·내용을 질문하고 대기 |
-| 새 화면 — 순수 HTML | 기준 캡처와 **픽셀 차이 0** |
-| 새 화면 — PHP (include 구조) | **픽셀 차이 0** |
-| 새 화면 — React 19 + Vite | **픽셀 차이 0** |
-| 기존 화면 입히기 (자체 CSS 가 있는 회원 목록) | 버튼·표·사이드 메뉴·검색창·카드 등 **8개 요소의 실제 스타일 값이 원본과 일치** |
-| 비교: "Markdown 복사" 글만 줌 (MCP 없음) | **화면이 비어 있음** — 지침의 견본용 파일을 찾지 못해 그려지지 않음 |
+<details><summary>다른 화면</summary>
 
-세 세션 모두 도구 5개를 차례로 쓰고 파일 13개(React 는 12개)의 sha256 을 확인했습니다. 1회 비용 약 $0.45~0.77.
+| Claude Code · PHP 주문 관리 (라이트 · 다크, 강조색) |
+| --- |
+| ![orders](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/after/real-claude-php-orders.webp) |
 
-<details><summary>비교 이미지 (왼쪽 기준 · 가운데 결과 · 오른쪽 차이, 빨강이 다른 곳)</summary>
+| Codex · 회원 관리 |
+| --- |
+| ![members](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/after/real-codex-members.webp) |
 
-| 시험 | 비교 |
-| --- | --- |
-| HTML | ![HTML](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/after/e2e-html.webp) |
-| PHP | ![PHP](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/after/e2e-php.webp) |
-| React | ![React](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/after/e2e-react.webp) |
-| Markdown 복사만 | ![baseline](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/after/e2e-baseline.webp) |
-| 기존 화면 입히기 (전 · 후) | ![apply](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/after/e2e-apply.webp) |
+| Codex · 서비스 설정 (라이트 · 다크, 강조색 탭) |
+| --- |
+| ![settings](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/after/real-codex-settings-dark.webp) |
 
 </details>
 
-## 사이트 변경 전후
+### 검증 중 찾아서 고친 것 (c3d8cbe)
+- 다크 모드 강조색 토큰(`--c-accent-dark`·`--c-accent-bg-dark`)이 안내에 없었음 → 추가. 이후 Codex 가 안내대로 넣어 다크에서도 강조색 유지 확인
+- 표 칸·입력칸·서랍·모달 너비는 내용에 맞게 정해도 된다는 규칙 명시
+- 기준 캡처가 회전 아이콘 때문에 만들 때마다 달라짐 → 애니메이션을 끄고 찍음 (두 번 생성해 26장 동일)
+- 규칙·안내가 바뀌어도 버전이 그대로였음 → 버전에 포함 (현재 `d1eafbaa996b`)
 
-| 전 | 후 |
-| --- | --- |
-| ![전](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/before/admin-basic-1280.webp) | ![후](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/after/admin-basic-1280-full.webp) |
-
-빨간 박스: "AI로 이 디자인 쓰기" 상자(후). 모바일: [전](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/before/admin-basic-375.webp) · [후](https://raw.githubusercontent.com/dowebdev/design-systems/main/.issue/4/evidence/after/admin-basic-375-full.webp)
-
-## 함께 고친 것
-
-- 윈도우 git 줄 끝 변환 때문에 PC 마다 CSS 체크섬이 달라질 수 있어 `.gitattributes` 로 `public/catalog`·`public/ds` 를 바이트 그대로 고정
-- 브라우저 기본 입력 요소(라디오)는 찍을 때마다 20픽셀 안팎 달라져, 비교 안내에 0.1% 허용을 적음
-
-## 남은 것
-
-- 운영 서버에는 시험용으로 `/mcp/`·`/ds/` 와 Basic 파일(줄 끝 LF)만 올라가 있음. 사이트 안내 상자는 merge·배포 뒤 보임
-- 관리자 디자인 Company 는 같은 틀로 다음 이슈
+### 참고
+- Codex 는 대화형에서는 질문하고 답을 기다립니다. 시험은 자동 실행(`codex exec`)이라 질문 후 기본값으로 진행했습니다
+- 모달·서랍 같은 동작은 React 가 아닌 프로젝트에서 모양은 원본 그대로, 동작은 AI 가 프로젝트 방식대로 붙입니다 (이번 시험에서는 모두 정상 동작)

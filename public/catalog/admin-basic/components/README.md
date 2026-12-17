@@ -60,7 +60,11 @@
 | `Button` | `variant` primary·outline·ghost·danger·plain(글자만), `size` xs 20·sm 32·md 36·lg 40, `icon`, `loading`, `tone` danger·muted, `block`. 비활성은 흐리게(0.5). 링크는 `buttonClass()` |
 | `IconButton` · `Icon` | `icon`/`name`, `size`(버튼 xs 20·sm 24·md 28·lg 32·xl 40 / 아이콘 12·14·16·20·24·40), `tone`, 아이콘 `flip`(반 바퀴) |
 | `FileButton` · `Toggle` | 파일 선택 버튼 · `checked` `label` |
-| `Input` · `Textarea` · `Select` | `size` sm 32·md 36·lg 40(Input 기본 lg, Select 기본 md, 표 칸용 cell 30), `state` danger·invalid·warning, Select `color` |
+| `ItemButton` | 목록 한 줄·카드를 통째로 누르는 버튼. `variant` card(테두리 카드, 기본)·menu(바탕 없는 메뉴 줄, 양쪽 정렬), card `size` md·sm, card `direction` column(제목 아래 설명, 기본)·row(아이콘·글자 한 줄), menu `active`(고른 줄). 올리면 바탕, 비활성은 흐리게 |
+| `Chip` · `TextButton` | 누르는 칩(둥근 테두리, 자주 찾는 말) · 글자 버튼 `tone` muted(올리면 진하게, 기본)·info(올리면 밑줄), `gap` 4·6·8(아이콘과 글자 사이). 아이콘은 children |
+| 모양 없는 버튼 | 사진·썸네일 줄처럼 안 내용이 모양인 버튼은 새 요소 없이 `Box`·`Row` 의 `as="button"` + `bare`(테두리·바탕·여백 0) + `clickable`·`cursor` |
+| `Input` · `Textarea` · `Select` | `size` sm 32·md 36·lg 40(Input 기본 lg, Select 기본 md, 표 칸용 cell 30), `state` danger·invalid·warning, Input `filled`(바탕 한 단계 어둡게), Select `color` |
+| `Range` | 범위 슬라이더(막대 색은 강조색). 너비는 `w` |
 | `Checkbox` · `Radio` · `SearchInput` | Radio 는 글자를 children 으로 |
 | `Tabs` | `variant` underline·pill·chip, `items`(key·label·icon·count), `accent`(고른 탭을 강조색으로) |
 | `StatusDot` | `color`(상태표 색) + 글자. 글자 없으면 점만 |
@@ -75,6 +79,7 @@
 | `ColumnFilter` · `CycleFilter` · `SortHeader` | 표 머리글 필터. 열 필터는 메뉴(`options` 에 `count` 를 주면 개수 표시, `locked` 면 메뉴 없이 지금 값만), 선택지 2개 이하는 누를 때마다 돌기, 날짜는 내림·오름차순. `variant="pill"` 이면 모바일 카드 목록 위 알약 모양. 전체 값은 `ALL` |
 | `ResetFiltersButton` · `facetFilter` | 필터 모두 해제(`visible`) · 여러 필터를 함께 걸고 조건별 개수를 세는 도우미(`filtered`·`count(key, value)`) |
 
+- 관리자 화면(ui 밖)에서는 `<button>`·`<input>`·`<select>`·`<textarea>` 를 직접 쓰지 않는다(eslint `react/forbid-elements`). 화면에 안 보이는 입력처럼 꼭 필요하면 그 줄에 `eslint-disable-next-line` 과 이유
 - 사용 기록용 이름: `Modal`·`Drawer` 의 `ev`, `Tabs` 의 `items[].ev` 는 `data-ev` 로 들어간다. 모양과 상관없고 분석·자동 시험이 요소를 찾는 데 쓴다
 
 ## 배치·글자 요소
@@ -114,4 +119,4 @@
 
 ## 화면 옆 CSS 모듈
 
-속성으로 안 되는 그 화면만의 한 번짜리(애니메이션·SVG·토큰 밖 숫자)만 화면 옆 CSS 모듈(`<파일>.module.css`)에 클래스로 두고 값은 토큰을 쓴다. 앱 저장소의 검사 스크립트가 공통 속성으로 쓸 수 있는 선언이나 여러 파일에 같은 묶음이 있으면 실패시킨다. 속성을 받지 못하는 요소(next/link·next/image·SVG·`<input type="range">`)만 규칙 위 주석에 `allow: 이유`. 같은 검사가 `ui.css`·앱 CSS 안에서도 같은 선언 묶음이 두 번 적히면 실패시킨다(같은 `@media` 조건끼리 비교) - 선택자를 묶거나 요소로 바꾼다.
+속성으로 안 되는 그 화면만의 한 번짜리(애니메이션·SVG·토큰 밖 숫자)만 화면 옆 CSS 모듈(`<파일>.module.css`)에 클래스로 두고 값은 토큰을 쓴다. 앱 저장소의 검사 스크립트가 공통 속성으로 쓸 수 있는 선언이나 여러 파일에 같은 묶음이 있으면 실패시킨다. 속성을 받지 못하는 요소(next/link·next/image·SVG)만 규칙 위 주석에 `allow: 이유`. 같은 검사가 `ui.css`·앱 CSS 안에서도 같은 선언 묶음이 두 번 적히면 실패시킨다(같은 `@media` 조건끼리 비교) - 선택자를 묶거나 요소로 바꾼다.

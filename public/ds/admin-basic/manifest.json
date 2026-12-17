@@ -4,8 +4,15 @@
   "kind": "design-system",
   "category": "관리자",
   "summary": "실제 운영 중인 관리자 화면에서 다듬은 사내 공통 React 요소·토큰 묶음. 부드러운 SnowUI 톤에 표·필터·모달 같은 실무 요소를 갖춰 백오피스, 목록과 표 위주의 관리 화면에 맞습니다.",
-  "version": "d1eafbaa996b",
-  "generatedAt": "2026-12-17T02:17:42.490Z",
+  "version": "792f243b4200",
+  "generatedAt": "2026-12-17T03:46:43.998Z",
+  "source": {
+    "repo": "dowebdev/woori-internal-docs",
+    "path": "docs/02-디자인시스템/관리자 디자인(Basic)",
+    "commit": "9665ef09ead1dfdde88577e2f0ff2f1db254c085",
+    "syncedFromHead": "efe4ec5ad2e7363d896c1d34ea4dee2cc016331f",
+    "committedAt": "2026-12-16T10:05:28+09:00"
+  },
   "site": "https://design.doweb.kr/design-system/admin-basic/",
   "rootClass": "admin-root",
   "themes": [
@@ -108,8 +115,8 @@
         {
           "path": "components/ui.css",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/ui.css",
-          "sha256": "304806565844091fadb4a5904808f16e8fa14f7a3369e3c326b84a97131890f9",
-          "bytes": 33360
+          "sha256": "8fe89e59db3e1acf927678db12f46f10fd8b3249fcb5b1fab9e35729c2920b77",
+          "bytes": 35205
         },
         {
           "path": "fonts/Pretendard-Thin.otf",
@@ -191,8 +198,8 @@
         {
           "path": "components/ui.css",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/ui.css",
-          "sha256": "304806565844091fadb4a5904808f16e8fa14f7a3369e3c326b84a97131890f9",
-          "bytes": 33360
+          "sha256": "8fe89e59db3e1acf927678db12f46f10fd8b3249fcb5b1fab9e35729c2920b77",
+          "bytes": 35205
         },
         {
           "path": "components/index.ts",
@@ -215,8 +222,8 @@
         {
           "path": "components/controls.tsx",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/controls.tsx",
-          "sha256": "b6adc5a1e9e7ba7b3263f367023bb9dee1fbe6a107966afede8c8be555956dd2",
-          "bytes": 9695
+          "sha256": "c92704251dfb32abbc2b21f59fb5d6784546e6c38681bde88dd60a2e4aec6ef0",
+          "bytes": 12281
         },
         {
           "path": "components/display.tsx",
@@ -245,8 +252,8 @@
         {
           "path": "components/README.md",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/README.md",
-          "sha256": "964bd46b05dd7de448a06d373dff869e37a7dd45044324dcfd5775cc18304420",
-          "bytes": 13231
+          "sha256": "a10355b244b9d0551636d56e834abe3e9c48f4e38484b89454f4c79a54812845",
+          "bytes": 14340
         }
       ],
       "steps": [
@@ -1059,6 +1066,22 @@
         "dark": "https://design.doweb.kr/ds/admin-basic/reference/table-dark.png"
       },
       "preview": "https://design.doweb.kr/catalog/admin-basic/preview/components-table.html"
+    },
+    {
+      "id": "items",
+      "name": "Items",
+      "group": "Components",
+      "subtitle": "ItemButton card·menu · Chip · TextButton · Range · 모양 없는 버튼(Box as=button bare)",
+      "viewport": {
+        "width": 760,
+        "height": 640
+      },
+      "html": "https://design.doweb.kr/ds/admin-basic/components/items.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-basic/reference/items-light.png",
+        "dark": "https://design.doweb.kr/ds/admin-basic/reference/items-dark.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-basic/preview/components-items.html"
     }
   ]
 }

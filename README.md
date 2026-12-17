@@ -18,11 +18,11 @@
 
 ```mermaid
 flowchart LR
-    SRC["📁 우리기획_문서<br/>(디자인 시스템 원본)"]
-    SITE["🌐 design.doweb.kr<br/>(눈으로 보는 참고용)"]
-    MCP["🔌 MCP 창구<br/>design.doweb.kr/mcp/"]
-    AI["🤖 직원 PC<br/>Claude Code · Codex"]
-    OUT["🖥️ 고객 작업물<br/>(원본과 같은 디자인)"]
+    SRC["우리기획_문서<br>(디자인 시스템 원본)"]
+    SITE["design.doweb.kr<br>(눈으로 보는 참고용)"]
+    MCP["MCP 창구<br>design.doweb.kr/mcp/"]
+    AI["직원 PC<br>Claude Code · Codex"]
+    OUT["고객 작업물<br>(원본과 같은 디자인)"]
 
     SRC -- "자동 반영" --> SITE
     SRC -- "자동 반영" --> MCP
@@ -72,8 +72,8 @@ sequenceDiagram
 
 | 디자인 시스템 | 사이트에서 보기 | AI(MCP)로 적용 |
 |---|:---:|:---:|
-| 관리자 디자인 Basic | ✅ | ✅ |
-| 관리자 디자인 Company | ✅ | 준비 중 |
+| 관리자 디자인 Basic | | |
+| 관리자 디자인 Company | | 준비 중 |
 
 직원 PC 는 따로 업데이트할 것이 없습니다. 원본이 바뀌어 배포되면 다음 작업부터 새 디자인이 적용됩니다.
 
@@ -81,13 +81,13 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-    A["✏️ 우리기획_문서에서 수정<br/>(새 디자인 시스템은 폴더 + site.json)"] --> B["main 에 반영"]
-    B -->|자동 알림| C["사이트 저장소 Actions<br/>가져오기 → 고객 이름 검사 → MCP 패키지"]
-    C -->|검사에 걸림| X["⛔ 멈춤<br/>원본을 고치거나 규칙 추가"]
-    C -->|통과| D["📝 확인용 PR 자동 생성"]
-    D --> E["👀 사람이 확인 후 merge"]
-    E --> F["🚀 운영 서버 배포 (수동)"]
-    F --> G["✅ 사이트·MCP 에 반영<br/>직원 AI 는 다음 작업부터 새 디자인"]
+    A["우리기획_문서에서 수정<br>(새 디자인 시스템은 폴더 + site.json)"] --> B["main 에 반영"]
+    B -->|자동 알림| C["사이트 저장소 Actions<br>가져오기 → 고객 이름 검사 → MCP 패키지"]
+    C -->|검사에 걸림| X["멈춤<br>원본을 고치거나 규칙 추가"]
+    C -->|통과| D["확인용 PR 자동 생성"]
+    D --> E["사람이 확인 후 merge"]
+    E --> F["운영 서버 배포 (수동)"]
+    F --> G["사이트·MCP 에 반영<br>직원 AI 는 다음 작업부터 새 디자인"]
 
     classDef auto fill:#eef6ff,stroke:#4a90d9;
     classDef human fill:#fff6e5,stroke:#e0a100;

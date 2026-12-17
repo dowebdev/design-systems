@@ -1,0 +1,4 @@
+# 디자인 시스템 원본과 MCP 패키지는 바이트 그대로 둔다.
+# MCP 가 sha256 으로 "원본과 같은 파일인지" 확인하므로, 체크아웃하는 PC 에 따라 줄 끝(CRLF/LF)이 바뀌면 안 된다.
+public/catalog/** -text
+public/ds/** -text

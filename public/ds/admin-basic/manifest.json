@@ -4,8 +4,8 @@
   "kind": "design-system",
   "category": "관리자",
   "summary": "실제 운영 중인 관리자 화면에서 다듬은 사내 공통 React 요소·토큰 묶음. 부드러운 SnowUI 톤에 표·필터·모달 같은 실무 요소를 갖춰 백오피스, 목록과 표 위주의 관리 화면에 맞습니다.",
-  "version": "f6049a396a54",
-  "generatedAt": "2026-12-17T01:21:24.173Z",
+  "version": "275f0141c3b2",
+  "generatedAt": "2026-12-17T01:37:21.814Z",
   "site": "https://design.doweb.kr/design-system/admin-basic/",
   "rootClass": "admin-root",
   "themes": [
@@ -89,26 +89,26 @@
         {
           "path": "colors_and_type.css",
           "url": "https://design.doweb.kr/catalog/admin-basic/colors_and_type.css",
-          "sha256": "bccae497d60b77f51c45fc8c64b4d3a845fdeddf622e52065ec573a58530da7d",
-          "bytes": 1983
+          "sha256": "e1ef763f2ed84fbbc9c8350328dcbd9cf7ceaef6dddb573ca89605573af2ba07",
+          "bytes": 1967
         },
         {
           "path": "components/tokens.css",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/tokens.css",
-          "sha256": "9303a7b9d8b5243babf9c4aac7ba8610485a4c295247a6c5e204e3df2032b78e",
-          "bytes": 8363
+          "sha256": "c08ac5769dcfc8357ddf7105dd8f8c4fdd1221f13fcdb4e9a4ec61d1626d1b4b",
+          "bytes": 8165
         },
         {
           "path": "components/base.css",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/base.css",
-          "sha256": "0ccb8daa9086a86d72d7ff080fcb160012a06f7250df216f3244d00b7bdaf96f",
-          "bytes": 1126
+          "sha256": "2afda7c848cb3c84fbe09c0b9371d9e63d3c639ba54af9ccba97bd6e4bbbe009",
+          "bytes": 1115
         },
         {
           "path": "components/ui.css",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/ui.css",
-          "sha256": "dd1f8605efc6da0539a5d39bce7ab5c9febece402fb8d2665435492c4f634529",
-          "bytes": 34402
+          "sha256": "304806565844091fadb4a5904808f16e8fa14f7a3369e3c326b84a97131890f9",
+          "bytes": 33360
         },
         {
           "path": "fonts/Pretendard-Thin.otf",
@@ -178,74 +178,74 @@
         {
           "path": "components/tokens.css",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/tokens.css",
-          "sha256": "9303a7b9d8b5243babf9c4aac7ba8610485a4c295247a6c5e204e3df2032b78e",
-          "bytes": 8363
+          "sha256": "c08ac5769dcfc8357ddf7105dd8f8c4fdd1221f13fcdb4e9a4ec61d1626d1b4b",
+          "bytes": 8165
         },
         {
           "path": "components/base.css",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/base.css",
-          "sha256": "0ccb8daa9086a86d72d7ff080fcb160012a06f7250df216f3244d00b7bdaf96f",
-          "bytes": 1126
+          "sha256": "2afda7c848cb3c84fbe09c0b9371d9e63d3c639ba54af9ccba97bd6e4bbbe009",
+          "bytes": 1115
         },
         {
           "path": "components/ui.css",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/ui.css",
-          "sha256": "dd1f8605efc6da0539a5d39bce7ab5c9febece402fb8d2665435492c4f634529",
-          "bytes": 34402
+          "sha256": "304806565844091fadb4a5904808f16e8fa14f7a3369e3c326b84a97131890f9",
+          "bytes": 33360
         },
         {
           "path": "components/index.ts",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/index.ts",
-          "sha256": "00f66612794ab5156e5f183a9e26fe48589625010dc2edf3401eb8d445d39988",
-          "bytes": 418
+          "sha256": "d38073fde0a791719b4d2755af9a09d031c374a8a2a7700ec97ea9cb524f56fd",
+          "bytes": 409
         },
         {
           "path": "components/props.ts",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/props.ts",
-          "sha256": "a706ed621af9ba8fb1ac4ed97f1e45b761b2653caf3dff42a8fc180f5374aad5",
-          "bytes": 15476
+          "sha256": "89aebb9779a2248bc64dd1f8bf732c3b851a5fb20cb1e950c79a619ab329b4e5",
+          "bytes": 15244
         },
         {
           "path": "components/box.tsx",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/box.tsx",
-          "sha256": "3bf47100dd216af1a9e7822d997dd723c7ca26d4c9c195d006766bae883eb001",
-          "bytes": 5692
+          "sha256": "e92e561d86c3d66356bcfa407e37ca60b909c775fd440151da75b51bab84dfe8",
+          "bytes": 5590
         },
         {
           "path": "components/controls.tsx",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/controls.tsx",
-          "sha256": "bc811a011cb48fa33901fb05dd982ead179e2a4483c5937828b70514b6cb5ca2",
-          "bytes": 9902
+          "sha256": "b6adc5a1e9e7ba7b3263f367023bb9dee1fbe6a107966afede8c8be555956dd2",
+          "bytes": 9695
         },
         {
           "path": "components/display.tsx",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/display.tsx",
-          "sha256": "6719c82329166af6e6b5a1ba5c6c774ea3022d359a831c00d2d16ad06b3db5bb",
-          "bytes": 10996
+          "sha256": "db291f5fb813b49df6b2855cc7d268a97c574521c56a85e314c16955c6044ef2",
+          "bytes": 10760
         },
         {
           "path": "components/filter-bar.tsx",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/filter-bar.tsx",
-          "sha256": "91ef23b7beec11859ec63f7aa4f31ced033d2b9ff4db735d9b4efb03f0ba0bb1",
-          "bytes": 8210
+          "sha256": "0d2ab367b49e12a20b821bdb320eedb4d14e4153282f6254439c0404be0117ac",
+          "bytes": 7992
         },
         {
           "path": "components/modal.tsx",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/modal.tsx",
-          "sha256": "147ccc7a3700865f305676be2d5114b918efb1969488784a9cc36fadf6be63fa",
-          "bytes": 6477
+          "sha256": "ba8a825ac17a325072c50e6e54923bff9e188a9869a4b64a891c77bd6de4c63b",
+          "bytes": 6334
         },
         {
           "path": "components/pagination.tsx",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/pagination.tsx",
-          "sha256": "daf016c3771c7990995794a6c7b212fc3ff80e3da1452ee333b6d752a8a81c88",
-          "bytes": 2367
+          "sha256": "d26f587a09bfc7fce773206ac2202bca1752b750888ec87aacc5a4ccf1596567",
+          "bytes": 2298
         },
         {
           "path": "components/README.md",
           "url": "https://design.doweb.kr/catalog/admin-basic/components/README.md",
-          "sha256": "d0eb006dc0f6df45ee7d48f6d5d89e2740504f945e60b1bf3231da4a559410fe",
-          "bytes": 13348
+          "sha256": "964bd46b05dd7de448a06d373dff869e37a7dd45044324dcfd5775cc18304420",
+          "bytes": 13231
         }
       ],
       "steps": [

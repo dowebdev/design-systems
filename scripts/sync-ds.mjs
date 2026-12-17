@@ -1,11 +1,12 @@
 // 우리기획_문서(원본)의 디자인 시스템 폴더를 public/catalog/<slug>/ 로 가져온다.
 // 사용: npm run sync:ds -- <slug> [<slug> …] [--source <원본 저장소 폴더>] [--rules <비공개 규칙.json>] [--summary <결과.md>] [--check]
-//   slug 를 생략하면 scripts/ds-sync.config.json 의 전부
+//   원본의 <root>/*/site.json 이 있는 폴더가 디자인 시스템이다(폴더 이름이 _ 로 시작하면 제외). slug 를 생략하면 전부
+//   site.json = { "slug": 사이트 주소 이름, "entry": entry.json 내용, "package": ds-package.json 내용(선택, 있으면 MCP 패키지) }
 //   --source  우리기획_문서를 이미 받아 둔 폴더(저장소 루트). 없으면 git 으로 받는다 (비공개라 DOCS_TOKEN 또는 gh 로그인 필요)
 //   --check   검사만 하고 사이트 파일은 바꾸지 않는다
 //
 // 순서: 원본 받기 → 공개용 손질(replace) → 공개 전 검사(forbid, 하나라도 걸리면 멈춤) → 사이트 폴더 갱신
-//       → 새 견본 카드를 _ds_manifest.json 에 추가 → ds-package.json 이 있으면 MCP 패키지 재생성
+//       → site.json 의 package 가 있으면 MCP 패키지 재생성. 사이트 쪽 파일은 모두 원본에서 만들어진다(_ds_source.json 기록만 예외)
 //
 // 이 저장소는 공개라서 고객 이름 같은 규칙은 비공개 규칙 파일에 둔다. 찾는 순서:
 //   --rules <파일> → 환경변수 DS_PUBLISH_RULES(JSON 문자열) → 원본 저장소의 <root>/_publish-rules.json → 저장소 루트 .ds-publish-rules.json (gitignore)
@@ -40,8 +41,9 @@ const sourceArg = opt('--source');
 const rulesArg = opt('--rules');
 const summaryPath = opt('--summary');
 const checkOnly = flag('--check');
-const slugs = args.length ? args : Object.keys(config.systems);
-for (const s of slugs) if (!config.systems[s]) fail(`설정에 없는 slug: ${s} (scripts/ds-sync.config.json 의 systems)`);
+const requestedSlugs = args;
+const SITE_ONLY = ['_ds_source.json']; // 사이트에서 만드는 기록 (원본에 없음)
+const RESERVED = ['catalog', 'compare', '404', '_astro', 'ds', 'mcp', 'ui-pattern'];
 
 function fail(msg) {
   console.error(`✗ ${msg}`);
@@ -141,15 +143,55 @@ const excluded = (rel) => rel.split('/').some((part) => config.exclude.includes(
 const isText = (rel) => config.textExtensions.includes(extname(rel).toLowerCase());
 const appliesTo = (rule, rel) => !rule.files || rule.files.includes(extname(rel).toLowerCase());
 
+// ── 디자인 시스템 찾기 (원본의 */site.json) ─────────────
+function discover(srcDir) {
+  const base = join(srcDir, config.source.root);
+  if (!existsSync(base)) fail('원본 디자인 시스템 폴더가 없습니다 (scripts/ds-sync.config.json 의 source.root 확인)');
+  const systems = [];
+  const errors = [];
+  // Actions 기록은 공개될 수 있어 오류에 원본 폴더 이름 대신 순번을 쓴다
+  let n = 0;
+  for (const folder of readdirSync(base).sort()) {
+    if (folder.startsWith('_') || folder.startsWith('.')) continue;
+    const where = process.env.GITHUB_ACTIONS ? `원본 폴더 ${++n}번째` : folder;
+    const sitePath = join(base, folder, 'site.json');
+    if (!statSync(join(base, folder)).isDirectory() || !existsSync(sitePath)) continue;
+    let site;
+    try {
+      site = JSON.parse(readFileSync(sitePath, 'utf8'));
+    } catch {
+      errors.push(`${where}/site.json: JSON 형식이 아닙니다`);
+      continue;
+    }
+    const slug = site.slug;
+    if (typeof slug !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.push(`${where}/site.json: slug 는 영문 소문자·숫자·하이픈만 (예: web-basic)`);
+    else if (RESERVED.includes(slug)) errors.push(`${where}/site.json: slug "${slug}" 는 쓸 수 없습니다`);
+    else if (systems.some((s) => s.slug === slug)) errors.push(`${where}/site.json: slug "${slug}" 가 다른 폴더와 겹칩니다`);
+    if (!site.entry || typeof site.entry !== 'object') errors.push(`${where}/site.json: entry(이름·종류·유형·요약)가 없습니다`);
+    if (site.package !== undefined && (typeof site.package !== 'object' || !site.package)) errors.push(`${where}/site.json: package 는 객체여야 합니다`);
+    systems.push({ slug, folder, site });
+  }
+  if (errors.length) fail(`site.json 오류\n  ${errors.join('\n  ')}`);
+  return systems;
+}
+
 // ── 한 디자인 시스템 ────────────────────────────────────
-function prepare(slug, srcDir, rules) {
-  const folder = join(srcDir, config.source.root, config.systems[slug].folder);
-  if (!existsSync(folder)) fail(`원본 폴더가 없습니다: ${slug} (scripts/ds-sync.config.json 의 folder 확인)`);
+function prepare(sys, srcDir, rules) {
+  const folder = join(srcDir, config.source.root, sys.folder);
+  // 원본 파일 + site.json 에서 만드는 entry.json · ds-package.json (site.json 자체는 사이트에 올리지 않음)
+  const sourceFiles = new Map();
+  for (const rel of walk(folder)) {
+    if (excluded(rel) || rel === 'site.json' || SITE_ONLY.includes(rel)) continue;
+    if (rel === 'entry.json' || rel === 'ds-package.json') fail(`${sys.slug}: 원본에 ${rel} 대신 site.json 의 ${rel === 'entry.json' ? 'entry' : 'package'} 를 쓰세요`);
+    sourceFiles.set(rel, readFileSync(join(folder, rel)));
+  }
+  const json = (o) => Buffer.from(JSON.stringify(o, null, 2) + '\n', 'utf8');
+  sourceFiles.set('entry.json', json(sys.site.entry));
+  if (sys.site.package) sourceFiles.set('ds-package.json', json(sys.site.package));
   const files = new Map(); // rel → Buffer (손질 뒤)
   const replaced = {};
-  for (const rel of walk(folder)) {
-    if (excluded(rel) || config.siteOnly.includes(rel)) continue;
-    let buf = readFileSync(join(folder, rel));
+  for (const [rel, raw] of sourceFiles) {
+    let buf = raw;
     if (isText(rel)) {
       let text = buf.toString('utf8').replace(/\r\n/g, '\n');
       for (const r of rules.replace) {
@@ -166,6 +208,11 @@ function prepare(slug, srcDir, rules) {
   // Actions 기록은 공개될 수 있으므로, 이름이 걸린 파일은 CI 에서 경로를 가린다
   const hits = [];
   const masked = new Set();
+  // slug 는 사이트 주소(폴더 이름)가 되므로 함께 검사한다
+  for (const r of rules.forbid) {
+    r.re.lastIndex = 0;
+    if (r.re.test(sys.slug)) hits.push({ rel: 'site.json', where: 'slug', id: r.id });
+  }
   const show = (rel) => (process.env.GITHUB_ACTIONS && masked.has(rel) ? '(이름 가림)' : rel);
   for (const rel of files.keys()) {
     for (const r of rules.forbid) {
@@ -187,13 +234,23 @@ function prepare(slug, srcDir, rules) {
       });
     }
   }
-  return { files, replaced, hits: hits.map((h) => `${show(h.rel)} ${h.where}  [${h.id}]`) };
+  // 견본 카드 목록(_ds_manifest.json cards)에 없는 preview/*.html - 사이트 미리보기·MCP 에 안 나오므로 알린다
+  let unlisted = [];
+  if (files.has('_ds_manifest.json')) {
+    try {
+      const listed = new Set((JSON.parse(files.get('_ds_manifest.json').toString('utf8')).cards ?? []).map((c) => c.path));
+      unlisted = [...files.keys()].filter((rel) => /^preview\/[^_/][^/]*\.html$/.test(rel) && !listed.has(rel));
+    } catch {
+      hits.push({ rel: '_ds_manifest.json', where: 'JSON 형식 오류', id: 'manifest' });
+    }
+  }
+  return { files, replaced, unlisted, hits: hits.map((h) => `${show(h.rel)} ${h.where}  [${h.id}]`) };
 }
 
 function apply(slug, files) {
   const dir = join(catalogDir, slug);
   mkdirSync(dir, { recursive: true });
-  const before = existsSync(dir) ? walk(dir).filter((rel) => !config.siteOnly.includes(rel)) : [];
+  const before = existsSync(dir) ? walk(dir).filter((rel) => !SITE_ONLY.includes(rel)) : [];
   const added = [];
   const changed = [];
   for (const [rel, buf] of files) {
@@ -207,26 +264,6 @@ function apply(slug, files) {
   const removed = before.filter((rel) => !files.has(rel));
   for (const rel of removed) rmSync(join(dir, rel));
   return { added, changed, removed };
-}
-
-// 원본에 새로 생긴 견본 카드를 사이트 전용 _ds_manifest.json 에 추가 (원본에 manifest 가 있는 디자인 시스템은 건드리지 않음)
-function addNewCards(slug, files) {
-  const path = join(catalogDir, slug, '_ds_manifest.json');
-  if (!existsSync(path) || files.has('_ds_manifest.json')) return [];
-  const manifest = JSON.parse(readFileSync(path, 'utf8'));
-  const known = new Set(manifest.cards.map((c) => c.path));
-  const added = [];
-  for (const rel of [...files.keys()].sort()) {
-    if (!/^preview\/[^_/][^/]*\.html$/.test(rel) || known.has(rel)) continue;
-    // 견본 카드 첫머리의 <!-- @dsCard group="…" name="…" subtitle="…" viewport="…" --> 를 쓰고, 없으면 <title>
-    const html = files.get(rel).toString('utf8');
-    const meta = Object.fromEntries([...(html.match(/<!--\s*@dsCard([^>]*)-->/)?.[1] ?? '').matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
-    const title = html.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim();
-    manifest.cards.push({ path: rel, group: meta.group || 'Components', name: meta.name || title || rel, subtitle: meta.subtitle ?? '', viewport: meta.viewport || '960x720' });
-    added.push(rel);
-  }
-  if (added.length) writeFileSync(path, JSON.stringify(manifest, null, 2) + '\n');
-  return added;
 }
 
 const readVersion = (slug) => {
@@ -244,7 +281,14 @@ const rules = {
 };
 console.log(`규칙: 공개 ${config.replace.length + config.forbid.length}개 + 비공개 ${priv.replace.length + priv.forbid.length}개 (${priv.from})`);
 
-const prepared = slugs.map((slug) => ({ slug, ...prepare(slug, src.dir, rules) }));
+const systems = discover(src.dir);
+for (const s of requestedSlugs) if (!systems.some((x) => x.slug === s)) fail(`원본에 없는 slug: ${s} (원본 폴더의 site.json slug 확인)`);
+const targets = requestedSlugs.length ? systems.filter((x) => requestedSlugs.includes(x.slug)) : systems;
+// 사이트에는 있는데 원본에서 사라진 디자인 시스템 (지우지 않고 알리기만 한다)
+const orphans = requestedSlugs.length ? [] : readdirSync(catalogDir).filter((d) => existsSync(join(catalogDir, d, '_ds_source.json')) && !systems.some((x) => x.slug === d));
+console.log(`원본의 디자인 시스템: ${systems.map((x) => x.slug).join(', ') || '(없음 - site.json 이 있는 폴더가 없습니다)'}`);
+for (const o of orphans) console.log(`! ${o}: 원본에서 찾지 못했습니다 (폴더나 site.json 이 사라짐). 사이트에서는 지우지 않았습니다`);
+const prepared = targets.map((sys) => ({ slug: sys.slug, folder: sys.folder, ...prepare(sys, src.dir, rules) }));
 const blocked = prepared.filter((p) => p.hits.length);
 if (blocked.length) {
   console.error('\n✗ 공개 전 검사에 걸렸습니다. 사이트 파일은 바꾸지 않았습니다.');
@@ -265,9 +309,8 @@ for (const p of prepared) {
     continue;
   }
   const { added, changed, removed } = apply(p.slug, p.files);
-  const cards = addNewCards(p.slug, p.files);
-  const touched = added.length + changed.length + removed.length + cards.length > 0;
-  const sourcePath = `${config.source.root}/${config.systems[p.slug].folder}`;
+  const touched = added.length + changed.length + removed.length > 0;
+  const sourcePath = `${config.source.root}/${p.folder}`;
   const sourceFile = join(catalogDir, p.slug, '_ds_source.json');
   // 원본 폴더의 커밋이 바뀌었으면(내용이 그대로여도) 기록을 갱신한다 - 그래야 정기 확인이 같은 원본을 다시 가져오지 않는다
   const folderCommit = info.folderCommit(sourcePath);
@@ -284,9 +327,10 @@ for (const p of prepared) {
     execFileSync(process.execPath, [join(root, 'scripts', 'build-ds-package.mjs'), p.slug], { cwd: root, stdio: 'inherit' });
     version = { old, now: readVersion(p.slug) };
   }
-  console.log(`${touched ? '✓' : '·'} ${label}: 추가 ${added.length} · 바뀜 ${changed.length} · 지움 ${removed.length}${cards.length ? ` · 새 견본 카드 ${cards.length}` : ''}`);
+  console.log(`${touched ? '✓' : '·'} ${label}: 추가 ${added.length} · 바뀜 ${changed.length} · 지움 ${removed.length}`);
+  for (const rel of p.unlisted) console.log(`    ! ${rel}: 견본 카드 목록(_ds_manifest.json cards)에 없어 미리보기·MCP 에 나오지 않습니다`);
   for (const [mark, list] of [['+', added], ['~', changed], ['-', removed]]) for (const rel of list) console.log(`    ${mark} ${rel}`);
-  report.push({ slug: p.slug, folder: config.systems[p.slug].folder, added, changed, removed, cards, version, touched, sourceMoved: Boolean(sourceMoved) });
+  report.push({ slug: p.slug, added, changed, removed, unlisted: p.unlisted, version, touched, sourceMoved: Boolean(sourceMoved), isNew: !prevCommit });
 }
 if (src.temp) rmSync(src.dir, { recursive: true, force: true });
 
@@ -295,13 +339,16 @@ if (summaryPath && !checkOnly) {
   const lines = [
     `원본 커밋: ${short} (${info.committedAt ?? ''})`,
     '',
+    ...orphans.map((o) => `- ⚠ \`${o}\`: 원본에서 사라졌습니다. 사이트에서 지우려면 따로 PR 로 정리하세요`),
+    ...(orphans.length ? [''] : []),
     ...report.flatMap((r) => [
       `### ${r.slug}`,
       r.touched ? `- 추가 ${r.added.length} · 바뀜 ${r.changed.length} · 지움 ${r.removed.length}` : r.sourceMoved ? '- 원본 커밋만 바뀌고 공개 파일은 그대로 (기록만 갱신)' : '- 바뀐 것 없음',
       ...r.added.map((f) => `  - 추가 \`${f}\``),
       ...r.changed.map((f) => `  - 바뀜 \`${f}\``),
       ...r.removed.map((f) => `  - 지움 \`${f}\``),
-      ...(r.cards.length ? [`- 새 견본 카드를 \`_ds_manifest.json\` 에 넣었습니다. 이름·설명·크기를 확인하세요: ${r.cards.map((c) => `\`${c}\``).join(', ')}`] : []),
+      ...(r.isNew ? ['- **새 디자인 시스템** - 이름·유형·소개를 확인하세요'] : []),
+      ...(r.unlisted.length ? [`- 견본 카드 목록에 없는 견본(미리보기·MCP 에 안 나옴): ${r.unlisted.map((c) => `\`${c}\``).join(', ')}`] : []),
       ...(r.version ? [`- MCP 패키지 버전 ${r.version.old ?? '없음'} → ${r.version.now}`] : []),
       '',
     ]),

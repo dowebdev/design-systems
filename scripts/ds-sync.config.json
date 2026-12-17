@@ -1,16 +1,11 @@
 {
-  "$comment": "우리기획_문서(원본) → public/catalog/<slug>/ 가져오기 설정. 이 저장소는 공개이므로 고객 이름 같은 비공개 규칙은 여기 두지 않는다 (README '디자인 시스템 원본 가져오기' 참고).",
+  "$comment": "우리기획_문서(원본) → public/catalog/<slug>/ 가져오기 설정. 디자인 시스템 목록은 원본의 <root>/*/site.json 에서 찾는다. 이 저장소는 공개이므로 고객 이름 같은 비공개 규칙은 여기 두지 않는다 (README \"디자인 시스템 원본 가져오기\" 참고).",
   "source": {
     "repo": "dowebdev/woori-internal-docs",
     "branch": "main",
     "root": "docs/02-디자인시스템"
   },
-  "systems": {
-    "admin-basic": { "folder": "관리자 디자인(Basic)" },
-    "admin-company": { "folder": "관리자 디자인(Company)" }
-  },
   "exclude": ["uploads", ".DS_Store", "Thumbs.db"],
-  "siteOnly": ["entry.json", "_ds_manifest.json", "ds-package.json", "_ds_source.json"],
   "textExtensions": [".md", ".css", ".js", ".mjs", ".ts", ".tsx", ".json", ".html", ".txt", ".svg"],
   "replace": [
     { "id": "issue-ref", "find": " \\(#\\d{2,4}(?:·#?\\d{2,4})*\\)", "replace": "" },

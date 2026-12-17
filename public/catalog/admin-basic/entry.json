@@ -11,10 +11,23 @@
     "모서리": "중간 (버튼 8px, 카드 16px)",
     "정보 밀도": "중간"
   },
-  "tags": ["대시보드", "백오피스", "React", "SnowUI", "라이트·다크"],
+  "tags": [
+    "대시보드",
+    "백오피스",
+    "React",
+    "SnowUI",
+    "라이트·다크"
+  ],
   "cover": "preview/components-shell.html",
   "docs": [
-    { "file": "SKILL.md", "label": "AI 지침" },
-    { "file": "components/README.md", "label": "요소·속성 사용표", "group": "레퍼런스" }
+    {
+      "file": "SKILL.md",
+      "label": "AI 지침"
+    },
+    {
+      "file": "components/README.md",
+      "label": "요소·속성 사용표",
+      "group": "레퍼런스"
+    }
   ]
 }

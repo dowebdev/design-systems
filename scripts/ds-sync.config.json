@@ -6,7 +6,7 @@
     "root": "docs/02-디자인시스템"
   },
   "exclude": ["uploads", ".DS_Store", "Thumbs.db"],
-  "textExtensions": [".md", ".css", ".js", ".mjs", ".ts", ".tsx", ".json", ".html", ".txt", ".svg"],
+  "textExtensions": [".md", ".mdx", ".css", ".scss", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".vue", ".json", ".html", ".htm", ".txt", ".svg", ".xml", ".yml", ".yaml", ".csv"],
   "replace": [
     { "id": "issue-ref", "find": " \\(#\\d{2,4}(?:·#?\\d{2,4})*\\)", "replace": "" },
     { "id": "issue-ref-in-date", "find": "\\((\\d{4}-\\d{2}), #\\d{2,4}(?:·#?\\d{2,4})*\\)", "replace": "($1)" },

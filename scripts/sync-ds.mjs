@@ -140,11 +140,12 @@ function walk(dir, base = dir, out = []) {
   return out;
 }
 const excluded = (rel) => rel.split('/').some((part) => config.exclude.includes(part));
-const isText = (rel) => config.textExtensions.includes(extname(rel).toLowerCase());
+// 목록에 있는 확장자이거나, 앞 8KB 에 NUL 바이트가 없으면 글 파일로 보고 손질·검사한다 (yaml·csv 등 목록 밖 글 파일도 놓치지 않게)
+const isText = (rel, buf) => config.textExtensions.includes(extname(rel).toLowerCase()) || (buf !== undefined && !buf.subarray(0, 8192).includes(0));
 const appliesTo = (rule, rel) => !rule.files || rule.files.includes(extname(rel).toLowerCase());
 
 // ── 디자인 시스템 찾기 (원본의 */site.json) ─────────────
-function discover(srcDir) {
+function discover(srcDir, forbid) {
   const base = join(srcDir, config.source.root);
   if (!existsSync(base)) fail('원본 디자인 시스템 폴더가 없습니다 (scripts/ds-sync.config.json 의 source.root 확인)');
   const systems = [];
@@ -153,9 +154,9 @@ function discover(srcDir) {
   let n = 0;
   for (const folder of readdirSync(base).sort()) {
     if (folder.startsWith('_') || folder.startsWith('.')) continue;
-    const where = process.env.GITHUB_ACTIONS ? `원본 폴더 ${++n}번째` : folder;
     const sitePath = join(base, folder, 'site.json');
     if (!statSync(join(base, folder)).isDirectory() || !existsSync(sitePath)) continue;
+    const where = process.env.GITHUB_ACTIONS ? `site.json 이 있는 폴더 중 ${++n}번째` : folder;
     let site;
     try {
       site = JSON.parse(readFileSync(sitePath, 'utf8'));
@@ -165,8 +166,13 @@ function discover(srcDir) {
     }
     const slug = site.slug;
     if (typeof slug !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.push(`${where}/site.json: slug 는 영문 소문자·숫자·하이픈만 (예: web-basic)`);
-    else if (RESERVED.includes(slug)) errors.push(`${where}/site.json: slug "${slug}" 는 쓸 수 없습니다`);
-    else if (systems.some((s) => s.slug === slug)) errors.push(`${where}/site.json: slug "${slug}" 가 다른 폴더와 겹칩니다`);
+    else if (RESERVED.includes(slug)) errors.push(`${where}/site.json: slug 가 예약된 이름입니다 (${RESERVED.join(', ')} 은 쓸 수 없음)`);
+    else if (systems.some((s) => s.slug === slug)) errors.push(`${where}/site.json: slug 가 다른 폴더와 겹칩니다`);
+    // slug 는 로그·사이트 주소에 나오므로 찍기 전에 금지 내용을 검사한다 (걸린 slug 는 찍지 않음)
+    else {
+      const hit = forbid.find((r) => ((r.re.lastIndex = 0), r.re.test(slug)));
+      if (hit) errors.push(`${where}/site.json: slug 에 공개 금지 내용 [${hit.id}]`);
+    }
     if (!site.entry || typeof site.entry !== 'object') errors.push(`${where}/site.json: entry(이름·종류·유형·요약)가 없습니다`);
     if (site.package !== undefined && (typeof site.package !== 'object' || !site.package)) errors.push(`${where}/site.json: package 는 객체여야 합니다`);
     systems.push({ slug, folder, site });
@@ -192,7 +198,7 @@ function prepare(sys, srcDir, rules) {
   const replaced = {};
   for (const [rel, raw] of sourceFiles) {
     let buf = raw;
-    if (isText(rel)) {
+    if (isText(rel, buf)) {
       let text = buf.toString('utf8').replace(/\r\n/g, '\n');
       for (const r of rules.replace) {
         if (!appliesTo(r, rel)) continue;
@@ -224,7 +230,7 @@ function prepare(sys, srcDir, rules) {
     }
   }
   for (const [rel, buf] of files) {
-    if (!isText(rel)) continue;
+    if (!isText(rel, buf)) continue;
     const lines = buf.toString('utf8').split('\n');
     for (const r of rules.forbid) {
       if (!appliesTo(r, rel)) continue;
@@ -281,7 +287,7 @@ const rules = {
 };
 console.log(`규칙: 공개 ${config.replace.length + config.forbid.length}개 + 비공개 ${priv.replace.length + priv.forbid.length}개 (${priv.from})`);
 
-const systems = discover(src.dir);
+const systems = discover(src.dir, rules.forbid);
 for (const s of requestedSlugs) if (!systems.some((x) => x.slug === s)) fail(`원본에 없는 slug: ${s} (원본 폴더의 site.json slug 확인)`);
 const targets = requestedSlugs.length ? systems.filter((x) => requestedSlugs.includes(x.slug)) : systems;
 // 사이트에는 있는데 원본에서 사라진 디자인 시스템 (지우지 않고 알리기만 한다)
@@ -321,7 +327,8 @@ for (const p of prepared) {
     writeFileSync(sourceFile, JSON.stringify({ commit: folderCommit, syncedFromHead: info.commit, committedAt: info.committedAt }, null, 2) + '\n');
   }
   let version = null;
-  if ((touched || sourceMoved) && existsSync(join(catalogDir, p.slug, 'ds-package.json'))) {
+  // 공개 파일이 바뀐 경우만 MCP 패키지를 다시 만든다 (원본 커밋만 바뀐 경우 기준 캡처를 다시 찍어 생기는 잡음을 피함). manifest.source = 마지막으로 패키지를 만든 원본 커밋
+  if (touched && existsSync(join(catalogDir, p.slug, 'ds-package.json'))) {
     const old = readVersion(p.slug);
     console.log(`MCP 패키지 다시 만드는 중: ${p.slug}`);
     execFileSync(process.execPath, [join(root, 'scripts', 'build-ds-package.mjs'), p.slug], { cwd: root, stdio: 'inherit' });
@@ -343,7 +350,7 @@ if (summaryPath && !checkOnly) {
     ...(orphans.length ? [''] : []),
     ...report.flatMap((r) => [
       `### ${r.slug}`,
-      r.touched ? `- 추가 ${r.added.length} · 바뀜 ${r.changed.length} · 지움 ${r.removed.length}` : r.sourceMoved ? '- 원본 커밋만 바뀌고 공개 파일은 그대로 (기록만 갱신)' : '- 바뀐 것 없음',
+      r.touched ? `- 추가 ${r.added.length} · 바뀜 ${r.changed.length} · 지움 ${r.removed.length}` : r.sourceMoved ? '- 원본 커밋만 바뀌고 공개 파일은 그대로 (`_ds_source.json` 기록만 갱신, MCP 패키지는 다시 만들지 않음)' : '- 바뀐 것 없음',
       ...r.added.map((f) => `  - 추가 \`${f}\``),
       ...r.changed.map((f) => `  - 바뀜 \`${f}\``),
       ...r.removed.map((f) => `  - 지움 \`${f}\``),

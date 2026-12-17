@@ -64,7 +64,7 @@ jobs:
               if (now!==was) out.push(slug);
             }
             console.log(out.join(' '));")
-          if [ "$EVENT" = "schedule" ] && [ -z "$stale" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; echo "원본 그대로 ($head)"; else echo "run=true" >> "$GITHUB_OUTPUT"; echo "바뀐 디자인 시스템: ${stale:-(손 실행)}"; fi
+          if [ "$EVENT" = "schedule" ] && [ -z "$stale" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; echo "원본 그대로 ($head)"; else echo "run=true" >> "$GITHUB_OUTPUT"; n=$(echo "$stale" | wc -w); echo "바뀐 디자인 시스템: ${n}개 (이름은 공개 전 검사 뒤 sync 단계에서)"; fi
 
   sync:
     needs: check

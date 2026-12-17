@@ -1,0 +1,121 @@
+# 우리기획_문서(원본)의 디자인 시스템을 가져와 PR 을 만든다. merge·배포는 사람이 확인한 뒤에 한다.
+# 필요한 Secrets (저장소 설정 → Secrets and variables → Actions)
+#   DOCS_TOKEN        우리기획_문서 읽기 전용 토큰 (Contents: Read)
+#   DS_PUBLISH_RULES  비공개 손질·금지 규칙 JSON (고객 이름 등). 원본 저장소에 _publish-rules.json 을 두면 없어도 된다
+# 필요한 설정: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"
+name: 디자인 시스템 원본 가져오기
+
+on:
+  workflow_dispatch: {}            # Actions 탭의 Run workflow 버튼
+  repository_dispatch:
+    types: [ds-source-updated]     # 원본 저장소가 보내는 알림 (선택)
+  schedule:
+    - cron: '0 0 * * 1-5'          # 평일 09:00 (한국 시간) 한 번 확인
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-ds
+  cancel-in-progress: false
+
+jobs:
+  # 원본이 바뀌었는지만 먼저 본다 (안 바뀌었으면 몇 초 만에 끝나 사용 시간을 아낀다)
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      head: ${{ steps.cmp.outputs.head }}
+      run: ${{ steps.cmp.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: cmp
+        env:
+          DOCS_TOKEN: ${{ secrets.DOCS_TOKEN }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          repo=$(node -p "require('./scripts/ds-sync.config.json').source.repo")
+          branch=$(node -p "require('./scripts/ds-sync.config.json').source.branch")
+          auth=$(printf 'x-access-token:%s' "$DOCS_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          # 커밋 기록만 받는다(파일 내용 없음) → 디자인 시스템 폴더별 마지막 커밋을 _ds_source.json 과 비교
+          git -c credential.helper= -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            clone -q --filter=tree:0 --no-checkout --single-branch --branch "$branch" "https://github.com/$repo.git" "$RUNNER_TEMP/src" \
+            || { echo "원본 저장소를 읽지 못했습니다. DOCS_TOKEN 을 확인하세요."; exit 1; }
+          head=$(git -C "$RUNNER_TEMP/src" rev-parse HEAD)
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          stale=$(node -e "
+            const c=require('./scripts/ds-sync.config.json'),fs=require('fs'),{execFileSync}=require('child_process');
+            const out=[];
+            for (const [slug,s] of Object.entries(c.systems)) {
+              const p=c.source.root+'/'+s.folder;
+              const now=execFileSync('git',['-C',process.env.RUNNER_TEMP+'/src','log','-1','--format=%H','--',p],{encoding:'utf8'}).trim();
+              const f='public/catalog/'+slug+'/_ds_source.json';
+              const was=fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')).commit:'';
+              if (now!==was) out.push(slug);
+            }
+            console.log(out.join(' '));")
+          if [ "$EVENT" = "schedule" ] && [ -z "$stale" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; echo "원본 그대로 ($head)"; else echo "run=true" >> "$GITHUB_OUTPUT"; echo "바뀐 디자인 시스템: ${stale:-(손 실행)}"; fi
+
+  sync:
+    needs: check
+    if: needs.check.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Playwright (MCP 패키지의 견본 캡처용)
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: 가져오기 · 공개 전 검사 · MCP 패키지
+        id: sync
+        env:
+          DOCS_TOKEN: ${{ secrets.DOCS_TOKEN }}
+          DS_PUBLISH_RULES: ${{ secrets.DS_PUBLISH_RULES }}
+        run: node scripts/sync-ds.mjs --summary "$RUNNER_TEMP/summary.md"
+
+      - name: 빌드 확인
+        if: steps.sync.outputs.changed == 'true'
+        run: npm run build
+
+      - name: PR 만들기
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.sync.outputs.commit }}
+        run: |
+          short=${COMMIT:0:7}
+          branch="sync/ds-$short"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "같은 원본($short)으로 만든 브랜치가 이미 있습니다: $branch"; exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git add public/catalog public/ds
+          git commit -q -m "CONTENT(catalog): 우리기획_문서의 디자인 시스템 변경 반영 ($short)"
+          git push -q origin "$branch"
+          {
+            echo '## 요약'
+            echo '우리기획_문서(원본)에서 바뀐 디자인 시스템을 사이트와 MCP 에 반영합니다. 확인 후 merge 하고 배포하세요.'
+            echo
+            echo '## 달라지는 점'
+            cat "$RUNNER_TEMP/summary.md"
+            echo
+            echo '## 확인 방법'
+            echo '- [x] 공개 전 검사 통과 (고객 이름·사내 경로·이슈 번호)'
+            echo '- [x] `npm run build` 통과'
+            echo '- [ ] 바뀐 견본 카드·기준 캡처(`public/ds/*/reference/`) 확인'
+            echo '- [ ] merge 뒤 운영 서버 배포'
+            echo
+            echo '## 관련'
+            echo "- 원본 커밋: $COMMIT"
+            echo "- 실행 기록: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head "$branch" --title "CONTENT(catalog): 우리기획_문서의 디자인 시스템 변경 반영 ($short)" --body-file "$RUNNER_TEMP/body.md"

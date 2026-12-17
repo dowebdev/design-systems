@@ -117,7 +117,36 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 
 1. `public/catalog/<slug>/ds-package.json` 을 둡니다 — 넣을 파일(`install.css`·`install.react`), 규칙(`rules`), 물어볼 질문(`questions`), 강조색 바꾸는 법, 아이콘. 예: `admin-basic`
 2. `npm run ds:package -- <slug>` — 견본 카드(`_ds_manifest.json` 의 cards)를 브라우저로 그려 실제 HTML·기준 캡처를 뽑고, 파일 sha256 과 버전을 담은 `public/ds/<slug>/` 를 만듭니다 (Playwright·인터넷 필요). 생성물은 커밋합니다
-3. 디자인 시스템 파일이나 견본을 바꾸면 2를 다시 실행하고 배포합니다. 상세 페이지에 "AI로 이 디자인 쓰기" 상자가 자동으로 나타납니다
+3. 디자인 시스템 파일이나 견본이 바뀌면 2를 다시 실행하고 배포합니다(아래 "원본 가져오기" 가 자동으로 함께 합니다). 상세 페이지에 "AI로 이 디자인 쓰기" 상자가 자동으로 나타납니다
+
+## 디자인 시스템 원본 가져오기
+
+디자인 시스템의 원본은 **우리기획_문서**(`dowebdev/woori-internal-docs` 의 `docs/02-디자인시스템/`)입니다. 수정은 거기서만 하고, 이 사이트의 `public/catalog/<slug>/` 는 가져온 결과입니다(직접 고치지 않음). PC 의 Claude Code 스킬은 MCP 를 가리키므로 따로 맞출 것이 없습니다.
+
+```
+우리기획_문서 수정 → (자동) 가져오기 · 공개 전 검사 · MCP 패키지 재생성 → PR → 확인 후 merge · 배포
+```
+
+- 손으로: `npm run sync:ds` (전부) 또는 `npm run sync:ds -- admin-basic`. `--check` 는 검사만, `--source <폴더>` 는 받아 둔 원본 사용. 원본이 비공개라 `gh auth login` 또는 `DOCS_TOKEN` 이 필요합니다
+- 자동: `.github/workflows/sync-ds.yml` — Actions 탭의 Run workflow 버튼, 평일 09:00 확인(원본 폴더가 바뀐 경우만 진행), 원본 저장소의 알림(`repository_dispatch` `ds-source-updated`). 바뀐 것이 있으면 `sync/ds-<원본커밋>` 브랜치로 PR 을 만듭니다
+- 설정: `scripts/ds-sync.config.json` — slug ↔ 원본 폴더, 가져오지 않을 것(`uploads` 등), 사이트 전용 파일(`entry.json`·`_ds_manifest.json`·`ds-package.json`·`_ds_source.json`)
+- 어느 원본 커밋에서 왔는지: `public/catalog/<slug>/_ds_source.json`, MCP 패키지 `manifest.json` 의 `source`
+- 원본에 새 견본 카드(`preview/*.html`)가 생기면 카드 첫머리의 `<!-- @dsCard … -->` 로 `_ds_manifest.json` 에 자동 추가합니다
+
+### 공개 전 검사
+
+사이트와 MCP 는 로그인 없이 열리므로, 가져올 때 고객 이름·고객 저장소·사내 경로·이슈 번호를 지우고(`replace`) 남은 것이 있으면 멈춥니다(`forbid`). 멈추면 사이트 파일은 그대로이고 `파일:줄 [규칙]` 만 알려 줍니다(실행 기록에 내용은 찍지 않음).
+
+- 공개해도 되는 일반 규칙: `scripts/ds-sync.config.json` 의 `replace`·`forbid`
+- 고객 이름이 든 비공개 규칙: 같은 형식의 JSON(`{"replace":[{"id","find","replace"}],"forbid":[{"id","find"}]}`, `find` 는 정규식). 찾는 순서 `--rules <파일>` → 환경변수 `DS_PUBLISH_RULES` → 원본 저장소의 `docs/02-디자인시스템/_publish-rules.json` → 이 저장소 루트의 `.ds-publish-rules.json`(커밋 금지, gitignore). 하나도 없으면 멈춥니다
+- 새 고객 작업에서 다듬은 내용을 원본에 올렸다면, 그 고객 이름을 비공개 규칙의 `forbid` 에 더합니다
+
+### 자동 가져오기 준비 (저장소 관리자, 한 번)
+
+1. 우리기획_문서 읽기 토큰: GitHub → Settings → Developer settings → Fine-grained tokens → Repository access 에 `woori-internal-docs` 만, Permissions 의 Contents: Read-only
+2. 이 저장소 Settings → Secrets and variables → Actions 에 `DOCS_TOKEN`(1의 토큰), `DS_PUBLISH_RULES`(비공개 규칙 JSON 내용) 등록
+3. 이 저장소 Settings → Actions → General → Workflow permissions 에서 "Allow GitHub Actions to create and approve pull requests" 켜기
+4. Actions 탭 → "디자인 시스템 원본 가져오기" → Run workflow 로 한 번 시험
 
 ## UI 패턴 (`/ui-pattern/`)
 
@@ -142,7 +171,8 @@ src/components/            목록, 카드, 미리보기
 src/pages/                 /, /<kind>/, /<kind>/<slug>/..., /compare/, /ui-pattern/...
 src/ui-pattern/            UI 패턴 영역 연결 코드
 src/vendor/ui-pattern-atlas/  UI Pattern Atlas 원본 (npm run sync:atlas 로 갱신)
-scripts/                   원본 가져오기 · MCP 패키지 생성 스크립트
+scripts/                   원본 가져오기(sync:ds, sync:atlas) · MCP 패키지 생성 스크립트
+.github/workflows/         디자인 시스템 원본 자동 가져오기
 public/ds/                 MCP 패키지 (npm run ds:package 로 생성)
 public/mcp/                MCP 창구 (PHP)
 ```

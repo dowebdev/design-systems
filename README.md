@@ -10,6 +10,119 @@
 | `/compare/` | 같은 유형끼리 비교 (페이지는 있으나 메뉴에서 숨김) |
 | `/ui-pattern/` | UI 패턴 사전 (아래 "UI 패턴" 참고) |
 
+## 한눈에 보기
+
+> 직원·관리자용 요약입니다. 개발 세부는 아래 각 절에 있습니다.
+
+### 무엇이 있나
+
+```mermaid
+flowchart TB
+    SRC["우리기획_문서<br>(디자인 시스템 원본, 여기서만 수정)"]
+    SITE["design.doweb.kr<br>(눈으로 보는 참고용)"]
+    MCP["MCP 창구<br>design.doweb.kr/mcp/"]
+    AI["직원 PC 의 AI<br>Claude Code · Codex"]
+    OUT["고객 작업물<br>(원본과 같은 디자인)"]
+
+    SRC -->|자동 PR → 확인·merge → 배포| SITE
+    SRC -->|자동 PR → 확인·merge → 배포| MCP
+    MCP -->|요청하면 파일·규칙·견본 전달| AI
+    AI -->|화면 제작·입히기| OUT
+```
+
+| 구성 | 하는 일 | 누가 보나 |
+|---|---|---|
+| **원본** (우리기획_문서 `docs/02-디자인시스템/`) | 디자인 시스템을 **여기서만** 고칩니다 | 디자인 시스템 관리자 |
+| **사이트** (design.doweb.kr) | 모양·견본을 눈으로 확인하는 참고용 | 모든 직원 |
+| **MCP** (design.doweb.kr/mcp/) | AI 가 디자인 파일을 원본 그대로 받아 가는 창구 (로그인 없음, 읽기 전용) | 직원의 AI |
+
+### 직원 사용법 (3단계)
+
+**① 처음 한 번 — 내 PC 에 등록** (사이트 상세 페이지 "AI로 이 디자인 쓰기" 상자에 복사 버튼이 있습니다)
+
+```sh
+# Claude Code
+claude mcp add --transport http woori-design https://design.doweb.kr/mcp/
+# Codex
+codex mcp add woori-design --url https://design.doweb.kr/mcp/
+```
+
+**② 작업할 때 — AI 에게 이렇게 말하기**
+
+> 우리기획 디자인(관리자 디자인 Basic)으로 이 화면 만들어 줘
+
+**③ AI 가 알아서 하는 일**
+
+```mermaid
+sequenceDiagram
+    actor 직원
+    participant AI as AI (Claude Code·Codex)
+    participant MCP as MCP (design.doweb.kr)
+    직원->>AI: "우리기획 디자인으로 만들어 줘"
+    AI->>MCP: 디자인 시스템 목록
+    AI->>직원: 어느 디자인 시스템? 새 화면/기존 화면? 기술·테마는?
+    직원->>AI: 답변
+    AI->>MCP: 넣을 파일 주소·체크섬, 규칙, 견본 HTML
+    AI->>AI: 파일을 그대로 받아 체크섬 확인 → 견본 클래스로 화면 작성
+    MCP-->>AI: 기준 캡처
+    AI->>AI: 내 결과를 같은 크기로 찍어 비교, 다르면 수정
+    AI->>직원: 결과 보고
+```
+
+| 디자인 시스템 | 사이트에서 보기 | AI(MCP)로 적용 |
+|---|:---:|:---:|
+| 관리자 디자인 Basic | 가능 | 가능 |
+| 관리자 디자인 Company | 가능 | 준비 중 |
+
+직원 PC 는 따로 업데이트할 것이 없습니다. 원본이 바뀌어 배포되면 다음 작업부터 새 디자인이 적용됩니다.
+
+### 디자인 시스템을 고치거나 새로 만들 때
+
+```mermaid
+flowchart TD
+    A["우리기획_문서에서 수정<br>(새 디자인 시스템은 폴더 + site.json)"] --> B["main 에 반영"]
+    B -->|자동 알림| C["사이트 저장소 Actions<br>가져오기 → 고객 이름 검사 → MCP 패키지"]
+    C -->|검사에 걸림| X["멈춤<br>원본을 고치거나 규칙 추가"]
+    C -->|통과| D["확인용 PR 자동 생성"]
+    D --> E["사람이 확인 후 merge"]
+    E --> F["운영 서버 배포 (수동)"]
+    F --> G["사이트·MCP 에 반영<br>직원 AI 는 다음 작업부터 새 디자인"]
+
+    classDef auto fill:#eef6ff,stroke:#4a90d9;
+    classDef human fill:#fff6e5,stroke:#e0a100;
+    classDef stop fill:#ffecec,stroke:#d9534f;
+    class C,D auto;
+    class A,B,E,F human;
+    class X stop;
+```
+
+<sub>파란 칸은 자동, 노란 칸은 사람이 하는 일입니다.</sub>
+
+| 하고 싶은 것 | 할 일 | 자세히 |
+|---|---|---|
+| 기존 디자인 시스템 수정 | 우리기획_문서에서 고치고 main 에 반영 | [원본 가져오기](#디자인-시스템-원본-가져오기) |
+| 새 디자인 시스템 추가 | 우리기획_문서에 폴더 + `site.json` | [새 디자인 시스템 추가](#새-디자인-시스템-추가) |
+| AI(MCP)로도 쓰게 하기 | `site.json` 에 `package`(넣을 파일·규칙·질문) | [MCP 에 올리기](#디자인-시스템을-mcp-에-올리기) |
+| 바로 다시 가져오기 | GitHub → Actions → "디자인 시스템 원본 가져오기" → Run workflow | [가져오기 명령과 자동 실행](#가져오기-명령과-자동-실행) |
+
+### 운영 서버 배포 (수동)
+
+자동 PR 을 merge 해도 **배포 전에는 사이트·MCP 가 바뀌지 않습니다.** 배포는 담당자가 합니다(서버 접속 정보는 저장소에 두지 않음).
+
+1. `npm run build` (Node 22) → `dist/`
+2. 서버의 지금 상태를 백업
+3. 바뀐 파일만 업로드 (서버에만 있는 `.htaccess` 는 지우지 않음)
+4. 확인: 사이트 화면, `https://design.doweb.kr/mcp/` 응답, 바뀐 디자인 시스템의 MCP 패키지 버전
+
+### 꼭 기억할 것
+
+| 언제 | 할 일 |
+|---|---|
+| 고객 작업에서 다듬은 내용을 원본에 올릴 때 | 그 고객 이름을 비공개 검사 규칙(`DS_PUBLISH_RULES` Secret, 로컬 `.ds-publish-rules.json`)에 추가 — 사이트·MCP 는 로그인 없이 열립니다 |
+| 원본에 PDF·워드 같은 파일을 넣을 때 | 내용을 검사할 수 없어 자동 가져오기가 멈춥니다. 글꼴·이미지만 허용 |
+| 원본에서 디자인 시스템을 지울 때 | 사이트에서는 자동으로 지우지 않습니다. 따로 PR 로 정리 |
+| **2027-12-17 전** | 토큰 2개 갱신: 이 저장소 `DOCS_TOKEN`(원본 읽기), 우리기획_문서 `DS_NOTIFY_TOKEN`(알림) — [준비 절차](#자동-가져오기-준비-저장소-관리자-한-번) |
+
 ## 실행
 
 ```sh

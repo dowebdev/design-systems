@@ -1,0 +1,5 @@
+{
+  "cards": [
+    { "path": "preview/sample.html", "group": "Components", "name": "Sample", "subtitle": "시험", "viewport": "720x240" }
+  ]
+}

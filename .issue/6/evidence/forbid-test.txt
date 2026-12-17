@@ -1,0 +1,9 @@
+규칙: 공개 9개 + 비공개 3개 (.ds-publish-rules.json)
+
+✗ 공개 전 검사에 걸렸습니다. 사이트 파일은 바꾸지 않았습니다.
+  admin-basic
+    components/ui.css:1063  [drive-path]
+    SKILL.md:31  [customer-1]
+
+원본(우리기획_문서)에서 해당 내용을 고치거나, 공개용으로 바꿀 규칙(replace)을 비공개 규칙에 더하세요.
+exit=2

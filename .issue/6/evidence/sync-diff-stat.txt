@@ -1,0 +1,15 @@
+ public/catalog/admin-basic/README.md               |   1 +
+ public/catalog/admin-basic/_ds_manifest.json       |   7 +++
+ public/catalog/admin-basic/_ds_source.json         |   7 +++
+ public/catalog/admin-basic/components/README.md    |   9 +++-
+ public/catalog/admin-basic/components/basic-ui.js  |  32 ++++++++++++-
+ public/catalog/admin-basic/components/controls.tsx |  52 ++++++++++++++++++++-
+ public/catalog/admin-basic/components/ui.css       |  22 ++++++++-
+ .../admin-basic/preview/components-items.html      |  39 ++++++++++++++++
+ public/catalog/admin-company/_ds_source.json       |   7 +++
+ public/ds/admin-basic/components/items.html        |   3 ++
+ public/ds/admin-basic/manifest.json                |  43 +++++++++++++----
+ public/ds/admin-basic/reference/items-dark.png     | Bin 0 -> 36771 bytes
+ public/ds/admin-basic/reference/items-light.png    | Bin 0 -> 34047 bytes
+ public/ds/index.json                               |   6 +--
+ 14 files changed, 208 insertions(+), 20 deletions(-)

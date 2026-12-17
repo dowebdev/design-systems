@@ -158,7 +158,7 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 
 - 견본 카드 목록은 원본 폴더의 `_ds_manifest.json`(위 표 형식)입니다. 목록에 없는 `preview/*.html` 은 가져올 때 알려 줍니다
 - 폴더 이름이 `_` 로 시작하면 무시합니다(견본·보관용). 원본에 `entry.json`·`ds-package.json` 을 직접 두면 멈춥니다(`site.json` 에 쓰기)
-- 원본에서 폴더나 `site.json` 이 사라지면 알리기만 하고 사이트에서 지우지 않습니다. 지우려면 따로 PR 로 정리합니다
+- 원본에서 폴더나 `site.json` 이 사라지면 알리기만 하고 사이트에서 지우지 않습니다. 지우려면 따로 PR 로 정리합니다. 사라진 것만으로는 정기 확인이 돌지 않으니, 지운 뒤에는 Actions 손 실행 기록이나 다음 PR 요약의 알림을 확인합니다
 
 ### 가져오기 명령과 자동 실행
 

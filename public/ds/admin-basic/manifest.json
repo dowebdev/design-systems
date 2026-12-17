@@ -4,8 +4,8 @@
   "kind": "design-system",
   "category": "관리자",
   "summary": "실제 운영 중인 관리자 화면에서 다듬은 사내 공통 React 요소·토큰 묶음. 부드러운 SnowUI 톤에 표·필터·모달 같은 실무 요소를 갖춰 백오피스, 목록과 표 위주의 관리 화면에 맞습니다.",
-  "version": "275f0141c3b2",
-  "generatedAt": "2026-12-17T01:37:21.814Z",
+  "version": "d1eafbaa996b",
+  "generatedAt": "2026-12-17T02:17:42.490Z",
   "site": "https://design.doweb.kr/design-system/admin-basic/",
   "rootClass": "admin-root",
   "themes": [
@@ -27,12 +27,13 @@
     "usage": "<i class=\"ph ph-plus\"></i> (이름은 phosphoricons.com)"
   },
   "accent": {
-    "how": "강조색은 두 값만 덮는다: :root { --c-accent: <색>; --c-accent-bg: <연한 색>; } 를 진입 CSS 다음에. 그 밖의 색·간격은 바꾸지 않는다"
+    "how": "강조색은 진입 CSS 다음에 토큰만 덮는다: :root { --c-accent: <색>; --c-accent-bg: <연한 색>; } . 다크 모드를 쓰면 다크용 두 값도 함께 둔다: --c-accent-dark: <다크에서 쓸 색>; --c-accent-bg-dark: <다크용 연한 바탕, 예: rgba(r,g,b,0.16)> (없으면 다크에서 강조색이 흰색이 된다). 그 밖의 색·간격은 바꾸지 않는다. 주요 버튼(s-btn-primary)은 강조색이 아니라 검정(다크에서 흰색)이 원래 모양이다"
   },
   "rules": [
     "모양은 이 디자인 시스템 CSS 가 정한다. 새 CSS·색 코드·px 간격·그림자를 쓰지 않는다. 받은 CSS 파일은 고치지 않는다",
     "버튼·입력·배지·카드·모달·드로어·표·페이지 넘김·탭·통계 카드는 get_component 예시의 마크업과 클래스를 그대로 쓴다. 비슷한 모양을 새로 만들지 않는다",
     "배치·간격·글자는 예시처럼 토큰 변수만 쓴다: 간격 var(--s-2|4|6|8|10|12|16|20|24|28|32|40|48), 글자 font: var(--t-h1|h2|h3|body|sub|caption|micro), 색 var(--fg1|fg2|fg3) · var(--c-danger|success|warning|info|accent …)",
+    "표 칸·입력칸·검색창·서랍(드로어)·모달의 너비(width)는 견본처럼 style 로 내용에 맞게 정해도 된다. 그 밖의 색·간격·둥글기·글꼴·그림자는 토큰만 쓴다",
     "관리자 틀은 admin-shell(사이드 메뉴 212px | 본문) · admin-sidebar · admin-topbar · admin-content 구조를 그대로 쓴다 (예시: shell)",
     "표는 s-tbl, 표 위 도구 줄은 s-table-toolbar, 페이지 넘김은 s-pager 구조를 그대로 쓴다 (예시: table)",
     "모달·드로어·탭·토글·열 필터처럼 동작이 있는 요소는 모양(마크업·클래스)만 예시대로 두고, 여닫기·선택 같은 동작은 프로젝트 방식대로 붙인다. 상태 클래스(is-on, is-active 등)는 예시의 이름을 쓴다",

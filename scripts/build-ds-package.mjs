@@ -80,6 +80,8 @@ async function buildOne(slug, browser, port) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
     await page.goto(`http://localhost:${port}/catalog/${slug}/${card.path}`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
+    // 기준 캡처가 매번 같도록 애니메이션(불러오는 중 회전 등)을 첫 프레임에 멈춘다
+    await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}' });
     await page.waitForTimeout(400);
     const html = await page.evaluate(() => document.querySelector('#root')?.innerHTML ?? '');
     writeFileSync(
@@ -112,8 +114,9 @@ async function buildOne(slug, browser, port) {
     process.stdout.write(`  · ${id}\n`);
   }
 
-  // 버전: 넣을 파일 + 예시 HTML 의 해시를 합친 것 (내용이 바뀌면 바뀐다)
+  // 버전: 넣을 파일 + 예시 HTML + 규칙·질문·강조색 안내의 해시 (AI 에게 주는 내용이 바뀌면 바뀐다)
   const versionSource = [
+    `guide:${sha256(JSON.stringify({ rules: pkg.rules, questions: pkg.questions, accent: pkg.accent, icons: pkg.icons, install: pkg.install }))}`,
     ...Object.values(install).flatMap((spec) => spec.files.map((f) => `${f.path}:${f.sha256}`)),
     ...components.map((c) => `${c.id}:${sha256(readFileSync(join(out, 'components', `${c.id}.html`)))}`),
   ].sort().join('\n');

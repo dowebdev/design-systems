@@ -1,0 +1,12 @@
+== before: 원본에 새 폴더 '웹사이트 디자인(시험)' + site.json 을 넣고 현재 sync:ds 실행
+규칙: 공개 9개 + 비공개 3개 (.ds-publish-rules.json)
+✓ admin-basic: 검사 통과 (파일 40개, 손질 {"issue-ref":2,"customer-repo":15,"build-script-header":13,"issue-ref-in-date":1,"build-script-readme":1,"storage-section":1,"customer-readme-origin":1})
+✓ admin-company: 검사 통과 (파일 76개, 손질 {})
+→ 새 폴더는 설정(systems)에 없어 무시됨. public/catalog: admin-basic/ admin-company/ 
+
+== before: 사이트 전용 파일 (원본에 없음, 이 저장소에서 손으로 관리)
+admin-basic/entry.json
+admin-basic/_ds_manifest.json
+admin-basic/ds-package.json
+admin-company/entry.json
+admin-company/_ds_manifest.json (원본에도 있으나 무시됨)

@@ -130,15 +130,15 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 - 손으로: `npm run sync:ds` (전부) 또는 `npm run sync:ds -- admin-basic`. `--check` 는 검사만, `--source <폴더>` 는 받아 둔 원본 사용. 원본이 비공개라 `gh auth login` 또는 `DOCS_TOKEN` 이 필요합니다
 - 자동: `.github/workflows/sync-ds.yml` — Actions 탭의 Run workflow 버튼, 평일 09:00 확인(원본 폴더가 바뀐 경우만 진행), 원본 저장소의 알림(`repository_dispatch` `ds-source-updated`). 바뀐 것이 있으면 `sync/ds-<원본커밋>` 브랜치로 PR 을 만듭니다
 - 설정: `scripts/ds-sync.config.json` — slug ↔ 원본 폴더, 가져오지 않을 것(`uploads` 등), 사이트 전용 파일(`entry.json`·`_ds_manifest.json`·`ds-package.json`·`_ds_source.json`)
-- 어느 원본 커밋에서 왔는지: `public/catalog/<slug>/_ds_source.json`, MCP 패키지 `manifest.json` 의 `source`
+- 어느 원본 커밋에서 왔는지: `public/catalog/<slug>/_ds_source.json`, MCP 패키지 `manifest.json` 의 `source` (사이트로 공개되므로 커밋만 적고 원본 저장소 이름·폴더 경로는 적지 않음)
 - 원본에 새 견본 카드(`preview/*.html`)가 생기면 카드 첫머리의 `<!-- @dsCard … -->` 로 `_ds_manifest.json` 에 자동 추가합니다
 
 ### 공개 전 검사
 
-사이트와 MCP 는 로그인 없이 열리므로, 가져올 때 고객 이름·고객 저장소·사내 경로·이슈 번호를 지우고(`replace`) 남은 것이 있으면 멈춥니다(`forbid`). 멈추면 사이트 파일은 그대로이고 `파일:줄 [규칙]` 만 알려 줍니다(실행 기록에 내용은 찍지 않음).
+사이트와 MCP 는 로그인 없이 열리므로, 가져올 때 고객 이름·고객 저장소·사내 경로·이슈 번호를 지우고(`replace`) 남은 것이 있으면 멈춥니다(`forbid`). 텍스트 파일 내용과 모든 파일 이름을 검사하고, 글꼴·이미지 같은 바이너리 내용은 보지 않습니다. 멈추면 사이트 파일은 그대로이고 `파일 줄 [규칙]` 만 알려 줍니다(실행 기록에 걸린 내용은 찍지 않고, Actions 에서는 이름이 걸린 파일의 경로도 가림).
 
 - 공개해도 되는 일반 규칙: `scripts/ds-sync.config.json` 의 `replace`·`forbid`
-- 고객 이름이 든 비공개 규칙: 같은 형식의 JSON(`{"replace":[{"id","find","replace"}],"forbid":[{"id","find"}]}`, `find` 는 정규식). 찾는 순서 `--rules <파일>` → 환경변수 `DS_PUBLISH_RULES` → 원본 저장소의 `docs/02-디자인시스템/_publish-rules.json` → 이 저장소 루트의 `.ds-publish-rules.json`(커밋 금지, gitignore). 하나도 없으면 멈춥니다
+- 고객 이름이 든 비공개 규칙: 같은 형식의 JSON(`{"replace":[{"id","find","replace"}],"forbid":[{"id","find"}]}`, `find` 는 정규식). 고객 이름 `forbid` 가 1개 이상 없으면(빈 JSON·키 오타 포함) 멈춥니다. 찾는 순서 `--rules <파일>` → 환경변수 `DS_PUBLISH_RULES` → 원본 저장소의 `docs/02-디자인시스템/_publish-rules.json` → 이 저장소 루트의 `.ds-publish-rules.json`(커밋 금지, gitignore). 하나도 없으면 멈춥니다
 - 새 고객 작업에서 다듬은 내용을 원본에 올렸다면, 그 고객 이름을 비공개 규칙의 `forbid` 에 더합니다
 
 ### 자동 가져오기 준비 (저장소 관리자, 한 번)

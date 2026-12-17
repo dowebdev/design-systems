@@ -66,7 +66,7 @@ function fetchSource() {
   const auth = Buffer.from(`x-access-token:${token}`).toString('base64');
   const gitOpts = ['-c', 'core.autocrlf=false', '-c', 'credential.helper=', '-c', `http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}`];
   const env = { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never' };
-  console.log(`원본 받는 중: ${config.source.repo} (${config.source.branch}) ${config.source.root}`);
+  console.log("원본 받는 중");
   try {
     execFileSync('git', [...gitOpts, 'clone', '-q', '--filter=blob:none', '--sparse', '--branch', config.source.branch, url, dir], { stdio: ['ignore', 'ignore', 'pipe'], env });
     // sparse-checkout 이 빠진 파일을 다시 받을 때도 같은 머리글이 필요하다
@@ -100,12 +100,18 @@ function loadPrivateRules(srcDir) {
   for (const t of tries) {
     if (t.path && !existsSync(t.path)) continue;
     const text = t.text ? t.text() : readFileSync(t.path, 'utf8');
+    let rules;
     try {
-      const rules = JSON.parse(text);
-      return { from: t.from, replace: rules.replace ?? [], forbid: rules.forbid ?? [] };
+      rules = JSON.parse(text);
     } catch {
       fail(`비공개 규칙을 읽지 못했습니다 (${t.from}): JSON 형식이 아닙니다`);
     }
+    // 비어 있거나 키 이름이 틀린 규칙으로 검사가 0개로 도는 일을 막는다 (고객 이름 forbid 가 1개 이상이어야 함)
+    const ok = (list, keys) => Array.isArray(list) && list.every((r) => r && keys.every((k) => typeof r[k] === 'string' && r[k]));
+    if (!ok(rules.forbid, ['find']) || rules.forbid.length === 0) fail(`비공개 규칙 (${t.from}) 에 forbid 가 없습니다. 고객 이름 금지 규칙이 1개 이상 있어야 합니다.`);
+    if (rules.replace !== undefined && !ok(rules.replace, ['find']) ) fail(`비공개 규칙 (${t.from}) 의 replace 형식이 잘못됐습니다 ({"find","replace"} 목록)`);
+    if ((rules.replace ?? []).some((r) => typeof r.replace !== 'string')) fail(`비공개 규칙 (${t.from}) 의 replace 항목에 replace 값이 없습니다`);
+    return { from: t.from, replace: rules.replace ?? [], forbid: rules.forbid };
   }
   fail('비공개 규칙(고객 이름 등)을 찾지 못했습니다. README 의 "디자인 시스템 원본 가져오기" 를 보세요.');
 }
@@ -138,7 +144,7 @@ const appliesTo = (rule, rel) => !rule.files || rule.files.includes(extname(rel)
 // ── 한 디자인 시스템 ────────────────────────────────────
 function prepare(slug, srcDir, rules) {
   const folder = join(srcDir, config.source.root, config.systems[slug].folder);
-  if (!existsSync(folder)) fail(`원본 폴더가 없습니다: ${config.source.root}/${config.systems[slug].folder}`);
+  if (!existsSync(folder)) fail(`원본 폴더가 없습니다: ${slug} (scripts/ds-sync.config.json 의 folder 확인)`);
   const files = new Map(); // rel → Buffer (손질 뒤)
   const replaced = {};
   for (const rel of walk(folder)) {
@@ -156,8 +162,20 @@ function prepare(slug, srcDir, rules) {
     }
     files.set(rel, buf);
   }
-  // 공개 전 검사
+  // 공개 전 검사 - 파일 이름(경로)과 텍스트 내용. 바이너리(글꼴·이미지) 내용은 보지 않는다
+  // Actions 기록은 공개될 수 있으므로, 이름이 걸린 파일은 CI 에서 경로를 가린다
   const hits = [];
+  const masked = new Set();
+  const show = (rel) => (process.env.GITHUB_ACTIONS && masked.has(rel) ? '(이름 가림)' : rel);
+  for (const rel of files.keys()) {
+    for (const r of rules.forbid) {
+      r.re.lastIndex = 0;
+      if (r.re.test(rel)) {
+        masked.add(rel);
+        hits.push({ rel, where: '파일 이름', id: r.id });
+      }
+    }
+  }
   for (const [rel, buf] of files) {
     if (!isText(rel)) continue;
     const lines = buf.toString('utf8').split('\n');
@@ -165,11 +183,11 @@ function prepare(slug, srcDir, rules) {
       if (!appliesTo(r, rel)) continue;
       lines.forEach((line, i) => {
         r.re.lastIndex = 0;
-        if (r.re.test(line)) hits.push(`${rel}:${i + 1}  [${r.id}]`);
+        if (r.re.test(line)) hits.push({ rel, where: `${i + 1}줄`, id: r.id });
       });
     }
   }
-  return { files, replaced, hits };
+  return { files, replaced, hits: hits.map((h) => `${show(h.rel)} ${h.where}  [${h.id}]`) };
 }
 
 function apply(slug, files) {
@@ -241,7 +259,7 @@ if (blocked.length) {
 
 const report = [];
 for (const p of prepared) {
-  const label = `${p.slug} ← ${config.systems[p.slug].folder}`;
+  const label = p.slug;
   if (checkOnly) {
     console.log(`✓ ${label}: 검사 통과 (파일 ${p.files.size}개, 손질 ${JSON.stringify(p.replaced)})`);
     continue;
@@ -256,7 +274,8 @@ for (const p of prepared) {
   const prevCommit = existsSync(sourceFile) ? JSON.parse(readFileSync(sourceFile, 'utf8')).commit : null;
   const sourceMoved = folderCommit && folderCommit !== prevCommit;
   if (touched || sourceMoved || !existsSync(sourceFile)) {
-    writeFileSync(sourceFile, JSON.stringify({ repo: config.source.repo, path: sourcePath, commit: folderCommit, syncedFromHead: info.commit, committedAt: info.committedAt }, null, 2) + '\n');
+    // 사이트로 공개되는 파일이라 원본 저장소 이름·폴더 경로는 적지 않고 커밋만 남긴다
+    writeFileSync(sourceFile, JSON.stringify({ commit: folderCommit, syncedFromHead: info.commit, committedAt: info.committedAt }, null, 2) + '\n');
   }
   let version = null;
   if ((touched || sourceMoved) && existsSync(join(catalogDir, p.slug, 'ds-package.json'))) {
@@ -274,10 +293,10 @@ if (src.temp) rmSync(src.dir, { recursive: true, force: true });
 if (summaryPath && !checkOnly) {
   const short = info.commit ? info.commit.slice(0, 7) : '알 수 없음';
   const lines = [
-    `원본: \`${config.source.repo}\` ${short} (${info.committedAt ?? ''})`,
+    `원본 커밋: ${short} (${info.committedAt ?? ''})`,
     '',
     ...report.flatMap((r) => [
-      `### ${r.slug} (${r.folder})`,
+      `### ${r.slug}`,
       r.touched ? `- 추가 ${r.added.length} · 바뀜 ${r.changed.length} · 지움 ${r.removed.length}` : r.sourceMoved ? '- 원본 커밋만 바뀌고 공개 파일은 그대로 (기록만 갱신)' : '- 바뀐 것 없음',
       ...r.added.map((f) => `  - 추가 \`${f}\``),
       ...r.changed.map((f) => `  - 바뀜 \`${f}\``),

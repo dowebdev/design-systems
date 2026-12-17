@@ -5,6 +5,7 @@ import EntryCard from '../components/EntryCard.astro';
 import Sentences from '../components/Sentences.astro';
 import { KINDS, SITE } from '../catalog.config';
 import { getCatalog, url } from '../lib/catalog';
+import { AI_SAY } from '../lib/ai';
 import { PATTERNS } from '@/entities/pattern/catalog';
 import { CATALOG_SECTIONS, COMPARISON_TOPIC, ROADMAP_TOPICS } from '@/entities/pattern/catalog/roadmap';
 import { GUIDES } from '@/widgets/situation-guide/model/guides';
@@ -36,6 +37,14 @@ const lead = '우리기획에서 쓰는 디자인 시스템과 UI 패턴을 한�
       <h1>{SITE.name}</h1>
       <p class="lead"><Sentences text={lead} /></p>
     </div>
+
+    {/* AI(MCP) 공통 안내: 스타일 이름 없이 부르면 AI 가 목록을 보여 주고 고르게 한다 (#15) */}
+    <a class="ai-band" href={url('/ai/')}>
+      <span class="ai-band-tag">AI로 쓰기</span>
+      <span class="ai-band-text"><strong>Claude Code·Codex 에 한 번 등록하면</strong> 작업 중에 스타일을 골라 원본과 같은 디자인을 입힙니다.</span>
+      <code>“{AI_SAY}”</code>
+      <span class="ai-band-go">사용 방법 →</span>
+    </a>
 
     <div class="doors">
       <section class="door" aria-labelledby="door-ds">
@@ -77,6 +86,13 @@ const lead = '우리기획에서 쓰는 디자인 시스템과 UI 패턴을 한�
   main { box-sizing: border-box; width: 100%; max-width: var(--site-width); margin: 0 auto; padding: 56px 24px 96px; }
   .hero { margin-bottom: 32px; }
   .hero h1 { font-size: 36px; }
+  .ai-band { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 24px; padding: 18px 22px; border: 1px solid var(--brand); border-radius: 14px; background: var(--paper); color: var(--ink); text-decoration: none; }
+  .ai-band:hover { background: var(--panel); }
+  .ai-band-tag { padding: 3px 10px; border-radius: 999px; background: var(--brand); color: #fff; font-size: 13px; font-weight: 600; }
+  .ai-band-text { flex: 1 1 360px; font-size: 15px; color: var(--muted); }
+  .ai-band-text strong { color: var(--ink); }
+  .ai-band code { font-family: var(--sans); font-size: 14px; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: var(--panel); }
+  .ai-band-go { font-size: 14px; font-weight: 600; }
   .doors { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
   .door { display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--rule); border-radius: 16px; background: var(--paper); transition: border-color 0.15s; }
   .door:hover { border-color: var(--ink); }

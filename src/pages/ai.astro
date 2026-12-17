@@ -1,0 +1,117 @@
+---
+// AI로 쓰기: 우리기획 디자인 시스템 MCP 공통 안내. 직원은 스타일 이름 없이 부르고, AI 가 스타일 목록을 보여 주어 고르게 한다.
+import Layout from '../layouts/Layout.astro';
+import { getCatalog, url } from '../lib/catalog';
+import { AI_SAY, MCP_URL, REGISTER, mcpPackage } from '../lib/ai';
+
+const styles = (await getCatalog())
+  .filter((e) => e.kind === 'design-system')
+  .map((e) => ({ entry: e, pkg: mcpPackage(e.slug) }))
+  .sort((a, b) => Number(Boolean(b.pkg)) - Number(Boolean(a.pkg)));
+const ready = styles.filter((s) => s.pkg).length;
+
+const steps = [
+  ['스타일 고르기', 'AI 가 우리기획 디자인 시스템 목록(이름·유형·미리보기 주소)을 보여 줍니다. 작업자가 하나를 고릅니다. 이름을 미리 말했어도 목록을 보여 주고 확인합니다.'],
+  ['필요한 것 묻기', '새 화면인지 기존 화면에 입히는지, 어떤 화면인지, 다크 모드·강조색 등 정해지지 않은 것만 한 번에 묻습니다.'],
+  ['원본 그대로 넣기', '디자인 파일을 원본 그대로 내려받고 체크섬으로 같은 파일인지 확인합니다. CSS 를 옮겨 적거나 고치지 않습니다.'],
+  ['화면 만들기·입히기', '견본 HTML 의 마크업·클래스대로 만들거나, 기존 화면의 버튼·표·입력 등을 바꿉니다. PHP·워드프레스·HTML·React 어디서든 같은 모양입니다.'],
+  ['기준 캡처와 비교', '결과를 기준 캡처와 같은 크기로 찍어 비교하고, 다르면 고친 뒤 보고합니다.'],
+];
+---
+
+<Layout title="AI로 쓰기" description="Claude Code·Codex 로 우리기획 디자인 시스템을 원본 그대로 입히는 방법" section="ai">
+  <main id="main">
+    <nav class="crumbs" aria-label="현재 위치"><a href={url('/')}>홈</a><span aria-hidden="true">›</span><span aria-current="page">AI로 쓰기</span></nav>
+    <h1>AI로 쓰기</h1>
+    <p class="lead">Claude Code·Codex 에 우리기획 디자인 시스템을 한 번 등록해 두면, 작업 중에 스타일을 골라 원본과 같은 디자인을 입힙니다.<br />디자인 시스템 이름을 외울 필요 없이 아래 한 문장으로 부르면 됩니다.</p>
+
+    <section class="step" aria-labelledby="s1">
+      <h2 id="s1"><span class="num">1</span> 처음 한 번 — 내 PC 에 등록</h2>
+      <p class="hint">쓰는 도구의 명령을 터미널에 붙여 넣습니다. 모든 스타일이 이 하나로 연결됩니다.</p>
+      {REGISTER.map((r) => (
+        <div class="cmd">
+          <span class="tool">{r.tool}</span>
+          <code>{r.cmd}</code>
+          <button class="btn" type="button" data-copy-text={r.cmd} data-copy-label={`${r.tool} 등록 명령`}>복사</button>
+        </div>
+      ))}
+    </section>
+
+    <section class="step say" aria-labelledby="s2">
+      <h2 id="s2"><span class="num">2</span> 작업할 때 — 이렇게 말하기</h2>
+      <div class="cmd big">
+        <code>{AI_SAY}</code>
+        <button class="btn" type="button" data-copy-text={AI_SAY} data-copy-label="부르는 말">복사</button>
+      </div>
+      <p class="hint">"회원 목록 화면 만들어 줘", "member/list.php 에 입혀 줘"처럼 할 일을 함께 적어도 됩니다. 스타일은 AI 가 목록을 보여 주면 그때 고릅니다.</p>
+    </section>
+
+    <section class="step" aria-labelledby="s3">
+      <h2 id="s3"><span class="num">3</span> AI 가 하는 일</h2>
+      <ol class="flow">
+        {steps.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
+      </ol>
+    </section>
+
+    <section class="styles" aria-labelledby="styles-title">
+      <h2 id="styles-title">고를 수 있는 스타일 <span class="count">{ready}개</span></h2>
+      <ul>
+        {styles.map(({ entry, pkg }) => (
+          <li>
+            <a href={url(entry.href)}>{entry.name}</a>
+            <span class="cat">{entry.category}</span>
+            {pkg ? <span class="badge on">AI 사용 가능</span> : <span class="badge">AI 준비 중</span>}
+            <span class="meta">{pkg ? `견본 ${pkg.components.length}개 · 버전 ${pkg.version}` : '사이트에서 보기만 됩니다'}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 것</h2>
+      <dl>
+        <dt>스타일이 바뀌면 다시 등록해야 하나요?</dt>
+        <dd>아니요. AI 는 작업할 때마다 서버({MCP_URL})에서 최신판을 받습니다.</dd>
+        <dt>로그인이나 비용이 필요한가요?</dt>
+        <dd>로그인은 없고 읽기 전용입니다. 별도 비용 없이 쓰는 AI 의 사용량에서만 차감됩니다.</dd>
+        <dt>이 사이트는 무엇에 쓰나요?</dt>
+        <dd>스타일의 모양과 견본을 눈으로 확인하는 참고용입니다. 실제로 화면에 입히는 일은 AI 가 합니다.</dd>
+      </dl>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  main { box-sizing: border-box; width: 100%; max-width: 880px; margin: 0 auto; padding: 40px 24px 96px; }
+  .crumbs { display: flex; gap: 6px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  h1 { font-size: 32px; margin: 0 0 10px; }
+  .lead { color: var(--muted); font-size: 16px; margin: 0 0 32px; }
+  .step { margin: 0 0 28px; padding: 22px 24px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); }
+  .step h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 18px; }
+  .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 14px; }
+  .hint { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  .say .hint { margin: 10px 0 0; }
+  .say { border-color: var(--brand); }
+  .cmd { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .tool { flex: 0 0 96px; font-size: 13px; font-weight: 600; }
+  .cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); font-size: 13px; }
+  .cmd.big code { font-family: var(--sans); font-size: 16px; font-weight: 600; padding: 12px 14px; }
+  .flow { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 10px; }
+  .flow li strong { display: block; font-size: 15px; }
+  .flow li span { color: var(--muted); font-size: 14px; }
+  .styles, .faq { margin-top: 40px; }
+  .styles h2, .faq h2 { font-size: 20px; margin: 0 0 12px; }
+  .count { color: var(--muted); font-size: 14px; font-weight: 400; }
+  .styles ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+  .styles li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 4px; border-bottom: 1px solid var(--rule); }
+  .styles li a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .styles li a:hover { text-decoration: underline; }
+  .cat { color: var(--muted); font-size: 13px; }
+  .badge { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); font-size: 12px; }
+  .badge.on { border-color: var(--brand); color: var(--brand); }
+  .meta { margin-left: auto; color: var(--muted); font-size: 12px; }
+  .faq dt { font-weight: 600; margin-top: 14px; }
+  .faq dd { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) { main { padding: 28px 16px 72px; } .cmd { flex-wrap: wrap; } .tool { flex-basis: 100%; } .meta { margin-left: 0; flex-basis: 100%; } }
+</style>

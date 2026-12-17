@@ -11,10 +11,21 @@
     "모서리": "작게 (4px)",
     "정보 밀도": "높음"
   },
-  "tags": ["관제", "기업용", "Bootstrap", "고밀도"],
+  "tags": [
+    "관제",
+    "기업용",
+    "Bootstrap",
+    "고밀도"
+  ],
   "cover": "ui_kits/adminlte/index.html",
   "docs": [
-    { "file": "SKILL.md", "label": "AI 지침" },
-    { "file": "CHECKLIST.md", "label": "체크리스트" }
+    {
+      "file": "SKILL.md",
+      "label": "AI 지침"
+    },
+    {
+      "file": "CHECKLIST.md",
+      "label": "체크리스트"
+    }
   ]
 }

@@ -22,6 +22,8 @@ npm run build    # dist/ 에 정적 파일 생성. 항목 규칙에 어긋나면
 
 항목 하나는 폴더 하나입니다. `public/catalog/<slug>/` 폴더를 만들고 아래 파일을 넣으면 페이지가 생깁니다. 다른 코드는 고치지 않습니다.
 
+> **디자인 시스템은 여기서 만들지 않습니다.** 우리기획_문서에 폴더와 `site.json` 을 두면 자동으로 이 폴더가 만들어집니다 (아래 "디자인 시스템 원본 가져오기"). 이 절은 그렇게 만들어지는 파일의 규칙이자, SDK 처럼 원본이 따로 없는 항목을 손으로 넣을 때의 안내입니다.
+
 | 파일 | 필수 | 무엇이 되나 |
 |---|---|---|
 | `entry.json` | 필수 | 카드, 검색, 비교표, 메뉴에 쓰이는 메타 정보 |
@@ -115,7 +117,7 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 
 ### 디자인 시스템을 MCP 에 올리기
 
-1. `public/catalog/<slug>/ds-package.json` 을 둡니다 — 넣을 파일(`install.css`·`install.react`), 규칙(`rules`), 물어볼 질문(`questions`), 강조색 바꾸는 법, 아이콘. 예: `admin-basic`
+1. 원본 `site.json` 의 `package` 에 적습니다(가져오면 `public/catalog/<slug>/ds-package.json` 이 됨) — 넣을 파일(`install.css`·`install.react`), 규칙(`rules`), 물어볼 질문(`questions`), 강조색 바꾸는 법, 아이콘. 예: `admin-basic`
 2. `npm run ds:package -- <slug>` — 견본 카드(`_ds_manifest.json` 의 cards)를 브라우저로 그려 실제 HTML·기준 캡처를 뽑고, 파일 sha256 과 버전을 담은 `public/ds/<slug>/` 를 만듭니다 (Playwright·인터넷 필요). 생성물은 커밋합니다
 3. 디자인 시스템 파일이나 견본이 바뀌면 2를 다시 실행하고 배포합니다(아래 "원본 가져오기" 가 자동으로 함께 합니다). 상세 페이지에 "AI로 이 디자인 쓰기" 상자가 자동으로 나타납니다
 
@@ -127,15 +129,48 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 우리기획_문서 수정 → (자동) 가져오기 · 공개 전 검사 · MCP 패키지 재생성 → PR → 확인 후 merge · 배포
 ```
 
+### 새 디자인 시스템 추가
+
+우리기획_문서의 `docs/02-디자인시스템/` 에 폴더를 만들고 디자인 시스템 파일과 함께 `site.json` 을 넣습니다. 그게 전부입니다. 원본에 올리면 알림 → 가져오기 → PR 이 자동으로 이어지고, merge·배포하면 사이트(와 `package` 가 있으면 MCP)에 나타납니다.
+
+```json
+{
+  "slug": "web-basic",
+  "entry": {
+    "name": "웹사이트 디자인 Basic",
+    "kind": "design-system",
+    "category": "웹사이트",
+    "summary": "한두 문장 소개",
+    "facts": { "폰트": "Pretendard" },
+    "tags": ["반응형"],
+    "cover": "preview/hero.html",
+    "docs": [{ "file": "SKILL.md", "label": "AI 지침" }]
+  },
+  "package": { "…": "MCP 로 쓰게 할 때만. 형식은 admin-basic 원본 site.json 의 package 참고" }
+}
+```
+
+| 키 | 필수 | 설명 |
+|---|---|---|
+| `slug` | 필수 | 사이트 주소 이름(`/design-system/<slug>/`). 영문 소문자·숫자·하이픈, 다른 디자인 시스템과 겹치면 안 됨 |
+| `entry` | 필수 | 위 "entry.json" 표와 같은 내용. 가져오면 `entry.json` 이 됨 |
+| `package` | 선택 | 위 "디자인 시스템을 MCP 에 올리기" 의 내용. 가져오면 `ds-package.json` 이 되고 MCP 패키지를 만듦 |
+
+- 견본 카드 목록은 원본 폴더의 `_ds_manifest.json`(위 표 형식)입니다. 목록에 없는 `preview/*.html` 은 가져올 때 알려 줍니다
+- 폴더 이름이 `_` 로 시작하면 무시합니다(견본·보관용). 원본에 `entry.json`·`ds-package.json` 을 직접 두면 멈춥니다(`site.json` 에 쓰기)
+- 원본에서 폴더나 `site.json` 이 사라지면 알리기만 하고 사이트에서 지우지 않습니다. 지우려면 따로 PR 로 정리합니다. 사라진 것만으로는 정기 확인이 돌지 않으니, 지운 뒤에는 Actions 손 실행 기록이나 다음 PR 요약의 알림을 확인합니다
+
+### 가져오기 명령과 자동 실행
+
 - 손으로: `npm run sync:ds` (전부) 또는 `npm run sync:ds -- admin-basic`. `--check` 는 검사만, `--source <폴더>` 는 받아 둔 원본 사용. 원본이 비공개라 `gh auth login` 또는 `DOCS_TOKEN` 이 필요합니다
-- 자동: `.github/workflows/sync-ds.yml` — Actions 탭의 Run workflow 버튼, 평일 09:00 확인(원본 폴더가 바뀐 경우만 진행), 원본 저장소의 알림(`repository_dispatch` `ds-source-updated`). 바뀐 것이 있으면 `sync/ds-<원본커밋>` 브랜치로 PR 을 만듭니다
-- 설정: `scripts/ds-sync.config.json` — slug ↔ 원본 폴더, 가져오지 않을 것(`uploads` 등), 사이트 전용 파일(`entry.json`·`_ds_manifest.json`·`ds-package.json`·`_ds_source.json`)
+- 자동: `.github/workflows/sync-ds.yml` — 원본 저장소의 알림(`repository_dispatch` `ds-source-updated`, 원본의 `.github/workflows/notify-design-systems.yml` 이 디자인시스템 폴더가 바뀔 때 보냄), Actions 탭의 Run workflow 버튼, 평일 09:00 확인(놓친 알림 대비, 원본 폴더가 바뀐 경우만 진행). 바뀐 것이 있으면 `sync/ds-<원본커밋>` 브랜치로 PR 을 만듭니다
+- 설정: `scripts/ds-sync.config.json` — 원본 저장소·폴더, 가져오지 않을 것(`uploads` 등), 공개 가능한 일반 규칙. 디자인 시스템 목록은 원본의 `site.json` 에서 찾으므로 여기 적지 않습니다
+- 사이트 쪽 파일은 모두 원본에서 만들어집니다. 사이트에서만 만드는 것은 기록 `_ds_source.json` 하나입니다
 - 어느 원본 커밋에서 왔는지: `public/catalog/<slug>/_ds_source.json`, MCP 패키지 `manifest.json` 의 `source` (사이트로 공개되므로 커밋만 적고 원본 저장소 이름·폴더 경로는 적지 않음)
-- 원본에 새 견본 카드(`preview/*.html`)가 생기면 카드 첫머리의 `<!-- @dsCard … -->` 로 `_ds_manifest.json` 에 자동 추가합니다
 
 ### 공개 전 검사
 
-사이트와 MCP 는 로그인 없이 열리므로, 가져올 때 고객 이름·고객 저장소·사내 경로·이슈 번호를 지우고(`replace`) 남은 것이 있으면 멈춥니다(`forbid`). 텍스트 파일 내용과 모든 파일 이름을 검사하고, 글꼴·이미지 같은 바이너리 내용은 보지 않습니다. 멈추면 사이트 파일은 그대로이고 `파일 줄 [규칙]` 만 알려 줍니다(실행 기록에 걸린 내용은 찍지 않고, Actions 에서는 이름이 걸린 파일의 경로도 가림).
+사이트와 MCP 는 로그인 없이 열리므로, 가져올 때 고객 이름·고객 저장소·사내 경로·이슈 번호를 지우고(`replace`) 남은 것이 있으면 멈춥니다(`forbid`). 모든 파일 이름과 글 파일 내용을 검사합니다. 글꼴·이미지(`binaryExtensions`)만 내용을 보지 않고, 그 밖의 파일은 올바른 UTF-8 글이어야 합니다 — UTF-16 등 다른 인코딩이나 알 수 없는 바이너리는 검사할 수 없어 멈춥니다. 손질(`replace`)은 `textExtensions` 파일에만 하고, 목록 밖 글 파일은 검사만 합니다(지울 내용이 있으면 멈춤). 멈추면 사이트 파일은 그대로이고 `파일 줄 [규칙]` 만 알려 줍니다(실행 기록에 걸린 내용은 찍지 않고, Actions 에서는 이름이 걸린 파일의 경로도 가림).
 
 - 공개해도 되는 일반 규칙: `scripts/ds-sync.config.json` 의 `replace`·`forbid`
 - 고객 이름이 든 비공개 규칙: 같은 형식의 JSON(`{"replace":[{"id","find","replace"}],"forbid":[{"id","find"}]}`, `find` 는 정규식). 고객 이름 `forbid` 가 1개 이상 없으면(빈 JSON·키 오타 포함) 멈춥니다. 찾는 순서 `--rules <파일>` → 환경변수 `DS_PUBLISH_RULES` → 원본 저장소의 `docs/02-디자인시스템/_publish-rules.json` → 이 저장소 루트의 `.ds-publish-rules.json`(커밋 금지, gitignore). 하나도 없으면 멈춥니다
@@ -146,7 +181,8 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 1. 우리기획_문서 읽기 토큰: GitHub → Settings → Developer settings → Fine-grained tokens → Repository access 에 `woori-internal-docs` 만, Permissions 의 Contents: Read-only
 2. 이 저장소 Settings → Secrets and variables → Actions 에 `DOCS_TOKEN`(1의 토큰), `DS_PUBLISH_RULES`(비공개 규칙 JSON 내용) 등록
 3. 이 저장소 Settings → Actions → General → Workflow permissions 에서 "Allow GitHub Actions to create and approve pull requests" 켜기
-4. Actions 탭 → "디자인 시스템 원본 가져오기" → Run workflow 로 한 번 시험
+4. 원본 알림 토큰: Fine-grained token, Repository access 에 `design-systems` 만, Permissions 의 Contents: Read and write → 우리기획_문서 Settings → Secrets → Actions 에 `DS_NOTIFY_TOKEN`
+5. Actions 탭 → "디자인 시스템 원본 가져오기" → Run workflow 로 한 번 시험
 
 ## UI 패턴 (`/ui-pattern/`)
 

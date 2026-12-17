@@ -12,15 +12,15 @@
 ### 처음 비교 (원본 efe4ec5 ↔ 사이트)
 - Company: 같음 (사이트 전용 `entry.json` 만 다름, 원본의 `uploads/` 는 제외)
 - Basic: ① 공개용 손질(고객 저장소 이름·사내 경로·이슈 번호 삭제) ② **원본이 더 새로움** (ItemButton·Chip·TextButton·Range, `components-items.html`)
-- 기록: [before-diff.txt](evidence/before-diff.txt)
+- 기록: [before-diff.txt](https://github.com/dowebdev/design-systems/blob/main/.issue/6/evidence/before-diff.txt)
 
 ### 확인 결과
 | 완료 기준 | 결과 |
 |---|---|
-| `sync:ds admin-basic` = 사이트와 같거나 원본 새 변경분만 다름 | 손질 뒤 바뀐 파일은 새 요소가 들어간 5개 + 새 카드 1개뿐. 나머지 34개는 바이트까지 같음 ([sync-diff-stat.txt](evidence/sync-diff-stat.txt)) |
-| 금지 내용이 든 시험 변경 → 멈춤 | 고객 이름·`D:\` 경로를 넣은 사본으로 실행 → exit 2, `SKILL.md:31 [customer-1]` · `components/ui.css:1063 [drive-path]`, 사이트 파일 변화 없음 ([forbid-test.txt](evidence/forbid-test.txt)) |
-| Basic·Company 모두 가져오기 | Company 내용 변화 0, 다시 실행해도 둘 다 변화 0 ([sync-rerun.txt](evidence/sync-rerun.txt)) |
-| 고객 이름 남지 않음 | `public/catalog`·`public/ds` 전체 0건 ([forbidden-scan.txt](evidence/forbidden-scan.txt)) |
+| `sync:ds admin-basic` = 사이트와 같거나 원본 새 변경분만 다름 | 손질 뒤 바뀐 파일은 새 요소가 들어간 5개 + 새 카드 1개뿐. 나머지 34개는 바이트까지 같음 ([sync-diff-stat.txt](https://github.com/dowebdev/design-systems/blob/main/.issue/6/evidence/sync-diff-stat.txt)) |
+| 금지 내용이 든 시험 변경 → 멈춤 | 고객 이름·`D:\` 경로를 넣은 사본으로 실행 → exit 2, `SKILL.md:31 [customer-1]` · `components/ui.css:1063 [drive-path]`, 사이트 파일 변화 없음 ([forbid-test.txt](https://github.com/dowebdev/design-systems/blob/main/.issue/6/evidence/forbid-test.txt)) |
+| Basic·Company 모두 가져오기 | Company 내용 변화 0, 다시 실행해도 둘 다 변화 0 ([sync-rerun.txt](https://github.com/dowebdev/design-systems/blob/main/.issue/6/evidence/sync-rerun.txt)) |
+| 고객 이름 남지 않음 | `public/catalog`·`public/ds` 전체 0건 ([forbidden-scan.txt](https://github.com/dowebdev/design-systems/blob/main/.issue/6/evidence/forbidden-scan.txt)) |
 | MCP 패키지 | admin-basic `d1eafbaa996b → 792f243b4200`, 요소 13 → 14, 커밋된 파일 25개 sha256 모두 일치, 다시 만들어도 버전 같음 |
 | `npm run build` | 통과 (707 페이지) |
 | 원본 수정 → PR 자동 생성 | **아직** — 관리자 준비(토큰·Secrets·PR 허용) 뒤 Actions 손 실행으로 확인 |

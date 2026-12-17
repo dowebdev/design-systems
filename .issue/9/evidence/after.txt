@@ -1,0 +1,61 @@
+== 1) 이전 전 원본(site.json 없음) → 아무것도 바꾸지 않음
+규칙: 공개 9개 + 비공개 3개 (.ds-publish-rules.json)
+원본의 디자인 시스템: (없음 - site.json 이 있는 폴더가 없습니다)
+! admin-basic: 원본에서 찾지 못했습니다 (폴더나 site.json 이 사라짐). 사이트에서는 지우지 않았습니다
+! admin-company: 원본에서 찾지 못했습니다 (폴더나 site.json 이 사라짐). 사이트에서는 지우지 않았습니다
+→ 사이트 파일 변화 없음
+
+== 2) 이전 뒤 원본(Basic·Company site.json) → 내용 변화 0 (entry.json 서식만 정리), Basic MCP version 그대로
+규칙: 공개 9개 + 비공개 3개 (.ds-publish-rules.json)
+원본의 디자인 시스템: admin-basic, admin-company
+· admin-basic: 추가 0 · 바뀜 0 · 지움 0
+· admin-company: 추가 0 · 바뀜 0 · 지움 0
+
+== 3) 원본에 새 디자인 시스템 폴더 + site.json
+규칙: 공개 9개 + 비공개 3개 (.ds-publish-rules.json)
+원본의 디자인 시스템: admin-basic, admin-company, web-test
+✓ web-test: 추가 4 · 바뀜 0 · 지움 0
+    ! preview/hero.html: 견본 카드 목록(_ds_manifest.json cards)에 없어 미리보기·MCP 에 나오지 않습니다
+    + preview/hero.html
+    + README.md
+    + _ds_manifest.json
+    + entry.json
+admin-basic/
+admin-company/
+web-test/
+-- npm run build (새 항목 포함)
+[2m13:33:03[22m [34m[build][39m [32m✓ Completed in 1.17s.[39m
+[2m13:33:20[22m   [34m├─[39m [2m/ui-pattern/patterns/shake-on-error/index.html[22m [2m(+2ms)[22m 
+[2m13:33:20[22m   [34m├─[39m [2m/ui-pattern/patterns/error-summary/index.html[22m [2m(+2ms)[22m 
+admin-basic/ admin-company/ index.html web-test/ 
+(시험 항목 삭제)
+
+== 4) Company 원본 _ds_manifest.json 수정 → 사이트 반영
+원본의 디자인 시스템: admin-basic, admin-company, web-test
+✓ admin-company: 추가 0 · 바뀜 1 · 지움 0
+    ~ _ds_manifest.json
+1
+(되돌림)
+
+== 5) site.json 에 금지 내용 → 멈춤
+✗ 공개 전 검사에 걸렸습니다. 사이트 파일은 바꾸지 않았습니다.
+    entry.json 5줄  [customer-1]
+exit=2
+admin-basic/ admin-company/ 
+
+== 6) 잘못된 slug / 겹치는 slug → 멈춤
+✗ site.json 오류
+  웹사이트 디자인(시험)/site.json: slug 는 영문 소문자·숫자·하이픈만 (예: web-basic)
+✗ site.json 오류
+  웹사이트 디자인(시험)/site.json: slug "admin-basic" 가 다른 폴더와 겹칩니다
+
+== 7) 원본에서 디자인 시스템이 사라짐 → 알리고 지우지 않음
+원본의 디자인 시스템: admin-basic
+! admin-company: 원본에서 찾지 못했습니다 (폴더나 site.json 이 사라짐). 사이트에서는 지우지 않았습니다
+admin-basic/ admin-company/ 
+규칙: 공개 9개 + 비공개 3개 (.ds-publish-rules.json)
+원본의 디자인 시스템: admin-basic, admin-company
+MCP 패키지 다시 만드는 중: admin-basic
+  → public/ds/admin-basic/ (version 792f243b4200, 요소 14개)
+· admin-basic: 추가 0 · 바뀜 0 · 지움 0
+· admin-company: 추가 0 · 바뀜 0 · 지움 0

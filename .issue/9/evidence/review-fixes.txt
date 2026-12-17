@@ -1,6 +1,6 @@
-merge 전 검토(critic block 2회) 반영 확인 — 최종 코드 기준, 2026-12-17
+merge 전 검토(critic block 3회) 반영 확인 — 최종 코드 기준, 2026-12-17
 
-== A) 원본 PR 사본 → 내용 변화 0, 원본 커밋만 바뀌면 패키지 다시 안 만듦 (실제 글꼴·이미지 오판 없음)
+== A) 원본 PR 사본 → 내용 변화 0 (실제 otf·woff2·png·jpg 18+3+2개 오판 없음), 원본 커밋만 바뀌면 패키지 다시 안 만듦
 규칙: 공개 9개 + 비공개 3개 (.ds-publish-rules.json)
 원본의 디자인 시스템: admin-basic, admin-company
 · admin-basic: 추가 0 · 바뀜 0 · 지움 0
@@ -13,18 +13,21 @@ merge 전 검토(critic block 2회) 반영 확인 — 최종 코드 기준, 2026
   site.json 이 있는 폴더 중 3번째/site.json: slug 에 공개 금지 내용 [customer-1]
 (위 출력에 <<고객이름>> 이 없으면 slug 가 찍히지 않은 것)
 
-== C) 목록 밖 글 파일(.yaml·확장자 없음)의 고객 이름 → 멈춤
+== C) 목록 밖 UTF-8 글 파일(.yaml·확장자 없음)의 고객 이름 → 멈춤
 ✗ 공개 전 검사에 걸렸습니다. 사이트 파일은 바꾸지 않았습니다.
     MEMO 1줄  [customer-1]
     notes.yaml 1줄  [customer-1]
 
-== C2) UTF-16 파일 (BOM 있는 .md / BOM 없는 목록 밖 파일) → 멈춤
+== C2) UTF-16·다른 인코딩·모르는 바이너리 → 모두 멈춤 (BOM 있는 .md, BOM 없는 한글 UTF-16 .dat/.md, BOM 없는 ASCII UTF-16, EUC-KR .txt, 임의 바이너리 .bin)
 ✗ 공개 전 검사에 걸렸습니다. 사이트 파일은 바꾸지 않았습니다.
-    memo.dat UTF-16 인코딩 (UTF-8 로 다시 저장해 주세요)  [encoding]
-    NOTE.md UTF-16 인코딩 (UTF-8 로 다시 저장해 주세요)  [encoding]
+    A.md UTF-8 글 파일이 아님 (UTF-8 로 다시 저장하거나, 글꼴·이미지면 binaryExtensions 확인)  [encoding]
+    B.dat UTF-8 글 파일이 아님 (UTF-8 로 다시 저장하거나, 글꼴·이미지면 binaryExtensions 확인)  [encoding]
+    C.md UTF-8 글 파일이 아님 (UTF-8 로 다시 저장하거나, 글꼴·이미지면 binaryExtensions 확인)  [encoding]
+    D.dat UTF-8 글 파일이 아님 (UTF-8 로 다시 저장하거나, 글꼴·이미지면 binaryExtensions 확인)  [encoding]
+    E.txt UTF-8 글 파일이 아님 (UTF-8 로 다시 저장하거나, 글꼴·이미지면 binaryExtensions 확인)  [encoding]
+    F.bin UTF-8 글 파일이 아님 (UTF-8 로 다시 저장하거나, 글꼴·이미지면 binaryExtensions 확인)  [encoding]
 
-== C3) 목록 밖 바이너리처럼 보이는 글 파일은 바이트를 바꾸지 않음 (CRLF 유지)
-원본의 디자인 시스템: admin-basic, admin-company, web-test
+== C3) 목록 밖 글 파일은 바이트를 바꾸지 않음 (CRLF 유지)
 ✓ web-test: 추가 3 · 바뀜 0 · 지움 0
 0000000   a  \r  \n   b  \r  \n
 

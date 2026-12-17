@@ -57,7 +57,7 @@ jobs:
             const out=[];
             for (const path of g('ls-tree','-r','-z','--name-only','HEAD','--',c.source.root).split('\0')) {
               const parts=path.startsWith(c.source.root+'/')?path.slice(c.source.root.length+1).split('/'):[]; if(parts.length!==2||parts[1]!=='site.json'||parts[0].startsWith('_')||parts[0].startsWith('.')) continue;
-              let slug; try { slug=JSON.parse(g('show','HEAD:'+path)).slug; } catch { out.push('(site.json 오류)'); continue; }
+              let slug; try { slug=JSON.parse(g('show','HEAD:'+path)).slug; } catch { out.push('site.json-오류'); continue; }
               const now=g('log','-1','--format=%H','--',c.source.root+'/'+parts[0]).trim();
               const f='public/catalog/'+slug+'/_ds_source.json';
               const was=fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')).commit:'';

@@ -1,0 +1,27 @@
+merge 전 검토(critic block) 반영 확인 — 2026-12-17
+
+== A) 원본 PR 사본 → 내용 변화 0, 원본 커밋만 바뀌면 패키지 다시 안 만듦
+규칙: 공개 9개 + 비공개 3개 (.ds-publish-rules.json)
+원본의 디자인 시스템: admin-basic, admin-company
+· admin-basic: 추가 0 · 바뀜 0 · 지움 0
+· admin-company: 추가 0 · 바뀜 0 · 지움 0
+ M public/catalog/admin-basic/_ds_source.json
+ M public/catalog/admin-company/_ds_source.json
+
+== B) slug 에 고객 이름 → 멈춤, slug 를 찍지 않음 (CI)
+✗ site.json 오류
+  원본 폴더 5번째/site.json: slug 에 공개 금지 내용 [customer-1]
+(위 출력에 <<고객이름>> 이 없으면 slug 가 찍히지 않은 것)
+
+== C) 목록 밖 글 파일(.yaml·확장자 없음)의 고객 이름 → 멈춤
+✗ 공개 전 검사에 걸렸습니다. 사이트 파일은 바꾸지 않았습니다.
+    MEMO 1줄  [customer-1]
+    notes.yaml 1줄  [customer-1]
+
+== D) 겹치는 slug 오류에 slug 를 찍지 않음
+✗ site.json 오류
+  웹사이트 디자인(시험)/site.json: slug 가 다른 폴더와 겹칩니다
+
+== E) entry.json 의미 비교 (서식만 바뀜 확인)
+public/catalog/admin-basic/entry.json main 과 의미 같음
+public/catalog/admin-company/entry.json main 과 의미 같음

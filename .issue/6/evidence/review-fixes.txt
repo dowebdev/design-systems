@@ -1,0 +1,13 @@
+merge 전 검토(critic block) 반영 확인 — 2026-12-17
+
+1) 사이트 공개 파일에 원본 저장소 이름·폴더 경로 제거
+   _ds_source.json = {commit, syncedFromHead, committedAt} 만. manifest.json source 동일.
+   grep "woori-internal-docs|우리기획_문서|02-디자인시스템|고객 이름|build-basic" public/ → 0건
+   실행 기록·PR 요약에도 원본 저장소 이름·폴더 경로를 찍지 않음 (slug 와 커밋만)
+2) 비공개 규칙 fail-closed
+   {} → 멈춤 "forbid 가 없습니다" / {"forbid":[]} → 멈춤 / 키 오타 {"forbd":…} → 멈춤 / replace 값 누락 → 멈춤
+3) 파일 이름 검사 추가: 원본에 고객 이름이 든 파일(assets/<고객>-logo.svg)을 넣고 GITHUB_ACTIONS=true 로 실행
+   → "(이름 가림) 파일 이름 [customer-1]", exit 2, 사이트 파일 변화 없음
+4) PR 단계 재실행: 열린 PR 있으면 종료, 브랜치만 있고 PR 없으면 PR 만 다시 생성
+5) Playwright 1.66.0 고정 (로컬과 같은 버전)
+재실행: admin-basic · admin-company 변화 0, MCP 패키지 version 792f243b4200 그대로

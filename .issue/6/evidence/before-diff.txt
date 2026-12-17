@@ -1,0 +1,24 @@
+== admin-basic (원본 efe4ec5 vs 사이트 main f28eb1a)
+Files 'DOCS/README.md' and SITE/README.md differ
+Only in SITE _ds_manifest.json
+Files 'DOCS/colors_and_type.css' and SITE/colors_and_type.css differ
+Files 'DOCS/components/README.md' and SITE/components/README.md differ
+Files 'DOCS/components/base.css' and SITE/components/base.css differ
+Files 'DOCS/components/basic-ui.js' and SITE/components/basic-ui.js differ
+Files 'DOCS/components/box.tsx' and SITE/components/box.tsx differ
+Files 'DOCS/components/controls.tsx' and SITE/components/controls.tsx differ
+Files 'DOCS/components/display.tsx' and SITE/components/display.tsx differ
+Files 'DOCS/components/filter-bar.tsx' and SITE/components/filter-bar.tsx differ
+Files 'DOCS/components/index.ts' and SITE/components/index.ts differ
+Files 'DOCS/components/modal.tsx' and SITE/components/modal.tsx differ
+Files 'DOCS/components/pagination.tsx' and SITE/components/pagination.tsx differ
+Files 'DOCS/components/props.ts' and SITE/components/props.ts differ
+Files 'DOCS/components/tokens.css' and SITE/components/tokens.css differ
+Files 'DOCS/components/ui.css' and SITE/components/ui.css differ
+Only in SITE ds-package.json
+Only in SITE entry.json
+Files 'DOCS/preview/_card.js' and SITE/preview/_card.js differ
+Only in 'DOCS/preview': components-items.html
+== admin-company (원본 efe4ec5 vs 사이트 main f28eb1a)
+Only in SITE entry.json
+Only in 'DOCS': uploads

@@ -1,0 +1,8 @@
+원본 받는 중: dowebdev/woori-internal-docs (main) docs/02-디자인시스템
+규칙: 공개 9개 + 비공개 3개 (.ds-publish-rules.json)
+· admin-basic ← 관리자 디자인(Basic): 추가 0 · 바뀜 0 · 지움 0
+· admin-company ← 관리자 디자인(Company): 추가 0 · 바뀜 0 · 지움 0
+원본 받는 중: dowebdev/woori-internal-docs (main) docs/02-디자인시스템
+규칙: 공개 9개 + 비공개 3개 (.ds-publish-rules.json)
+✓ admin-basic ← 관리자 디자인(Basic): 검사 통과 (파일 40개, 손질 {"issue-ref":2,"customer-repo":15,"build-script-header":13,"issue-ref-in-date":1,"build-script-readme":1,"storage-section":1,"customer-readme-origin":1})
+✓ admin-company ← 관리자 디자인(Company): 검사 통과 (파일 76개, 손질 {})

@@ -17,18 +17,17 @@
 ### 무엇이 있나
 
 ```mermaid
-flowchart LR
-    SRC["우리기획_문서<br>(디자인 시스템 원본)"]
+flowchart TB
+    SRC["우리기획_문서<br>(디자인 시스템 원본, 여기서만 수정)"]
     SITE["design.doweb.kr<br>(눈으로 보는 참고용)"]
     MCP["MCP 창구<br>design.doweb.kr/mcp/"]
-    AI["직원 PC<br>Claude Code · Codex"]
+    AI["직원 PC 의 AI<br>Claude Code · Codex"]
     OUT["고객 작업물<br>(원본과 같은 디자인)"]
 
-    SRC -- "자동 반영" --> SITE
-    SRC -- "자동 반영" --> MCP
-    AI -- "디자인 시스템 요청" --> MCP
-    MCP -- "파일·규칙·견본" --> AI
-    AI --> OUT
+    SRC -->|자동 반영| SITE
+    SRC -->|자동 반영| MCP
+    MCP -->|요청하면 파일·규칙·견본 전달| AI
+    AI -->|화면 제작·입히기| OUT
 ```
 
 | 구성 | 하는 일 | 누가 보나 |

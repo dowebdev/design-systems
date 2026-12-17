@@ -1,0 +1,5 @@
+# MCP 창구: 이 폴더의 index.php 가 POST 를 받는다. 데이터는 ../ds/ (정적)
+DirectoryIndex index.php
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-store"
+</IfModule>

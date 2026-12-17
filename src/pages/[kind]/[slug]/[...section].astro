@@ -5,6 +5,8 @@ import Specimen from '../../../components/Specimen.astro';
 import Sentences from '../../../components/Sentences.astro';
 import { SITE, TOKEN_KINDS } from '../../../catalog.config';
 import { getCatalog, url, type Entry, type Page } from '../../../lib/catalog';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export async function getStaticPaths() {
   return (await getCatalog()).flatMap((entry) =>
@@ -22,6 +24,11 @@ const index = entry.pages.indexOf(page);
 const prev = entry.pages[index - 1];
 const next = entry.pages[index + 1];
 const overview = page.slug === '';
+// MCP 로 제공되는 디자인 시스템이면 public/ds/<slug>/manifest.json 이 있다 (npm run ds:package 로 생성)
+const MCP_URL = 'https://design.doweb.kr/mcp/';
+const dsManifestPath = path.join(process.cwd(), 'public', 'ds', entry.slug, 'manifest.json');
+const ds = fs.existsSync(dsManifestPath) ? (JSON.parse(fs.readFileSync(dsManifestPath, 'utf8')) as { version: string; components: unknown[] }) : null;
+const aiSay = `우리기획 디자인(${entry.name})으로 이 화면 만들어 줘`;
 
 let Content;
 let toc: { id: string; text: string }[] = [];
@@ -84,7 +91,7 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
         <div class="actions">
           {page.type === 'doc' && (
             <>
-              <button class="btn" type="button" data-copy-url={raw(page.file!)} data-copy-label="Markdown">Markdown 복사</button>
+              <button class="btn" type="button" data-copy-url={raw(page.file!)} data-copy-label="Markdown" title={ds ? "이 문서의 글만 복사합니다. AI 로 화면을 만들 때는 개요의 'AI로 이 디자인 쓰기'(MCP)를 쓰세요" : "이 문서의 글만 복사합니다"}>Markdown 복사</button>
               <a class="btn" href={raw(page.file!)} target="_blank" rel="noopener">원문 ↗</a>
             </>
           )}
@@ -117,6 +124,24 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
             {entry.tags.map((tag) => <span class="chip">{tag}</span>)}
             <a href={`${SITE.repo}/tree/main/public/catalog/${entry.slug}`} target="_blank" rel="noopener">GitHub에서 폴더 보기 ↗</a>
           </p>
+          {ds && (
+            <section class="ai-use" aria-labelledby="ai-use-title">
+              <h2 id="ai-use-title">AI로 이 디자인 쓰기</h2>
+              <p class="ai-use-lead">Claude Code·Codex 에 MCP 를 한 번 등록해 두면, 작업 중에 이 디자인 시스템을 원본 그대로 불러와 화면에 입힙니다. 처음에 디자인 시스템을 고르고 필요한 것을 물어본 뒤, 기준 캡처와 비교해 확인합니다.</p>
+              <ol class="ai-use-steps">
+                <li>
+                  <span class="ai-use-label">1. 한 번만 등록</span>
+                  <div class="ai-use-cmd"><code>claude mcp add --transport http woori-design {MCP_URL}</code><button class="btn" type="button" data-copy-text={`claude mcp add --transport http woori-design ${MCP_URL}`} data-copy-label="Claude Code 등록 명령">복사</button></div>
+                  <div class="ai-use-cmd"><code>codex mcp add woori-design --url {MCP_URL}</code><button class="btn" type="button" data-copy-text={`codex mcp add woori-design --url ${MCP_URL}`} data-copy-label="Codex 등록 명령">복사</button></div>
+                </li>
+                <li>
+                  <span class="ai-use-label">2. 작업할 때 이렇게 말하기</span>
+                  <div class="ai-use-cmd"><code>{aiSay}</code><button class="btn" type="button" data-copy-text={aiSay} data-copy-label="부르는 말">복사</button></div>
+                </li>
+              </ol>
+              <p class="ai-use-meta">패키지 버전 {ds.version} · 요소 견본 {ds.components.length}개 · 기술에 상관없이(PHP·워드프레스·HTML·React) 같은 모양</p>
+            </section>
+          )}
           <hr />
         </>
       )}
@@ -280,6 +305,15 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
   main { padding: 28px 0 96px; min-width: 0; }
   main.doc { max-width: 760px; } /* 글 위주의 페이지는 읽기 좋은 폭으로 */
   main.doc :global(.prose) { max-width: none; }
+  /* AI 로 이 디자인 쓰기 (MCP 안내) */
+  .ai-use { margin: 24px 0 8px; padding: 20px 22px; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); }
+  .ai-use h2 { margin: 0 0 6px; font-size: 17px; }
+  .ai-use-lead { margin: 0 0 14px; color: var(--muted); font-size: 14px; max-width: 70ch; }
+  .ai-use-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .ai-use-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+  .ai-use-cmd { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .ai-use-cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); font-size: 12.5px; }
+  .ai-use-meta { margin: 14px 0 0; font-size: 12px; color: var(--muted); }
   .crumbs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
   .crumbs a { color: var(--muted); text-decoration: none; }
   .crumbs a:hover { color: var(--ink); text-decoration: underline; }

@@ -9,7 +9,7 @@
 | `/design-system/<slug>/` | 디자인 시스템 상세 |
 | `/compare/` | 같은 유형끼리 비교 (페이지는 있으나 메뉴에서 숨김) |
 | `/ui-pattern/` | UI 패턴 사전 (아래 "UI 패턴" 참고) |
-| `/ai/` | AI로 쓰기 — 직원용 MCP 등록·사용 안내, 고를 수 있는 스타일 목록 |
+| `/ai/` | 사용법 — 직원용 MCP 등록·사용 안내, 고를 수 있는 스타일 목록 |
 
 ## 한눈에 보기
 
@@ -39,7 +39,7 @@ flowchart TB
 
 ### 직원 사용법 (3단계)
 
-**① 처음 한 번 — 내 PC 에 등록** (사이트 상단 메뉴 [AI로 쓰기](https://design.doweb.kr/ai/) 에 복사 버튼이 있습니다)
+**① 처음 한 번 — 내 PC 에 등록** (사이트 상단 메뉴 [사용법](https://design.doweb.kr/ai/) 에 복사 버튼이 있습니다)
 
 ```sh
 # Claude Code
@@ -52,7 +52,7 @@ codex mcp add woori-design --url https://design.doweb.kr/mcp/
 
 > 우리기획 디자인 시스템으로 이 화면 만들어 줘
 
-스타일 이름은 말하지 않아도 됩니다. AI 가 고를 수 있는 스타일 목록을 보여 주면 그때 고릅니다(스타일 이름을 넣어 말하면 고르는 단계 없이 그 스타일로 진행합니다). 사이트의 [AI로 쓰기](https://design.doweb.kr/ai/) 페이지에 같은 안내와 복사 버튼이 있습니다.
+스타일 이름은 말하지 않아도 됩니다. AI 가 고를 수 있는 스타일 목록을 보여 주면 그때 고릅니다(스타일 이름을 넣어 말하면 고르는 단계 없이 그 스타일로 진행합니다). 사이트의 [사용법](https://design.doweb.kr/ai/) 페이지에 같은 안내와 복사 버튼이 있습니다.
 
 **③ AI 가 알아서 하는 일**
 
@@ -235,7 +235,7 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 
 1. 원본 `site.json` 의 `package` 에 적습니다(가져오면 `public/catalog/<slug>/ds-package.json` 이 됨) — 넣을 파일(`install.css`·`install.react`), 규칙(`rules`), 물어볼 질문(`questions`), 강조색 바꾸는 법, 아이콘. 예: `admin-basic`(강조색·다크 모드 있음), `admin-company`(없음 — `themes` 는 light 하나, `accent.how` 에 "바꾸지 않는다" 안내). 토큰 CSS 가 `components/tokens.css` 가 아니면 `tokensCss` 에 경로를 적습니다
 2. `npm run ds:package -- <slug>` — 견본 카드(`_ds_manifest.json` 의 cards, `preview/` 밖 견본도 됨: `ui_kits/adminlte/index.html` → 요소 id `adminlte`)를 브라우저로 그려 실제 HTML·기준 캡처를 뽑고, 파일 sha256 과 버전을 담은 `public/ds/<slug>/` 를 만듭니다 (Playwright·인터넷 필요). 생성물은 커밋합니다
-3. 디자인 시스템 파일이나 견본이 바뀌면 2를 다시 실행하고 배포합니다(아래 "원본 가져오기" 가 자동으로 함께 합니다). 패키지가 있으면 상세 페이지에 "AI 사용 가능" 표시가 붙고 [AI로 쓰기](/ai/) 의 스타일 목록에 나옵니다
+3. 디자인 시스템 파일이나 견본이 바뀌면 2를 다시 실행하고 배포합니다(아래 "원본 가져오기" 가 자동으로 함께 합니다). 패키지가 있으면 상세 페이지에 "AI 사용 가능" 표시가 붙고 [사용법](/ai/) 의 스타일 목록에 나옵니다
 
 ## 디자인 시스템 원본 가져오기
 

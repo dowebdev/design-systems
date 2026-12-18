@@ -1,5 +1,5 @@
 ---
-// AI로 쓰기: 우리기획 디자인 시스템 MCP 공통 안내. 직원은 스타일 이름 없이 부르고, AI 가 스타일 목록을 보여 주어 고르게 한다.
+// 사용법 페이지(/ai/): 우리기획 디자인 시스템 MCP 공통 안내. 직원은 스타일 이름 없이 부르고, AI 가 스타일 목록을 보여 주어 고르게 한다.
 import Layout from '../layouts/Layout.astro';
 import { getCatalog, url } from '../lib/catalog';
 import { AI_SAY, MCP_URL, REGISTER, mcpPackage } from '../lib/ai';
@@ -19,10 +19,10 @@ const steps = [
 ];
 ---
 
-<Layout title="AI로 쓰기" description="Claude Code·Codex 로 우리기획 디자인 시스템을 원본 그대로 입히는 방법" section="ai">
+<Layout title="사용법" description="Claude Code·Codex 로 우리기획 디자인 시스템을 원본 그대로 입히는 방법" section="ai">
   <main id="main">
-    <nav class="crumbs" aria-label="현재 위치"><a href={url('/')}>홈</a><span aria-hidden="true">›</span><span aria-current="page">AI로 쓰기</span></nav>
-    <h1>AI로 쓰기</h1>
+    <nav class="crumbs" aria-label="현재 위치"><a href={url('/')}>홈</a><span aria-hidden="true">›</span><span aria-current="page">사용법</span></nav>
+    <h1>사용법</h1>
     <p class="lead">Claude Code·Codex 에 우리기획 디자인 시스템을 한 번 등록해 두면, 작업 중에 스타일을 골라 원본과 같은 디자인을 입힙니다.<br />디자인 시스템 이름을 외울 필요 없이 아래 한 문장으로 부르면 됩니다.</p>
 
     <section class="step" aria-labelledby="s1">

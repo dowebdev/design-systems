@@ -1,6 +1,7 @@
 ---
 // 사용법 페이지(/ai/): 우리기획 디자인 시스템 MCP 공통 안내. 직원은 스타일 이름 없이 부르고, AI 가 스타일 목록을 보여 주어 고르게 한다.
 import Layout from '../layouts/Layout.astro';
+import { PageHero } from '../components/page-hero/PageHero';
 import { getCatalog, url } from '../lib/catalog';
 import { AI_SAY, MCP_URL, REGISTER, mcpPackage } from '../lib/ai';
 
@@ -9,6 +10,7 @@ const styles = (await getCatalog())
   .map((e) => ({ entry: e, pkg: mcpPackage(e.slug) }))
   .sort((a, b) => Number(Boolean(b.pkg)) - Number(Boolean(a.pkg)));
 const ready = styles.filter((s) => s.pkg).length;
+const lead = 'Claude Code·Codex 에 우리기획 디자인 시스템을 한 번 등록해 두면, 작업 중에 스타일을 골라 원본과 같은 디자인을 입힙니다. 디자인 시스템 이름을 외울 필요 없이 아래 한 문장으로 부르면 됩니다.';
 
 const steps = [
   ['스타일 고르기', 'AI 가 우리기획 디자인 시스템 목록(이름·유형·미리보기 주소)을 보여 줍니다. 작업자가 하나를 고릅니다. 스타일 이름을 미리 말했으면 고르는 단계 없이 그 스타일로 진행합니다.'],
@@ -21,9 +23,8 @@ const steps = [
 
 <Layout title="사용법" description="Claude Code·Codex 로 우리기획 디자인 시스템을 원본 그대로 입히는 방법" section="ai">
   <main id="main">
-    <nav class="crumbs" aria-label="현재 위치"><a href={url('/')}>홈</a><span aria-hidden="true">›</span><span aria-current="page">사용법</span></nav>
-    <h1>사용법</h1>
-    <p class="lead">Claude Code·Codex 에 우리기획 디자인 시스템을 한 번 등록해 두면, 작업 중에 스타일을 골라 원본과 같은 디자인을 입힙니다.<br />디자인 시스템 이름을 외울 필요 없이 아래 한 문장으로 부르면 됩니다.</p>
+    {/* 제목·설명은 디자인 시스템 목록·UI 패턴과 같은 공용 PageHero (#27) */}
+    <PageHero title="사용법" lead={lead} />
 
     <section class="step" aria-labelledby="s1">
       <h2 id="s1"><span class="num">1</span> 처음 한 번 — 내 PC 에 등록</h2>
@@ -82,11 +83,8 @@ const steps = [
 </Layout>
 
 <style>
-  main { box-sizing: border-box; width: 100%; max-width: 880px; margin: 0 auto; padding: 40px 24px 96px; }
-  .crumbs { display: flex; gap: 6px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
-  .crumbs a { color: var(--muted); text-decoration: none; }
-  h1 { font-size: 32px; margin: 0 0 10px; }
-  .lead { color: var(--muted); font-size: 16px; margin: 0 0 32px; }
+  /* 다른 페이지(홈·디자인 시스템 목록·비교)와 같은 너비·여백 (#27) */
+  main { box-sizing: border-box; width: 100%; max-width: var(--site-width); margin: 0 auto; padding: 56px 24px 96px; }
   .step { margin: 0 0 28px; padding: 22px 24px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); }
   .step h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 18px; }
   .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 14px; }
@@ -113,5 +111,5 @@ const steps = [
   .meta { margin-left: auto; color: var(--muted); font-size: 12px; }
   .faq dt { font-weight: 600; margin-top: 14px; }
   .faq dd { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
-  @media (max-width: 760px) { main { padding: 28px 16px 72px; } .cmd { flex-wrap: wrap; } .tool { flex-basis: 100%; } .meta { margin-left: 0; flex-basis: 100%; } }
+  @media (max-width: 760px) { main { padding: 32px 16px 72px; } .cmd { flex-wrap: wrap; } .tool { flex-basis: 100%; } .meta { margin-left: 0; flex-basis: 100%; } }
 </style>

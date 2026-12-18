@@ -50,8 +50,9 @@
         "styles.css",
         "colors_and_type.css",
         "components/ui.css",
-        "components/company-ui.js",
+        "components/company-ui.mjs",
         "components/company-ui.d.ts",
+        "components/company-ui.d.mts",
         "components/README.md",
         "fonts/fonts.css",
         "fonts/fontawesome.css",
@@ -71,7 +72,8 @@
       "steps": [
         "파일을 폴더 구조 그대로 앱의 한 폴더(예: src/design/company/)에 받는다",
         "앱 진입점에서 styles.css 를 import 한다 (글꼴·아이콘·토큰·요소 모양이 함께 들어온다)",
-        "import { AdminLayout, Sidebar, Card, Table, Button } from \"@/design/company/components/company-ui.js\" 로 요소를 쓴다. 타입은 company-ui.d.ts, 요소·속성은 components/README.md 사용표. 각 요소가 만드는 HTML 은 get_component 의 예시와 같다",
+        "import { AdminLayout, Sidebar, Card, Table, Button } from \"@/design/company/components/company-ui.mjs\" 로 요소를 쓴다 (ES 모듈 원본, Vite·Next 등). 타입은 company-ui.d.mts(원본 company-ui.d.ts), 요소·속성은 components/README.md 사용표. 각 요소가 만드는 HTML 은 get_component 의 예시와 같다",
+        "Next.js App Router 는 company-ui.mjs 에 \"use client\" 가 붙어 있어 클라이언트 요소로 쓰인다. company-ui.js 는 HTML 견본용 묶음(window.CompanyUI)이라 앱에 넣지 않는다",
         "요소는 style 을 받지 않는다. 모양은 속성(variant·tone·size·gap 등)으로만 고른다. 관리자 화면 가장 바깥에 class=\"c-root\" 를 붙인다"
       ]
     }
@@ -92,6 +94,7 @@
     "모달·드로어·드롭다운·토글·툴팁처럼 동작이 있는 요소는 모양(마크업·클래스)만 예시대로 두고, 여닫기·선택 같은 동작은 프로젝트 방식대로 붙인다. 상태 클래스는 예시의 이름을 쓴다",
     "다크 모드가 없다. 다크 테마·흰색/검정 반전을 만들지 않는다",
     "예시의 로고·사진(assets/ 이미지)과 메뉴·사용자·문구는 자리 표시용이다. 프로젝트의 로고·사진·데이터로 바꾸고 이미지 경로를 그대로 가져가지 않는다",
+    "React 앱은 components/company-ui.mjs 를 import 한다. company-ui.js 는 빌드 없는 HTML 견본·시안용 생성 묶음(window.CompanyUI)이라 앱 코드에 넣거나 import 하지 않는다",
     "Ant Design 앱에 입힐 때는 요소 대신 components/README.md 의 'Ant Design 앱에 입힐 때' 대응표대로 ConfigProvider 토큰·CSS 덮어쓰기로 옮기고, 사이트의 CHECKLIST.md 로 하나씩 확인한다",
     "프로젝트에 원래 있던 CSS 가 디자인 시스템 모양을 덮으면(기준 캡처와 다르면) 그 기존 규칙의 범위를 줄인다. 디자인 시스템 CSS 를 고치지 않는다"
   ],

@@ -26,7 +26,7 @@ A recreation of the **AdminLTE v3** admin dashboard design system — Bootstrap 
 ## Components
 
 Element styles live in **one place**: `components/ui.css` (classes start with `c-`, values come only from tokens).
-React elements live in `components/company-ui.js` — no build step; browsers get `window.CompanyUI`, bundlers `import` it. Types: `components/company-ui.d.ts`.
+React elements live in `components/company-ui.mjs` (ES module source — apps `import` it; types `company-ui.d.mts`). `tools/build-meta.mjs` generates `components/company-ui.js` from it for build-free HTML samples (`window.CompanyUI`).
 
 - **Layout & text** — Row, Stack, Grid, Col, Text, Icon
 - **Buttons** — Button (8 colors + default + link, outline, lg·sm·xs), InspectionButton (pass·fail·pending)

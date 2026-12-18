@@ -1,6 +1,6 @@
 # 관리자 대시보드 예제 (Company)
 
-`components/` 의 요소만으로 조립한 관리자 화면 예제다. 이 화면에는 스타일이 한 줄도 없다 — 모양은 `components/ui.css`, 요소는 `components/company-ui.js` 에서 온다.
+`components/` 의 요소만으로 조립한 관리자 화면 예제다. 이 화면에는 스타일이 한 줄도 없다 — 모양은 `components/ui.css`, 요소는 `components/company-ui.js`(원본 `company-ui.mjs` 에서 만든 견본용 묶음)에서 온다.
 
 ## 보기
 

@@ -4,12 +4,12 @@
   "kind": "design-system",
   "category": "관리자",
   "summary": "정보가 빽빽하고 실무적인 전통 관리자 화면. 사내 업무 관리자, 관제 모니터링, 데이터가 많은 목록과 폼에 맞습니다.",
-  "version": "a9bb0c46d028",
-  "generatedAt": "2026-12-18T04:03:19.492Z",
+  "version": "8c837264a0b0",
+  "generatedAt": "2026-12-18T04:19:41.485Z",
   "source": {
-    "commit": "5f3cd264f94431bda5783d6f52f1bdd233351142",
-    "syncedFromHead": "d26f1d8074996a0024ddaec93503020508e8e0a4",
-    "committedAt": "2026-12-18T13:01:17+09:00"
+    "commit": "08c249a72de98b27bd79d86835100cd02c99829a",
+    "syncedFromHead": "fadfa13e87d3c2aaca6c097039e0ada2e48c3d6a",
+    "committedAt": "2026-12-18T13:17:17+09:00"
   },
   "site": "https://design.doweb.kr/design-system/admin-company/",
   "rootClass": "c-root",
@@ -40,6 +40,7 @@
     "모달·드로어·드롭다운·토글·툴팁처럼 동작이 있는 요소는 모양(마크업·클래스)만 예시대로 두고, 여닫기·선택 같은 동작은 프로젝트 방식대로 붙인다. 상태 클래스는 예시의 이름을 쓴다",
     "다크 모드가 없다. 다크 테마·흰색/검정 반전을 만들지 않는다",
     "예시의 로고·사진(assets/ 이미지)과 메뉴·사용자·문구는 자리 표시용이다. 프로젝트의 로고·사진·데이터로 바꾸고 이미지 경로를 그대로 가져가지 않는다",
+    "React 앱은 components/company-ui.mjs 를 import 한다. company-ui.js 는 빌드 없는 HTML 견본·시안용 생성 묶음(window.CompanyUI)이라 앱 코드에 넣거나 import 하지 않는다",
     "Ant Design 앱에 입힐 때는 요소 대신 components/README.md 의 'Ant Design 앱에 입힐 때' 대응표대로 ConfigProvider 토큰·CSS 덮어쓰기로 옮기고, 사이트의 CHECKLIST.md 로 하나씩 확인한다",
     "프로젝트에 원래 있던 CSS 가 디자인 시스템 모양을 덮으면(기준 캡처와 다르면) 그 기존 규칙의 범위를 줄인다. 디자인 시스템 CSS 를 고치지 않는다"
   ],
@@ -208,22 +209,28 @@
           "bytes": 34740
         },
         {
-          "path": "components/company-ui.js",
-          "url": "https://design.doweb.kr/catalog/admin-company/components/company-ui.js",
-          "sha256": "dba943aa60f930f3e383fde7716ef85c9f120822c9d34e868a1e803fd0e764cc",
-          "bytes": 30302
+          "path": "components/company-ui.mjs",
+          "url": "https://design.doweb.kr/catalog/admin-company/components/company-ui.mjs",
+          "sha256": "0e4543183cfc132532188bf77babc7213797539b76c74d532b7a007bcf424936",
+          "bytes": 29031
         },
         {
           "path": "components/company-ui.d.ts",
           "url": "https://design.doweb.kr/catalog/admin-company/components/company-ui.d.ts",
-          "sha256": "2cbea5dc62228a4a079701b8eb5b6e344f2f41ec26eb31f7f4d9640bc59cb808",
-          "bytes": 8104
+          "sha256": "ca071b1e2dc5151e5a69f87d32150a524f64e9fdac8e5b25d7ff60bdd75a243d",
+          "bytes": 8105
+        },
+        {
+          "path": "components/company-ui.d.mts",
+          "url": "https://design.doweb.kr/catalog/admin-company/components/company-ui.d.mts",
+          "sha256": "6af2b5d5927077e9f033150e9436135ab9b845aef2f5a3e842b664111d8a3e1b",
+          "bytes": 8174
         },
         {
           "path": "components/README.md",
           "url": "https://design.doweb.kr/catalog/admin-company/components/README.md",
-          "sha256": "26d9a39f1c7ae3bd70224ade92fd8705fa72d25b4dc69a071bfb8d9613dfcba9",
-          "bytes": 8147
+          "sha256": "f4937c17d55a08b98e83a4adde36b913a01643a8741b022b32d247ebcd2652d4",
+          "bytes": 8708
         },
         {
           "path": "fonts/fonts.css",
@@ -313,7 +320,8 @@
       "steps": [
         "파일을 폴더 구조 그대로 앱의 한 폴더(예: src/design/company/)에 받는다",
         "앱 진입점에서 styles.css 를 import 한다 (글꼴·아이콘·토큰·요소 모양이 함께 들어온다)",
-        "import { AdminLayout, Sidebar, Card, Table, Button } from \"@/design/company/components/company-ui.js\" 로 요소를 쓴다. 타입은 company-ui.d.ts, 요소·속성은 components/README.md 사용표. 각 요소가 만드는 HTML 은 get_component 의 예시와 같다",
+        "import { AdminLayout, Sidebar, Card, Table, Button } from \"@/design/company/components/company-ui.mjs\" 로 요소를 쓴다 (ES 모듈 원본, Vite·Next 등). 타입은 company-ui.d.mts(원본 company-ui.d.ts), 요소·속성은 components/README.md 사용표. 각 요소가 만드는 HTML 은 get_component 의 예시와 같다",
+        "Next.js App Router 는 company-ui.mjs 에 \"use client\" 가 붙어 있어 클라이언트 요소로 쓰인다. company-ui.js 는 HTML 견본용 묶음(window.CompanyUI)이라 앱에 넣지 않는다",
         "요소는 style 을 받지 않는다. 모양은 속성(variant·tone·size·gap 등)으로만 고른다. 관리자 화면 가장 바깥에 class=\"c-root\" 를 붙인다"
       ]
     }

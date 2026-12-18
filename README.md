@@ -233,8 +233,8 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 
 ### 디자인 시스템을 MCP 에 올리기
 
-1. 원본 `site.json` 의 `package` 에 적습니다(가져오면 `public/catalog/<slug>/ds-package.json` 이 됨) — 넣을 파일(`install.css`·`install.react`), 규칙(`rules`), 물어볼 질문(`questions`), 강조색 바꾸는 법, 아이콘. 예: `admin-basic`
-2. `npm run ds:package -- <slug>` — 견본 카드(`_ds_manifest.json` 의 cards)를 브라우저로 그려 실제 HTML·기준 캡처를 뽑고, 파일 sha256 과 버전을 담은 `public/ds/<slug>/` 를 만듭니다 (Playwright·인터넷 필요). 생성물은 커밋합니다
+1. 원본 `site.json` 의 `package` 에 적습니다(가져오면 `public/catalog/<slug>/ds-package.json` 이 됨) — 넣을 파일(`install.css`·`install.react`), 규칙(`rules`), 물어볼 질문(`questions`), 강조색 바꾸는 법, 아이콘. 예: `admin-basic`(강조색·다크 모드 있음), `admin-company`(없음 — `themes` 는 light 하나, `accent.how` 에 "바꾸지 않는다" 안내). 토큰 CSS 가 `components/tokens.css` 가 아니면 `tokensCss` 에 경로를 적습니다
+2. `npm run ds:package -- <slug>` — 견본 카드(`_ds_manifest.json` 의 cards, `preview/` 밖 견본도 됨: `ui_kits/adminlte/index.html` → 요소 id `adminlte`)를 브라우저로 그려 실제 HTML·기준 캡처를 뽑고, 파일 sha256 과 버전을 담은 `public/ds/<slug>/` 를 만듭니다 (Playwright·인터넷 필요). 생성물은 커밋합니다
 3. 디자인 시스템 파일이나 견본이 바뀌면 2를 다시 실행하고 배포합니다(아래 "원본 가져오기" 가 자동으로 함께 합니다). 패키지가 있으면 상세 페이지에 "AI 사용 가능" 표시가 붙고 [AI로 쓰기](/ai/) 의 스타일 목록에 나옵니다
 
 ## 디자인 시스템 원본 가져오기

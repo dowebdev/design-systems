@@ -41,7 +41,8 @@ user-invocable: true
 - `styles.css` — 진입점 하나 (글꼴 + 토큰 + 요소 모양)
 - `colors_and_type.css` — 디자인 토큰 (CSS 변수). 값의 유일한 출처
 - `components/ui.css` — 요소 모양 전부 (클래스 `c-…`)
-- `components/company-ui.js` · `company-ui.d.ts` — React 요소 원본 (빌드 없음, `window.CompanyUI`)
+- `components/company-ui.mjs` · `company-ui.d.mts` — React 요소 원본(ES 모듈). 앱은 이 파일을 import 한다
+- `components/company-ui.js` — 견본·시안용 묶음 (`window.CompanyUI`, 원본에서 생성 — 직접 고치지 않는다)
 - `components/README.md` — **요소·속성 사용표** (화면을 만들 때 이 표의 요소·속성만 쓴다)
 - `fonts/fonts.css` — Pretendard 웹폰트 + Font Awesome
 - `assets/` — 로고, 아바타 이미지
@@ -52,5 +53,5 @@ user-invocable: true
 ## 모드별 동작
 
 - **프로토타입/목업**: `styles.css` + React 18 UMD + `components/company-ui.js` 를 불러와 `window.CompanyUI` 요소로 그린다 (예: `ui_kits/adminlte/index.html`). 새 CSS·색·px 를 쓰지 않는다
-- **프로덕션 코드**: React 앱이면 `components/` 요소를 그대로 쓰고, Ant Design 앱이면 `components/README.md` 의 대응표대로 토큰을 매핑한 뒤 `CHECKLIST.md`로 검증
+- **프로덕션 코드**: React 앱이면 `components/company-ui.mjs` 를 import 해 요소를 그대로 쓰고, Ant Design 앱이면 `components/README.md` 의 대응표대로 토큰을 매핑한 뒤 `CHECKLIST.md`로 검증
 - **스킬만 호출 시**: 사용자에게 무엇을 만들지 질문하고, 전문 디자이너로서 HTML 또는 프로덕션 코드 출력

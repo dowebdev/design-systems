@@ -1,4 +1,4 @@
-// 관리자 디자인(Company) — company-ui.js 의 타입. 쓰는 법은 같은 폴더 README.md
+// 관리자 디자인(Company) — company-ui.mjs 의 타입. 쓰는 법은 같은 폴더 README.md
 import type { ReactNode, ReactElement, ChangeEventHandler, KeyboardEventHandler, MouseEventHandler } from "react";
 
 export type Tone = "primary" | "secondary" | "success" | "info" | "warning" | "danger" | "light" | "dark" | "purple" | "default";

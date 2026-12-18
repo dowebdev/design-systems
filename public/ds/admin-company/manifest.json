@@ -4,12 +4,12 @@
   "kind": "design-system",
   "category": "관리자",
   "summary": "정보가 빽빽하고 실무적인 전통 관리자 화면. 사내 업무 관리자, 관제 모니터링, 데이터가 많은 목록과 폼에 맞습니다.",
-  "version": "a9bb0c46d028",
-  "generatedAt": "2026-12-18T04:03:19.492Z",
+  "version": "1ceb08ea47cf",
+  "generatedAt": "2026-12-18T04:14:18.245Z",
   "source": {
-    "commit": "5f3cd264f94431bda5783d6f52f1bdd233351142",
-    "syncedFromHead": "d26f1d8074996a0024ddaec93503020508e8e0a4",
-    "committedAt": "2026-12-18T13:01:17+09:00"
+    "commit": "7b281c082a0a4f0496dc031f827174b3d8e2b542",
+    "syncedFromHead": "219d09b1c3dfd4c4cb01febb9355d6b0f9b24252",
+    "committedAt": "2026-12-18T13:12:05+09:00"
   },
   "site": "https://design.doweb.kr/design-system/admin-company/",
   "rootClass": "c-root",
@@ -210,20 +210,20 @@
         {
           "path": "components/company-ui.js",
           "url": "https://design.doweb.kr/catalog/admin-company/components/company-ui.js",
-          "sha256": "dba943aa60f930f3e383fde7716ef85c9f120822c9d34e868a1e803fd0e764cc",
-          "bytes": 30302
+          "sha256": "486b1a253801cd044825242a6a5a17f50d35f385b826a6b4bc32a3262042ea9c",
+          "bytes": 28643
         },
         {
           "path": "components/company-ui.d.ts",
           "url": "https://design.doweb.kr/catalog/admin-company/components/company-ui.d.ts",
-          "sha256": "2cbea5dc62228a4a079701b8eb5b6e344f2f41ec26eb31f7f4d9640bc59cb808",
-          "bytes": 8104
+          "sha256": "ca071b1e2dc5151e5a69f87d32150a524f64e9fdac8e5b25d7ff60bdd75a243d",
+          "bytes": 8105
         },
         {
           "path": "components/README.md",
           "url": "https://design.doweb.kr/catalog/admin-company/components/README.md",
-          "sha256": "26d9a39f1c7ae3bd70224ade92fd8705fa72d25b4dc69a071bfb8d9613dfcba9",
-          "bytes": 8147
+          "sha256": "f4937c17d55a08b98e83a4adde36b913a01643a8741b022b32d247ebcd2652d4",
+          "bytes": 8708
         },
         {
           "path": "fonts/fonts.css",

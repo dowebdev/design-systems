@@ -52,7 +52,7 @@ codex mcp add woori-design --url https://design.doweb.kr/mcp/
 
 > 우리기획 디자인 시스템으로 이 화면 만들어 줘
 
-스타일 이름은 말하지 않아도 됩니다. AI 가 고를 수 있는 스타일 목록을 보여 주면 그때 고릅니다(이름을 말해도 목록을 보여 주고 확인합니다). 사이트의 [AI로 쓰기](https://design.doweb.kr/ai/) 페이지에 같은 안내와 복사 버튼이 있습니다.
+스타일 이름은 말하지 않아도 됩니다. AI 가 고를 수 있는 스타일 목록을 보여 주면 그때 고릅니다(스타일 이름을 넣어 말하면 고르는 단계 없이 그 스타일로 진행합니다). 사이트의 [AI로 쓰기](https://design.doweb.kr/ai/) 페이지에 같은 안내와 복사 버튼이 있습니다.
 
 **③ AI 가 알아서 하는 일**
 
@@ -227,7 +227,7 @@ manifest 카드의 `group` 은 `src/catalog.config.ts` 의 `GALLERY_GROUPS` 에 
 직원이 Claude Code·Codex 로 작업할 때 디자인 시스템을 원본 그대로 불러 쓰도록 읽기 전용 MCP 를 둡니다.
 
 - 등록(한 번): `claude mcp add --transport http woori-design https://design.doweb.kr/mcp/` · `codex mcp add woori-design --url https://design.doweb.kr/mcp/`
-- 작업할 때: "우리기획 디자인 시스템으로 이 화면 만들어 줘" → AI 가 스타일 목록을 보여 주고 고르게 한 뒤(이름을 말해도 확인) 필요한 것을 묻고, 파일을 받아 체크섬 확인 → 견본 HTML 의 클래스로 화면을 만들거나 기존 화면에 입힘 → 기준 캡처와 비교
+- 작업할 때: "우리기획 디자인 시스템으로 이 화면 만들어 줘" → AI 가 스타일 목록을 보여 주고 고르게 한 뒤(이름을 넣어 말하면 그 스타일로 바로 진행) 필요한 것을 묻고, 파일을 받아 체크섬 확인 → 견본 HTML 의 클래스로 화면을 만들거나 기존 화면에 입힘 → 기준 캡처와 비교
 - 창구: `public/mcp/index.php` (PHP 5.6 호환, 무상태 Streamable HTTP). 도구 `list_design_systems` · `get_design_system` · `get_install` · `get_component` · `get_reference`, 프롬프트 `apply_design`
 - 자료: `public/ds/` (`index.json`, `<slug>/manifest.json`, `components/*.html` 견본 HTML, `reference/*.png` 기준 캡처). MCP 는 이 정적 파일만 읽습니다
 

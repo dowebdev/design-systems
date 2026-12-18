@@ -35,7 +35,14 @@ async function loadPlaywright() {
 }
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
-const slugIdOf = (path) => path.replace(/^preview\//, '').replace(/\.html$/, '').replace(/^components-/, '');
+// 견본 카드 경로 → 요소 id. preview/ 밖 견본(예: ui_kits/adminlte/index.html → adminlte)도 / 없는 id 로 만든다
+const slugIdOf = (path) =>
+  path
+    .replace(/^(preview|ui_kits)\//, '')
+    .replace(/\.html$/, '')
+    .replace(/\/index$/, '')
+    .replace(/^components-/, '')
+    .replaceAll('/', '-');
 
 // public/ 를 정적 서버로 띄운다 (견본 카드가 상대 경로로 CSS·JS 를 불러오므로 file:// 대신)
 function serve(dir) {
@@ -141,7 +148,8 @@ async function buildOne(slug, browser, port) {
     questions: pkg.questions,
     install,
     componentsTable: `${SITE_URL}/catalog/${slug}/components/README.md`,
-    tokensCss: `${SITE_URL}/catalog/${slug}/components/tokens.css`,
+    // 토큰 CSS 위치는 디자인 시스템마다 다르다 (package.tokensCss, 없으면 components/tokens.css)
+    tokensCss: `${SITE_URL}/catalog/${slug}/${pkg.tokensCss ?? 'components/tokens.css'}`,
     tokens: dsManifest.tokens ?? [],
     components,
   };

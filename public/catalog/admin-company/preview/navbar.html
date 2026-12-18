@@ -1,34 +1,15 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Navbar" subtitle="Default light navbar" viewport="700x80" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Navbar</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin: 0; background: #f4f6f9; font-family: var(--font-body); }
-  .navbar { background:#fff; height: 57px; display:flex; align-items:center; padding: 0 16px; gap: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
-  .navbar a { color:#1f2d3d; font-size: 15px; }
-  .nav-left, .nav-right { display:flex; align-items:center; gap:18px; }
-  .nav-right { margin-left:auto; color:#1f2d3d; font-size: 18px; }
-  .badge { font-size: 10px; background:#dc3545; color:#fff; border-radius: 10rem; padding: 1px 5px; vertical-align: super; margin-left: -6px; }
-</style>
-</head>
-<body>
-  <div class="navbar">
-    <div class="nav-left">
-      <i class="fas fa-bars"></i>
-      <a>Home</a>
-      <a>Contact</a>
-    </div>
-    <div class="nav-right">
-      <i class="fas fa-search"></i>
-      <span><i class="fas fa-comments"></i><span class="badge">3</span></span>
-      <span><i class="fas fa-bell"></i><span class="badge" style="background:#ffc107;color:#1f2d3d">15</span></span>
-      <i class="fas fa-expand-arrows-alt"></i>
-      <i class="fas fa-th-large"></i>
-    </div>
-  </div>
-</body>
-</html>
+<!-- @dsCard group="Components" name="Navbar" subtitle="Navbar — 흰 상단바, 알림 배지" viewport="700x80" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Navbar</title><script src="_card.js"></script></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => h(ui.Navbar, {
+  left: [{ key: "menu", icon: "fas fa-bars", ariaLabel: "메뉴 접기" }, { key: "home", label: "홈" }, { key: "contact", label: "문의" }],
+  right: [
+    { key: "search", icon: "fas fa-search", ariaLabel: "검색" },
+    { key: "msg", icon: "fas fa-comments", ariaLabel: "메시지", badge: { text: "3", tone: "danger" } },
+    { key: "noti", icon: "fas fa-bell", ariaLabel: "알림", badge: { text: "15", tone: "warning" } },
+    { key: "full", icon: "fas fa-expand-arrows-alt", ariaLabel: "전체 화면" },
+  ],
+}), { bg: "app", pad: 0 });
+</script></body></html>

@@ -1,33 +1,13 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Brand" name="Iconography" subtitle="Font Awesome 5/6 Free" viewport="700x140" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Iconography</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin: 22px; background: #fff; font-family: var(--font-body); color:#212529; }
-  .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; text-align:center; }
-  .icon { display:flex; flex-direction:column; align-items:center; gap:4px; padding: 8px 0; }
-  .icon i { font-size: 22px; color:#1f2d3d; }
-  .icon span { font-size: 10px; color:#6c757d; font-family: var(--font-mono); }
-  .meta { color:#6c757d; font-size: 12px; margin-bottom: 10px; }
-</style>
-</head>
-<body>
-  <div class="meta">Font Awesome 5/6 Free · Solid (default) + Brands</div>
-  <div class="grid">
-    <div class="icon"><i class="fas fa-tachometer-alt"></i><span>dashboard</span></div>
-    <div class="icon"><i class="fas fa-user"></i><span>user</span></div>
-    <div class="icon"><i class="fas fa-cog"></i><span>cog</span></div>
-    <div class="icon"><i class="fas fa-bell"></i><span>bell</span></div>
-    <div class="icon"><i class="fas fa-envelope"></i><span>envelope</span></div>
-    <div class="icon"><i class="fas fa-search"></i><span>search</span></div>
-    <div class="icon"><i class="fas fa-chart-bar"></i><span>chart</span></div>
-    <div class="icon"><i class="fas fa-edit"></i><span>edit</span></div>
-    <div class="icon"><i class="fas fa-trash"></i><span>trash</span></div>
-    <div class="icon"><i class="fas fa-plus"></i><span>plus</span></div>
-  </div>
-</body>
-</html>
+<!-- @dsCard group="Brand" name="Iconography" subtitle="Font Awesome 5/6 Free — Icon name=\"fas fa-…\"" viewport="700x140" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Iconography</title><script src="_card.js"></script><link rel="stylesheet" href="_tokens.css"></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const icons = [["tachometer-alt", "dashboard"], ["user", "user"], ["cog", "cog"], ["bell", "bell"], ["envelope", "envelope"], ["search", "search"], ["chart-bar", "chart"], ["edit", "edit"], ["trash", "trash"], ["plus", "plus"]];
+  return h(ui.Stack, { gap: 2 },
+    h(ui.Text, { size: "xs", tone: "muted" }, "Font Awesome 5/6 Free · Solid(기본) + Brands · 로컬 파일(fonts/)"),
+    h("div", { className: "t-strip", style: { "--count": icons.length } }, icons.map(([n, label]) =>
+      h("div", { key: n, className: "t-icon" }, h(ui.Icon, { name: "fas fa-" + n }), h("span", null, label)))));
+}, { pad: 3 });
+</script></body></html>

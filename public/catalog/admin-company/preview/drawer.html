@@ -1,92 +1,35 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Drawer — Form" subtitle="720px right drawer, embedded form, 취소→삭제→저장" viewport="860x560" -->
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<title>Drawer - Form</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; height: 560px; overflow: hidden; font-family: var(--font-body); color: var(--text-body); background: var(--app-bg); position: relative; }
-
-  /* faint list behind the drawer, to show context */
-  .bg { padding: 20px 24px; }
-  .bg h4 { margin: 0 0 12px; color: var(--text-heading); }
-  .bg table { width: 100%; border-collapse: collapse; font-size: var(--fs-ui); background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-card); }
-  .bg th { background: var(--table-header-bg); text-align: left; padding: 8px 12px; font-weight: 600; border-bottom: var(--table-header-border); }
-  .bg td { padding: 8px 12px; border-bottom: var(--table-row-border); color: var(--text-muted); }
-
-  .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
-
-  .drawer {
-    position: absolute; top: 0; right: 0; height: 100%; width: 720px; max-width: 100%;
-    background: #fff; display: flex; flex-direction: column;
-    box-shadow: 0 14px 28px rgba(0,0,0,.25), 0 10px 10px rgba(0,0,0,.22);
-  }
-  .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border-color); }
-  .drawer-head h3 { margin: 0; font-size: var(--fs-h3); font-weight: 600; color: var(--text-heading); }
-  .drawer-head button { background: transparent; border: 0; font-size: 18px; color: var(--text-muted); cursor: pointer; }
-  .drawer-body { padding: 20px; overflow-y: auto; flex: 1; }
-  .drawer-foot { padding: 12px 20px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 8px; }
-
-  /* embedded form: label 120px left + 2 columns */
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
-  .field { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 8px; }
-  .field.full { grid-column: span 2; align-items: start; }
-  .field > label { font-size: var(--fs-ui); color: var(--text-body); }
-  .control { width: 100%; padding: 0.375rem 0.75rem; font-size: var(--fs-ui); line-height: 1.5; color: #495057; background: #fff; border: 1px solid var(--input-border); border-radius: var(--radius); font-family: inherit; }
-  .control:focus { outline: none; border-color: var(--input-focus-border); box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25); }
-  textarea.control { resize: none; }
-
-  .btn { padding: 0.375rem 0.75rem; font-size: var(--fs-ui); line-height: 1.5; border-radius: var(--radius); border: 1px solid transparent; cursor: pointer; font-family: inherit; }
-  .btn-default { background: #fff; border-color: var(--input-border); color: var(--text-body); }
-  .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
-  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-</style>
-</head>
-<body>
-  <div class="bg">
-    <h4>설비 목록</h4>
-    <table>
-      <thead><tr><th>코드</th><th>명칭</th><th>분류</th><th>담당자</th><th>상태</th></tr></thead>
-      <tbody>
-        <tr><td>EQ-1042</td><td>공기압축기 #2</td><td>유틸리티</td><td>김민수</td><td>가동</td></tr>
-        <tr><td>EQ-1043</td><td>냉각탑 A</td><td>유틸리티</td><td>이서연</td><td>점검</td></tr>
-        <tr><td>EQ-1044</td><td>이송 컨베이어 3라인</td><td>생산</td><td>박준호</td><td>가동</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="overlay"></div>
-
-  <aside class="drawer">
-    <div class="drawer-head">
-      <h3>설비 수정</h3>
-      <button aria-label="닫기"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="drawer-body">
-      <div class="grid">
-        <div class="field"><label>설비 코드</label><input class="control" value="EQ-1043" readonly></div>
-        <div class="field"><label>명칭</label><input class="control" value="냉각탑 A"></div>
-        <div class="field"><label>분류</label>
-          <select class="control"><option>유틸리티</option><option>생산</option><option>검사</option></select>
-        </div>
-        <div class="field"><label>담당자</label><input class="control" value="이서연"></div>
-        <div class="field"><label>상태</label>
-          <select class="control"><option>점검</option><option>가동</option><option>정지</option></select>
-        </div>
-        <div class="field"><label>설치 위치</label><input class="control" value="3공장 옥상"></div>
-        <div class="field"><label>도입일</label><input class="control" value="2023-04-18"></div>
-        <div class="field"><label>차기 점검</label><input class="control" value="2026-08-01"></div>
-        <div class="field full"><label>비고</label><textarea class="control" rows="3">여름철 냉각 부하 상승 구간 주 1회 점검 권장.</textarea></div>
-      </div>
-    </div>
-    <div class="drawer-foot">
-      <button class="btn btn-default">취소</button>
-      <button class="btn btn-danger">삭제</button>
-      <button class="btn btn-primary">저장</button>
-    </div>
-  </aside>
-</body>
-</html>
+<!-- @dsCard group="Components" name="Drawer — Form" subtitle="Drawer 720px 오른쪽, 이름표 120px 2열 폼, 취소→삭제→저장" viewport="860x560" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Drawer</title><script src="_card.js"></script></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Stack, Text, Table, Drawer, FormGrid, FormField, Input, Select, Textarea, Button } = ui;
+  const f = (label, control, full) => h(FormField, { key: label, label, layout: "inline", full }, control);
+  return h("div", { className: "c-stage c-bg-app" },
+    h(Stack, { gap: 2, pad: 4 },
+      h(Text, { size: "h4" }, "설비 목록"),
+      h(Table, {
+        columns: [{ key: "code", title: "코드" }, { key: "name", title: "명칭" }, { key: "type", title: "분류" }, { key: "owner", title: "담당자" }, { key: "state", title: "상태" }],
+        rows: [
+          { code: "EQ-1042", name: "공기압축기 #2", type: "유틸리티", owner: "김민수", state: "가동" },
+          { code: "EQ-1043", name: "냉각탑 A", type: "유틸리티", owner: "이서연", state: "점검" },
+          { code: "EQ-1044", name: "이송 컨베이어 3라인", type: "생산", owner: "박준호", state: "가동" },
+        ],
+      })),
+    h(Drawer, {
+      open: true, inline: true, title: "설비 수정",
+      footer: [h(Button, { key: "c", variant: "default" }, "취소"), h(Button, { key: "d", variant: "danger" }, "삭제"), h(Button, { key: "s" }, "저장")],
+    },
+      h(FormGrid, { cols: 2 },
+        f("설비 코드", h(Input, { defaultValue: "EQ-1043", readOnly: true })),
+        f("명칭", h(Input, { defaultValue: "냉각탑 A" })),
+        f("분류", h(Select, { options: ["유틸리티", "생산", "검사"] })),
+        f("담당자", h(Input, { defaultValue: "이서연" })),
+        f("상태", h(Select, { options: ["점검", "가동", "정지"] })),
+        f("설치 위치", h(Input, { defaultValue: "3공장 옥상" })),
+        f("도입일", h(Input, { defaultValue: "2023-04-18" })),
+        f("차기 점검", h(Input, { defaultValue: "2026-08-01" })),
+        f("비고", h(Textarea, { rows: 3, defaultValue: "여름철 냉각 부하 상승 구간 주 1회 점검 권장." }), true))));
+}, { pad: 0 });
+</script></body></html>

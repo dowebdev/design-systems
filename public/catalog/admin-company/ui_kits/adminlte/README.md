@@ -1,17 +1,19 @@
-# AdminLTE UI Kit
+# 관리자 대시보드 예제 (Company)
 
-A pixel-faithful recreation of the **AdminLTE v3 Dashboard v1** layout — sidebar, navbar, KPI tiles, cards, footer.
+`components/` 의 요소만으로 조립한 관리자 화면 예제다. 이 화면에는 스타일이 한 줄도 없다 — 모양은 `components/ui.css`, 요소는 `components/company-ui.js` 에서 온다.
 
-## Run
+## 보기
 
-Open `index.html` directly. It loads React + Babel from CDN and stitches the components together.
+`index.html` 을 브라우저로 바로 연다. React 18 UMD 는 unpkg 에서 받고, 글꼴·아이콘·요소는 이 저장소 파일을 쓴다.
 
-## Files
-- `index.html` — entry point; mounts the dashboard
-- `Sidebar.jsx` — dark sidebar with brand, user panel, search, multi-level nav
-- `Navbar.jsx` — top navbar with quick actions
-- `Footer.jsx` — bottom footer bar
-- `SmallBox.jsx` — KPI tile with icon and "More info" footer link
-- `Card.jsx` — card-header / body / footer with optional accent variant
-- `InfoBox.jsx` — icon + label + number widget
-- `Button.jsx` — full Bootstrap 4 + AdminLTE button system
+## 쓰인 요소
+
+- `AdminLayout` — 틀 (사이드바 + 상단바 + 본문 머리 + 본문 + 하단)
+- `Sidebar` — 메뉴 두 묶음, 배지, 하위 메뉴, 고른 메뉴(`activeKey`)
+- `Navbar` · `ContentHeader` · `Footer`
+- `SmallBox` ×4 — KPI 타일
+- `Card` + `Toolbar` + `Table` + `Tag` + `Pagination` — 최근 주문 목록
+- `Card` + `Table` + `Checkbox` — 할 일
+- `InfoBox` ×3, `Card` + `Progress` — 오른쪽 현황
+
+요소·속성은 `../../components/README.md` 의 표를 본다.

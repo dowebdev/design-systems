@@ -11,6 +11,7 @@ user-invocable: true
 1. **`CHECKLIST.md`** — 적용 검증 체크리스트. 전역 토큰, 타이포그래피, 레이아웃, 컴포넌트(버튼/태그/테이블/페이지네이션/카드/모달/폼), 페이지별 확인 항목이 정리되어 있습니다. **적용 전 전체를 읽고, 적용 후 항목별로 검증**하세요.
 2. **`README.md`** — 브랜드 보이스, 비주얼 파운데이션, 아이콘 규칙
 3. **`colors_and_type.css`** — 디자인 토큰 (CSS 변수). 색상, 타이포, 간격, 그림자, 레이아웃 수치
+4. **`components/README.md`** — 요소·속성 사용표. 화면은 이 요소와 속성으로만 만들고, 모양을 새로 적지 않는다
 
 ## 적용 워크플로우
 
@@ -37,14 +38,19 @@ user-invocable: true
 
 - `CHECKLIST.md` — 적용 검증 체크리스트 (필수 선독)
 - `README.md` — 브랜드 보이스, 비주얼 파운데이션, 아이콘
-- `colors_and_type.css` — 디자인 토큰 (CSS 변수)
+- `styles.css` — 진입점 하나 (글꼴 + 토큰 + 요소 모양)
+- `colors_and_type.css` — 디자인 토큰 (CSS 변수). 값의 유일한 출처
+- `components/ui.css` — 요소 모양 전부 (클래스 `c-…`)
+- `components/company-ui.js` · `company-ui.d.ts` — React 요소 원본 (빌드 없음, `window.CompanyUI`)
+- `components/README.md` — **요소·속성 사용표** (화면을 만들 때 이 표의 요소·속성만 쓴다)
 - `fonts/fonts.css` — Pretendard 웹폰트 + Font Awesome
 - `assets/` — 로고, 아바타 이미지
-- `preview/` — 토큰/컴포넌트별 HTML 카드 데모
-- `ui_kits/adminlte/` — JSX 컴포넌트 + Dashboard v1 재현
+- `preview/` — 요소별 견본 카드 (모두 `components/` 요소로 그림)
+- `ui_kits/adminlte/index.html` — 요소만으로 조립한 대시보드 예제
+- `tools/build-meta.mjs` — `_ds_manifest.json`·`_adherence.oxlintrc.json` 재생성
 
 ## 모드별 동작
 
-- **프로토타입/목업**: assets를 복사하고 static HTML로 제작
-- **프로덕션 코드**: 토큰을 프레임워크에 매핑하고 `CHECKLIST.md`로 검증
+- **프로토타입/목업**: `styles.css` + React 18 UMD + `components/company-ui.js` 를 불러와 `window.CompanyUI` 요소로 그린다 (예: `ui_kits/adminlte/index.html`). 새 CSS·색·px 를 쓰지 않는다
+- **프로덕션 코드**: React 앱이면 `components/` 요소를 그대로 쓰고, Ant Design 앱이면 `components/README.md` 의 대응표대로 토큰을 매핑한 뒤 `CHECKLIST.md`로 검증
 - **스킬만 호출 시**: 사용자에게 무엇을 만들지 질문하고, 전문 디자이너로서 HTML 또는 프로덕션 코드 출력

@@ -1,24 +1,14 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Alerts" subtitle="Success / info / warning / danger" viewport="700x220" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Alerts</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin: 18px; background: #fff; font-family: var(--font-body); }
-  .alert { position: relative; padding: 0.75rem 1.25rem; margin-bottom: 8px; border: 1px solid transparent; border-radius: 0.25rem; font-size: 14px; }
-  .alert-success { color:#155724; background:#d4edda; border-color:#c3e6cb; }
-  .alert-info { color:#0c5460; background:#d1ecf1; border-color:#bee5eb; }
-  .alert-warning { color:#856404; background:#fff3cd; border-color:#ffeeba; }
-  .alert-danger { color:#721c24; background:#f8d7da; border-color:#f5c6cb; }
-</style>
-</head>
-<body>
-  <div class="alert alert-success"><strong>Success!</strong> The change was saved.</div>
-  <div class="alert alert-info"><strong>Heads up.</strong> Some new info is available.</div>
-  <div class="alert alert-warning"><strong>Warning!</strong> This needs your attention.</div>
-  <div class="alert alert-danger"><strong>Error.</strong> Something went wrong — try again.</div>
-</body>
-</html>
+<!-- @dsCard group="Components" name="Alerts" subtitle="Alert success·info·warning·danger" viewport="700x240" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Alerts</title><script src="_card.js"></script></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Stack, Alert } = ui;
+  return h(Stack, { gap: 2 },
+    h(Alert, { tone: "success", title: "저장했습니다." }, "변경 내용이 반영되었습니다."),
+    h(Alert, { tone: "info", title: "안내." }, "새 정보가 있습니다."),
+    h(Alert, { tone: "warning", title: "확인 필요." }, "이 항목을 검토해 주세요."),
+    h(Alert, { tone: "danger", title: "오류." }, "문제가 생겼습니다. 다시 시도해 주세요."));
+}, { pad: 3 });
+</script></body></html>

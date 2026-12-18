@@ -1,25 +1,16 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Type" name="Body Type" subtitle="Body, muted, and mono" viewport="700x230" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Body Type</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin: 20px; background: #fff; font-family: var(--font-body); color: #212529; font-size: 16px; line-height: 1.5; }
-  .label { color:#6c757d; font-size:11px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
-  p { margin: 0 0 14px; max-width: 640px; }
-  .muted { color: #6c757d; }
-  code { background:#f8f9fa; padding: 1px 5px; border-radius: 3px; }
-</style>
-</head>
-<body>
-  <div class="label">body — 16 / 1.5 / Pretendard 400</div>
-  <p>관리자 디자인 시스템은 명확하고 간결한 톤을 유지합니다. The quick brown fox jumps over the lazy dog. <strong>강조</strong>는 굵은 글씨로, <a href="#">링크</a>는 기본 블루로 표기합니다.</p>
-  <div class="label">small — 14 / muted</div>
-  <p class="muted" style="font-size:14px">보조 설명이나 표 캡션은 <code>.text-muted</code>를 사용해 14px로 표시합니다.</p>
-  <div class="label">mono — Consolas 14</div>
-  <p style="font-family: var(--font-mono); font-size: 14px;">const role = "admin"; // monospace for code</p>
-</body>
-</html>
+<!-- @dsCard group="Type" name="Body Type" subtitle="본문 16 · 흐린 글자 14 · 고정폭" viewport="700x230" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Body Type</title><script src="_card.js"></script><link rel="stylesheet" href="_tokens.css"></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Stack, Text } = ui;
+  return h(Stack, { gap: 3 },
+    labeled(h, ui, "body — 16 / 1.5 / Pretendard 400",
+      h(Text, { as: "p", size: "base" }, "관리자 디자인 시스템은 명확하고 간결한 톤을 유지합니다. The quick brown fox jumps over the lazy dog. ", h("strong", null, "강조"), "는 굵은 글씨로, ", h("a", { href: "#" }, "링크"), "는 기본 파란색으로 표기합니다.")),
+    labeled(h, ui, "small — 14 / muted",
+      h(Text, { as: "p", size: "ui", tone: "muted" }, "보조 설명이나 표 캡션은 ", h("code", { className: "t-code" }, "Text tone=\"muted\""), " 로 14px 에 표시합니다.")),
+    labeled(h, ui, "mono — Consolas 14",
+      h(Text, { as: "p", size: "ui", mono: true }, "const role = \"admin\"; // 코드는 고정폭")));
+});
+</script></body></html>

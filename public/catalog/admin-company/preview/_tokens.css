@@ -1,0 +1,22 @@
+/* 토큰 견본 전용 (Colors·Type·Spacing·Brand 카드). 요소 모양이 아니라 토큰 값을 보여 주는 칸만 있다.
+   요소 모양은 ../components/ui.css 에만 둔다. 칸의 색·크기 값은 카드에서 CSS 변수(--swatch 등)로 넘긴다. */
+.t-swatch { display: flex; flex-direction: column; justify-content: space-between; gap: var(--sp-1); min-height: 64px; padding: 10px; border-radius: var(--radius); background: var(--swatch); color: var(--white); }
+.t-swatch--ink { color: var(--text-body); }
+.t-swatch--flat { border-radius: 0; }
+.t-swatch--raised { box-shadow: var(--shadow-sm); }
+.t-swatch__name { font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+.t-swatch__value { font-family: var(--font-mono); font-size: 10px; opacity: 0.85; }
+.t-strip { display: grid; grid-template-columns: repeat(var(--count), 1fr); overflow: hidden; border-radius: var(--radius); }
+.t-meta { flex: 0 0 var(--meta-width, 110px); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); }
+.t-line { display: flex; align-items: baseline; gap: var(--sp-3); padding: 6px 0; border-bottom: 1px solid var(--gray-200); }
+.t-line:last-child { border-bottom: 0; }
+.t-bar { height: 14px; width: var(--size); background: var(--primary); border-radius: 2px; }
+.t-tile { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--sp-1); min-height: 70px; padding: 18px; background: var(--white); border-radius: var(--tile-radius, 0); box-shadow: var(--tile-shadow, none); border: var(--tile-border, 0); }
+.t-icon { display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); padding: var(--sp-2) 0; }
+.t-icon i { font-size: 22px; color: var(--text-heading); }
+.t-icon span { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+.t-sample { color: var(--text-heading); }
+.t-brand { display: flex; align-items: center; gap: 14px; padding: var(--sp-4); background: var(--sidebar-bg); }
+.t-brand img { width: 33px; height: 33px; border-radius: var(--radius-circle); opacity: 0.8; box-shadow: var(--shadow-lg); }
+.t-brand span { font-size: var(--sidebar-brand-size); font-weight: var(--fw-light); color: var(--sidebar-brand-text); }
+.t-code { padding: 1px 5px; background: var(--gray-100); border-radius: var(--radius-sm); }

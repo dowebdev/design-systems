@@ -1,31 +1,14 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Small Box (KPI)" subtitle="Dashboard KPI tiles" viewport="700x170" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Small Box</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin: 20px; background: #f4f6f9; font-family: var(--font-body); }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .small-box { border-radius: 0.25rem; color:#fff; position: relative; overflow: hidden; }
-  .small-box .inner { padding: 10px 14px; }
-  .small-box h3 { font-size: 2.2rem; font-weight: 700; margin: 0; line-height: 1; }
-  .small-box p { margin: 0; font-size: 14px; }
-  .small-box-footer { display:block; padding: 6px 0; text-align:center; background: rgba(0,0,0,0.1); color: rgba(255,255,255,0.9); font-size: 13px; text-decoration:none; }
-  .bg-info { background:#17a2b8; }
-  .bg-success { background:#28a745; }
-  .bg-warning { background:#ffc107; color:#1f2d3d; }
-  .bg-danger { background:#dc3545; }
-</style>
-</head>
-<body>
-  <div class="grid">
-    <div class="small-box bg-info"><div class="inner"><h3>150</h3><p>New Orders</p></div><a class="small-box-footer">More info →</a></div>
-    <div class="small-box bg-success"><div class="inner"><h3>53<sup style="font-size:18px">%</sup></h3><p>Bounce Rate</p></div><a class="small-box-footer">More info →</a></div>
-    <div class="small-box bg-warning"><div class="inner"><h3>44</h3><p>User Registrations</p></div><a class="small-box-footer" style="background:rgba(0,0,0,0.08)">More info →</a></div>
-    <div class="small-box bg-danger"><div class="inner"><h3>65</h3><p>Unique Visitors</p></div><a class="small-box-footer">More info →</a></div>
-  </div>
-</body>
-</html>
+<!-- @dsCard group="Components" name="Small Box (KPI)" subtitle="SmallBox — 대시보드 KPI 타일" viewport="700x170" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Small Box</title><script src="_card.js"></script></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Grid, SmallBox } = ui;
+  return h(Grid, { cols: 4, gap: 3 },
+    h(SmallBox, { tone: "info", value: "150", label: "신규 주문", icon: "fas fa-shopping-cart", more: "자세히" }),
+    h(SmallBox, { tone: "success", value: "53", suffix: "%", label: "이탈률", icon: "fas fa-chart-bar", more: "자세히" }),
+    h(SmallBox, { tone: "warning", value: "44", label: "가입자", icon: "fas fa-user-plus", more: "자세히" }),
+    h(SmallBox, { tone: "danger", value: "65", label: "방문자", icon: "fas fa-chart-pie", more: "자세히" }));
+}, { bg: "app" });
+</script></body></html>

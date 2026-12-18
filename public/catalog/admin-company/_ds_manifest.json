@@ -1,1 +1,263 @@
-{"namespace":"Company_019ddd","components":[{"name":"Button","sourcePath":"ui_kits/adminlte/Button.jsx"},{"name":"Card","sourcePath":"ui_kits/adminlte/Card.jsx"},{"name":"Drawer","sourcePath":"ui_kits/adminlte/Drawer.jsx"},{"name":"Footer","sourcePath":"ui_kits/adminlte/Footer.jsx"},{"name":"Navbar","sourcePath":"ui_kits/adminlte/Navbar.jsx"},{"name":"Sidebar","sourcePath":"ui_kits/adminlte/Sidebar.jsx"},{"name":"SmallBox","sourcePath":"ui_kits/adminlte/SmallBox.jsx"}],"startingPoints":[],"cards":[{"path":"preview/iconography.html","group":"Brand","viewport":"700x140","subtitle":"Font Awesome 5/6 Free","name":"Iconography"},{"path":"preview/logo.html","group":"Brand","viewport":"700x110","subtitle":"AdminLTE 3 wordmark","name":"Logo"},{"path":"preview/colors-extended.html","group":"Colors","viewport":"700x200","subtitle":"Full AdminLTE color set","name":"Extended Palette"},{"path":"preview/colors-grays.html","group":"Colors","viewport":"700x130","subtitle":"100→900 + black/white","name":"Gray Scale"},{"path":"preview/colors-semantic.html","group":"Colors","viewport":"700x200","subtitle":"Bootstrap 4 semantic palette","name":"Semantic Colors"},{"path":"preview/colors-sidebar.html","group":"Colors","viewport":"700x130","subtitle":"Dark sidebar token roles","name":"Sidebar Theme"},{"path":"preview/alerts.html","group":"Components","viewport":"700x220","subtitle":"Success / info / warning / danger","name":"Alerts"},{"path":"preview/badges.html","group":"Components","viewport":"700x280","subtitle":"Solid, pill, and soft variants","name":"Badges"},{"path":"preview/breadcrumb.html","group":"Components","viewport":"700x120","subtitle":"Path trail — uses --breadcrumb tokens","name":"Breadcrumb"},{"path":"preview/buttons-outline.html","group":"Components","viewport":"700x110","subtitle":"Outline variant set","name":"Buttons — Outline"},{"path":"preview/buttons-solid.html","group":"Components","viewport":"700x160","subtitle":"Solid variants + sizes","name":"Buttons — Solid"},{"path":"preview/card.html","group":"Components","viewport":"700x200","subtitle":"card-header / body / footer with primary accent","name":"Card"},{"path":"preview/drawer.html","group":"Components","viewport":"860x560","subtitle":"720px right drawer, embedded form, 취소→삭제→저장","name":"Drawer — Form"},{"path":"preview/dropdown.html","group":"Components","viewport":"700x280","subtitle":"Open menu — items, active, divider (--dropdown tokens)","name":"Dropdown"},{"path":"preview/empty-state.html","group":"Components","viewport":"700x260","subtitle":"No-data placeholder — uses --empty tokens","name":"Empty State"},{"path":"preview/forms.html","group":"Components","viewport":"700x200","subtitle":"Inputs, selects, checks, radios","name":"Form Controls"},{"path":"preview/info-box.html","group":"Components","viewport":"700x220","subtitle":"Icon + label + number widget","name":"Info Box"},{"path":"preview/inspection-buttons.html","group":"Components","viewport":"700x160","subtitle":"Pass / Fail / Pending — outline, fills on hover","name":"Buttons — Inspection Status"},{"path":"preview/modal.html","group":"Components","viewport":"700x420","subtitle":"Centered form modal, 취소 → 삭제 → 저장","name":"Modal"},{"path":"preview/navbar.html","group":"Components","viewport":"700x80","subtitle":"Default light navbar","name":"Navbar"},{"path":"preview/pagination.html","group":"Components","viewport":"700x110","subtitle":"Centered, active #007bff","name":"Pagination"},{"path":"preview/progress.html","group":"Components","viewport":"700x200","subtitle":"Default + small heights","name":"Progress Bars"},{"path":"preview/sidebar.html","group":"Components","viewport":"700x380","subtitle":"Dark multi-level sidebar","name":"Sidebar"},{"path":"preview/skeleton.html","group":"Components","viewport":"700x260","subtitle":"Loading placeholders — shimmer over --skeleton tokens","name":"Skeleton"},{"path":"preview/small-box.html","group":"Components","viewport":"700x170","subtitle":"Dashboard KPI tiles","name":"Small Box (KPI)"},{"path":"preview/table.html","group":"Components","viewport":"700x300","subtitle":"Header, stripes, hover, borders","name":"Table"},{"path":"preview/tags.html","group":"Components","viewport":"700x230","subtitle":"Solid (default = gray) + soft variants","name":"Tags"},{"path":"preview/toggle.html","group":"Components","viewport":"700x160","subtitle":"Off, on, disabled — uses --toggle tokens","name":"Toggle / Switch"},{"path":"preview/toolbar.html","group":"Components","viewport":"700x180","subtitle":"List-page toolbar: title + count + search + actions","name":"Search Toolbar"},{"path":"preview/tooltip.html","group":"Components","viewport":"700x200","subtitle":"Dark tooltip with arrow — uses --tooltip tokens","name":"Tooltip"},{"path":"preview/view-mode.html","group":"Components","viewport":"960x480","subtitle":"읽기 전용 Descriptions → 편집 Form 전환","name":"Detail ↔ Edit (View-mode-first)"},{"path":"preview/radii-shadows.html","group":"Spacing","viewport":"700x280","subtitle":"Border radii + elevation","name":"Radii & Shadows"},{"path":"preview/spacing.html","group":"Spacing","viewport":"700x220","subtitle":"Bootstrap 4 spacers (sp-0..5)","name":"Spacing Scale"},{"path":"preview/type-body.html","group":"Type","viewport":"700x230","subtitle":"Body, muted, and mono","name":"Body Type"},{"path":"preview/type-headings.html","group":"Type","viewport":"700x280","subtitle":"h1–h6 · Pretendard SemiBold · compact admin scale","name":"Headings"},{"path":"preview/type-weights.html","group":"Type","viewport":"700x360","subtitle":"All 9 Pretendard weights","name":"Pretendard Weights"},{"path":"ui_kits/adminlte/index.html","group":"UI Kit — Adminlte","viewport":"1600x900","subtitle":"Full UI kit — sidebar + navbar + KPI tiles + cards","name":"AdminLTE Dashboard v1"}],"templates":[],"hasThumbnailHtml":false,"globalCssPaths":["fonts/fontawesome.css","fonts/fonts.css","colors_and_type.css","styles.css"],"tokens":[{"name":"--primary","value":"#007bff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--secondary","value":"#6c757d","kind":"color","definedIn":"colors_and_type.css"},{"name":"--success","value":"#28a745","kind":"color","definedIn":"colors_and_type.css"},{"name":"--info","value":"#17a2b8","kind":"color","definedIn":"colors_and_type.css"},{"name":"--warning","value":"#ffc107","kind":"color","definedIn":"colors_and_type.css"},{"name":"--danger","value":"#dc3545","kind":"color","definedIn":"colors_and_type.css"},{"name":"--light","value":"#f8f9fa","kind":"color","definedIn":"colors_and_type.css"},{"name":"--dark","value":"#343a40","kind":"color","definedIn":"colors_and_type.css"},{"name":"--primary-hover","value":"#0069d9","kind":"color","definedIn":"colors_and_type.css"},{"name":"--primary-active","value":"#0062cc","kind":"color","definedIn":"colors_and_type.css"},{"name":"--success-hover","value":"#218838","kind":"color","definedIn":"colors_and_type.css"},{"name":"--danger-hover","value":"#c82333","kind":"color","definedIn":"colors_and_type.css"},{"name":"--info-hover","value":"#138496","kind":"color","definedIn":"colors_and_type.css"},{"name":"--warning-hover","value":"#e0a800","kind":"color","definedIn":"colors_and_type.css"},{"name":"--blue","value":"#007bff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--indigo","value":"#6610f2","kind":"color","definedIn":"colors_and_type.css"},{"name":"--purple","value":"#6f42c1","kind":"color","definedIn":"colors_and_type.css"},{"name":"--pink","value":"#e83e8c","kind":"color","definedIn":"colors_and_type.css"},{"name":"--red","value":"#dc3545","kind":"color","definedIn":"colors_and_type.css"},{"name":"--orange","value":"#fd7e14","kind":"color","definedIn":"colors_and_type.css"},{"name":"--yellow","value":"#ffc107","kind":"color","definedIn":"colors_and_type.css"},{"name":"--green","value":"#28a745","kind":"color","definedIn":"colors_and_type.css"},{"name":"--teal","value":"#20c997","kind":"color","definedIn":"colors_and_type.css"},{"name":"--cyan","value":"#17a2b8","kind":"color","definedIn":"colors_and_type.css"},{"name":"--lightblue","value":"#3c8dbc","kind":"color","definedIn":"colors_and_type.css"},{"name":"--navy","value":"#001f3f","kind":"color","definedIn":"colors_and_type.css"},{"name":"--olive","value":"#3d9970","kind":"color","definedIn":"colors_and_type.css"},{"name":"--lime","value":"#01ff70","kind":"color","definedIn":"colors_and_type.css"},{"name":"--fuchsia","value":"#f012be","kind":"color","definedIn":"colors_and_type.css"},{"name":"--maroon","value":"#d81b60","kind":"color","definedIn":"colors_and_type.css"},{"name":"--white","value":"#ffffff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--gray-100","value":"#f8f9fa","kind":"color","definedIn":"colors_and_type.css"},{"name":"--gray-200","value":"#e9ecef","kind":"color","definedIn":"colors_and_type.css"},{"name":"--gray-300","value":"#dee2e6","kind":"color","definedIn":"colors_and_type.css"},{"name":"--gray-400","value":"#ced4da","kind":"color","definedIn":"colors_and_type.css"},{"name":"--gray-500","value":"#adb5bd","kind":"color","definedIn":"colors_and_type.css"},{"name":"--gray-600","value":"#6c757d","kind":"color","definedIn":"colors_and_type.css"},{"name":"--gray-700","value":"#495057","kind":"color","definedIn":"colors_and_type.css"},{"name":"--gray-800","value":"#343a40","kind":"color","definedIn":"colors_and_type.css"},{"name":"--gray-900","value":"#212529","kind":"color","definedIn":"colors_and_type.css"},{"name":"--black","value":"#000000","kind":"color","definedIn":"colors_and_type.css"},{"name":"--sidebar-bg","value":"#343a40","kind":"color","definedIn":"colors_and_type.css"},{"name":"--sidebar-hover-bg","value":"#494e53","kind":"color","definedIn":"colors_and_type.css"},{"name":"--sidebar-text","value":"#c2c7d0","kind":"font","definedIn":"colors_and_type.css"},{"name":"--sidebar-text-muted","value":"#d0d4db","kind":"font","definedIn":"colors_and_type.css"},{"name":"--sidebar-active-bg","value":"rgba(255, 255, 255, 0.9)","kind":"color","definedIn":"colors_and_type.css"},{"name":"--sidebar-active-text","value":"#343a40","kind":"font","definedIn":"colors_and_type.css"},{"name":"--sidebar-divider","value":"#4b545c","kind":"color","definedIn":"colors_and_type.css"},{"name":"--sidebar-search-bg","value":"#3f474e","kind":"color","definedIn":"colors_and_type.css"},{"name":"--sidebar-search-border","value":"#56606a","kind":"color","definedIn":"colors_and_type.css"},{"name":"--sidebar-item-radius","value":"0.25rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--sidebar-item-margin","value":"2px 8px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--sidebar-scrollbar-width","value":"6px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--sidebar-scrollbar-thumb","value":"#4b545c","kind":"color","definedIn":"colors_and_type.css"},{"name":"--app-bg","value":"#f4f6f9","kind":"color","definedIn":"colors_and_type.css"},{"name":"--content-bg","value":"#ffffff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--navbar-bg","value":"#ffffff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--navbar-border","value":"#dee2e6","kind":"color","definedIn":"colors_and_type.css"},{"name":"--footer-bg","value":"#ffffff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--footer-border","value":"#dee2e6","kind":"color","definedIn":"colors_and_type.css"},{"name":"--text-body","value":"#212529","kind":"font","definedIn":"colors_and_type.css"},{"name":"--text-muted","value":"#6c757d","kind":"font","definedIn":"colors_and_type.css"},{"name":"--text-heading","value":"#1f2d3d","kind":"font","definedIn":"colors_and_type.css"},{"name":"--text-link","value":"#007bff","kind":"font","definedIn":"colors_and_type.css"},{"name":"--text-link-hover","value":"#0056b3","kind":"font","definedIn":"colors_and_type.css"},{"name":"--border-color","value":"#dee2e6","kind":"color","definedIn":"colors_and_type.css"},{"name":"--border-color-light","value":"#e9ecef","kind":"color","definedIn":"colors_and_type.css"},{"name":"--input-border","value":"#ced4da","kind":"color","definedIn":"colors_and_type.css"},{"name":"--input-focus-border","value":"#80bdff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--font-body","value":"\"Pretendard\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","kind":"font","definedIn":"colors_and_type.css"},{"name":"--font-mono","value":"\"Consolas\", \"Liberation Mono\", Menlo, monospace","kind":"font","definedIn":"colors_and_type.css"},{"name":"--font-icon","value":"\"Font Awesome 6 Free\", \"Font Awesome 5 Free\"","kind":"font","definedIn":"colors_and_type.css"},{"name":"--fs-base","value":"16px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--fs-ui","value":"14px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--fs-h1","value":"1.5rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--fs-h2","value":"1.25rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--fs-h3","value":"1.125rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--fs-h4","value":"1rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--fs-h5","value":"0.875rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--fs-h6","value":"0.8125rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--fs-sm","value":"0.875rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--fs-xs","value":"0.75rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--fs-lg","value":"1.25rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--fw-light","value":"300","kind":"font","definedIn":"colors_and_type.css","annotation":"font"},{"name":"--fw-regular","value":"400","kind":"font","definedIn":"colors_and_type.css","annotation":"font"},{"name":"--fw-semibold","value":"600","kind":"font","definedIn":"colors_and_type.css","annotation":"font"},{"name":"--fw-bold","value":"700","kind":"font","definedIn":"colors_and_type.css","annotation":"font"},{"name":"--lh-base","value":"1.5","kind":"other","definedIn":"colors_and_type.css","annotation":"other"},{"name":"--lh-tight","value":"1.2","kind":"other","definedIn":"colors_and_type.css","annotation":"other"},{"name":"--lh-heading","value":"1.2","kind":"other","definedIn":"colors_and_type.css","annotation":"other"},{"name":"--sp-0","value":"0","kind":"spacing","definedIn":"colors_and_type.css","annotation":"spacing"},{"name":"--sp-1","value":"0.25rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--sp-2","value":"0.5rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--sp-3","value":"1rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--sp-4","value":"1.5rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--sp-5","value":"3rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--radius-sm","value":"0.2rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--radius","value":"0.25rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--radius-lg","value":"0.3rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--radius-pill","value":"50rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--radius-circle","value":"50%","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--shadow-sm","value":"0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24)","kind":"shadow","definedIn":"colors_and_type.css"},{"name":"--shadow","value":"0 0 1px rgba(0, 0, 0, 0.125), 0 1px 3px rgba(0, 0, 0, 0.2)","kind":"shadow","definedIn":"colors_and_type.css"},{"name":"--shadow-md","value":"0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23)","kind":"shadow","definedIn":"colors_and_type.css"},{"name":"--shadow-lg","value":"0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23)","kind":"shadow","definedIn":"colors_and_type.css"},{"name":"--shadow-xl","value":"0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22)","kind":"shadow","definedIn":"colors_and_type.css"},{"name":"--shadow-card","value":"0 0 1px rgba(0, 0, 0, 0.125), 0 1px 3px rgba(0, 0, 0, 0.2)","kind":"shadow","definedIn":"colors_and_type.css"},{"name":"--shadow-navbar","value":"0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)","kind":"shadow","definedIn":"colors_and_type.css"},{"name":"--sidebar-width","value":"250px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--sidebar-collapsed-width","value":"4.6rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--navbar-height","value":"57px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--footer-height","value":"50px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--drawer-width","value":"720px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--table-cell-padding","value":"8px 12px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--table-header-bg","value":"#f8f9fa","kind":"color","definedIn":"colors_and_type.css"},{"name":"--table-header-weight","value":"600","kind":"font","definedIn":"colors_and_type.css","annotation":"font"},{"name":"--table-header-border","value":"2px solid #dee2e6","kind":"other","definedIn":"colors_and_type.css","annotation":"other"},{"name":"--table-row-border","value":"1px solid #dee2e6","kind":"other","definedIn":"colors_and_type.css","annotation":"other"},{"name":"--table-stripe-bg","value":"#fafafa","kind":"color","definedIn":"colors_and_type.css"},{"name":"--table-hover-bg","value":"#f8f9fa","kind":"color","definedIn":"colors_and_type.css"},{"name":"--tag-font-size","value":"12px","kind":"font","definedIn":"colors_and_type.css"},{"name":"--tag-font-weight","value":"700","kind":"font","definedIn":"colors_and_type.css","annotation":"font"},{"name":"--tag-padding","value":"3px 8px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--tag-radius","value":"0.25rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--tag-default-bg","value":"#6c757d","kind":"color","definedIn":"colors_and_type.css"},{"name":"--tag-default-text","value":"#ffffff","kind":"font","definedIn":"colors_and_type.css"},{"name":"--tag-soft-font-weight","value":"500","kind":"font","definedIn":"colors_and_type.css","annotation":"font"},{"name":"--tag-soft-primary-bg","value":"#e7f1ff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--tag-soft-primary-text","value":"#004085","kind":"font","definedIn":"colors_and_type.css"},{"name":"--tag-soft-secondary-bg","value":"#e9ecef","kind":"color","definedIn":"colors_and_type.css"},{"name":"--tag-soft-secondary-text","value":"#383d41","kind":"font","definedIn":"colors_and_type.css"},{"name":"--tag-soft-success-bg","value":"#e8f5e9","kind":"color","definedIn":"colors_and_type.css"},{"name":"--tag-soft-success-text","value":"#155724","kind":"font","definedIn":"colors_and_type.css"},{"name":"--tag-soft-info-bg","value":"#e0f7fa","kind":"color","definedIn":"colors_and_type.css"},{"name":"--tag-soft-info-text","value":"#0c5460","kind":"font","definedIn":"colors_and_type.css"},{"name":"--tag-soft-warning-bg","value":"#fff8e1","kind":"color","definedIn":"colors_and_type.css"},{"name":"--tag-soft-warning-text","value":"#856404","kind":"font","definedIn":"colors_and_type.css"},{"name":"--tag-soft-danger-bg","value":"#fde8e8","kind":"color","definedIn":"colors_and_type.css"},{"name":"--tag-soft-danger-text","value":"#721c24","kind":"font","definedIn":"colors_and_type.css"},{"name":"--tag-soft-dark-bg","value":"#d6d8db","kind":"color","definedIn":"colors_and_type.css"},{"name":"--tag-soft-dark-text","value":"#1b1e21","kind":"font","definedIn":"colors_and_type.css"},{"name":"--form-item-margin-bottom","value":"12px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--form-label-padding-bottom","value":"2px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--form-max-width","value":"560px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--toggle-width","value":"36px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--toggle-height","value":"20px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--toggle-radius","value":"10px","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--toggle-thumb-size","value":"16px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--toggle-thumb-offset","value":"2px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--toggle-bg","value":"#ced4da","kind":"color","definedIn":"colors_and_type.css"},{"name":"--toggle-bg-checked","value":"#007bff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--toggle-bg-disabled","value":"#e9ecef","kind":"color","definedIn":"colors_and_type.css"},{"name":"--toggle-thumb-bg","value":"#ffffff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--toggle-thumb-shadow","value":"0 1px 3px rgba(0, 0, 0, 0.2)","kind":"shadow","definedIn":"colors_and_type.css"},{"name":"--toggle-transition","value":"0.2s ease","kind":"other","definedIn":"colors_and_type.css","annotation":"other"},{"name":"--modal-width","value":"480px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--modal-radius","value":"0.25rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--modal-header-padding","value":"16px 20px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--modal-body-padding","value":"4px 20px 20px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--modal-footer-padding","value":"12px 20px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--modal-title-size","value":"1.125rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--modal-title-weight","value":"600","kind":"font","definedIn":"colors_and_type.css","annotation":"font"},{"name":"--pagination-border","value":"1px solid #dee2e6","kind":"other","definedIn":"colors_and_type.css","annotation":"other"},{"name":"--pagination-radius","value":"0.25rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--pagination-active-bg","value":"#007bff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--pagination-active-text","value":"#ffffff","kind":"font","definedIn":"colors_and_type.css"},{"name":"--pagination-hover-bg","value":"#e9ecef","kind":"color","definedIn":"colors_and_type.css"},{"name":"--btn-padding","value":"0.375rem 0.75rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--btn-padding-sm","value":"0.25rem 0.5rem","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--btn-font-size","value":"var(--fs-ui)","kind":"font","definedIn":"colors_and_type.css"},{"name":"--btn-font-size-sm","value":"0.875rem","kind":"font","definedIn":"colors_and_type.css"},{"name":"--btn-radius","value":"0.25rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--btn-radius-sm","value":"0.2rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--btn-font-weight","value":"400","kind":"font","definedIn":"colors_and_type.css","annotation":"font"},{"name":"--insp-pass","value":"#52c41a","kind":"color","definedIn":"colors_and_type.css"},{"name":"--insp-fail","value":"#ff4d4f","kind":"color","definedIn":"colors_and_type.css"},{"name":"--insp-pending","value":"#8c8c8c","kind":"color","definedIn":"colors_and_type.css"},{"name":"--tooltip-bg","value":"#212529","kind":"color","definedIn":"colors_and_type.css"},{"name":"--tooltip-text","value":"#ffffff","kind":"font","definedIn":"colors_and_type.css"},{"name":"--tooltip-font-size","value":"12px","kind":"font","definedIn":"colors_and_type.css"},{"name":"--tooltip-padding","value":"4px 8px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--tooltip-radius","value":"0.25rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--skeleton-bg","value":"#e9ecef","kind":"color","definedIn":"colors_and_type.css"},{"name":"--skeleton-shine","value":"#f8f9fa","kind":"color","definedIn":"colors_and_type.css"},{"name":"--skeleton-radius","value":"0.25rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--dropdown-bg","value":"#ffffff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--dropdown-border","value":"1px solid rgba(0, 0, 0, 0.15)","kind":"other","definedIn":"colors_and_type.css","annotation":"other"},{"name":"--dropdown-shadow","value":"0 2px 8px rgba(0, 0, 0, 0.15)","kind":"shadow","definedIn":"colors_and_type.css"},{"name":"--dropdown-radius","value":"0.25rem","kind":"radius","definedIn":"colors_and_type.css"},{"name":"--dropdown-item-padding","value":"6px 16px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--dropdown-item-hover-bg","value":"#f8f9fa","kind":"color","definedIn":"colors_and_type.css"},{"name":"--dropdown-item-active-bg","value":"#007bff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--dropdown-item-active-text","value":"#ffffff","kind":"font","definedIn":"colors_and_type.css"},{"name":"--dropdown-divider","value":"#e9ecef","kind":"color","definedIn":"colors_and_type.css"},{"name":"--breadcrumb-font-size","value":"14px","kind":"font","definedIn":"colors_and_type.css"},{"name":"--breadcrumb-text","value":"#6c757d","kind":"font","definedIn":"colors_and_type.css"},{"name":"--breadcrumb-link","value":"#007bff","kind":"color","definedIn":"colors_and_type.css"},{"name":"--breadcrumb-separator","value":"\"/\"","kind":"other","definedIn":"colors_and_type.css","annotation":"other"},{"name":"--toolbar-gap","value":"8px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--toolbar-margin-bottom","value":"16px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--empty-icon-size","value":"48px","kind":"spacing","definedIn":"colors_and_type.css"},{"name":"--empty-icon-color","value":"#adb5bd","kind":"color","definedIn":"colors_and_type.css"},{"name":"--empty-text-color","value":"#6c757d","kind":"font","definedIn":"colors_and_type.css"},{"name":"--empty-text-size","value":"14px","kind":"font","definedIn":"colors_and_type.css"}],"themes":[],"fonts":[{"family":"Font Awesome 6 Brands","weight":"400","style":"normal","cssPath":"fonts/fontawesome.css","files":["fonts/fa-brands-400.woff2"]},{"family":"Font Awesome 6 Free","weight":"400","style":"normal","cssPath":"fonts/fontawesome.css","files":["fonts/fa-regular-400.woff2"]},{"family":"Font Awesome 6 Free","weight":"900","style":"normal","cssPath":"fonts/fontawesome.css","files":["fonts/fa-solid-900.woff2"]},{"family":"Font Awesome 5 Brands","weight":"400","style":"normal","cssPath":"fonts/fontawesome.css","files":["fonts/fa-brands-400.woff2"]},{"family":"Font Awesome 5 Free","weight":"900","style":"normal","cssPath":"fonts/fontawesome.css","files":["fonts/fa-solid-900.woff2"]},{"family":"Font Awesome 5 Free","weight":"400","style":"normal","cssPath":"fonts/fontawesome.css","files":["fonts/fa-regular-400.woff2"]},{"family":"Pretendard","weight":"100","style":"normal","cssPath":"fonts/fonts.css","files":["fonts/Pretendard-Thin.otf"]},{"family":"Pretendard","weight":"200","style":"normal","cssPath":"fonts/fonts.css","files":["fonts/Pretendard-ExtraLight.otf"]},{"family":"Pretendard","weight":"300","style":"normal","cssPath":"fonts/fonts.css","files":["fonts/Pretendard-Light.otf"]},{"family":"Pretendard","weight":"400","style":"normal","cssPath":"fonts/fonts.css","files":["fonts/Pretendard-Regular.otf"]},{"family":"Pretendard","weight":"500","style":"normal","cssPath":"fonts/fonts.css","files":["fonts/Pretendard-Medium.otf"]},{"family":"Pretendard","weight":"600","style":"normal","cssPath":"fonts/fonts.css","files":["fonts/Pretendard-SemiBold.otf"]},{"family":"Pretendard","weight":"700","style":"normal","cssPath":"fonts/fonts.css","files":["fonts/Pretendard-Bold.otf"]},{"family":"Pretendard","weight":"800","style":"normal","cssPath":"fonts/fonts.css","files":["fonts/Pretendard-ExtraBold.otf"]},{"family":"Pretendard","weight":"900","style":"normal","cssPath":"fonts/fonts.css","files":["fonts/Pretendard-Black.otf"]}],"brandFonts":[{"family":"Font Awesome 6 Brands","status":"unreferenced","tokens":[],"path":"fonts/fontawesome.css"},{"family":"Font Awesome 6 Free","status":"ok","tokens":["--font-icon"],"path":"fonts/fontawesome.css"},{"family":"Font Awesome 5 Brands","status":"unreferenced","tokens":[],"path":"fonts/fontawesome.css"},{"family":"Font Awesome 5 Free","status":"unreferenced","tokens":[],"path":"fonts/fontawesome.css"},{"family":"Pretendard","status":"ok","tokens":["--font-body"],"path":"fonts/fonts.css"}],"source":"spa"}
+{
+  "cards": [
+    {
+      "path": "preview/colors-extended.html",
+      "group": "Colors",
+      "name": "Extended Palette",
+      "subtitle": "확장 색 16개 — 태그·배지·장식용 (값은 토큰에서 읽음)",
+      "viewport": "700x200"
+    },
+    {
+      "path": "preview/colors-grays.html",
+      "group": "Colors",
+      "name": "Gray Scale",
+      "subtitle": "회색 100→900 + 흰색·검정 (값은 토큰에서 읽음)",
+      "viewport": "700x130"
+    },
+    {
+      "path": "preview/colors-semantic.html",
+      "group": "Colors",
+      "name": "Semantic Colors",
+      "subtitle": "Bootstrap 4 의미 색 8개 (값은 토큰에서 읽음)",
+      "viewport": "700x200"
+    },
+    {
+      "path": "preview/colors-sidebar.html",
+      "group": "Colors",
+      "name": "Sidebar Theme",
+      "subtitle": "어두운 사이드바 토큰 (고른 메뉴는 흰 바탕 + 진한 글자)",
+      "viewport": "700x130"
+    },
+    {
+      "path": "preview/type-body.html",
+      "group": "Type",
+      "name": "Body Type",
+      "subtitle": "본문 16 · 흐린 글자 14 · 고정폭",
+      "viewport": "700x230"
+    },
+    {
+      "path": "preview/type-headings.html",
+      "group": "Type",
+      "name": "Headings",
+      "subtitle": "h1–h6 · Pretendard SemiBold · 관리자용 작은 단계 (Text size)",
+      "viewport": "700x330"
+    },
+    {
+      "path": "preview/type-weights.html",
+      "group": "Type",
+      "name": "Pretendard Weights",
+      "subtitle": "Pretendard 굵기 9단계",
+      "viewport": "700x360"
+    },
+    {
+      "path": "preview/radii-shadows.html",
+      "group": "Spacing",
+      "name": "Radii & Shadows",
+      "subtitle": "둥글기 + 그림자 토큰",
+      "viewport": "700x280"
+    },
+    {
+      "path": "preview/spacing.html",
+      "group": "Spacing",
+      "name": "Spacing Scale",
+      "subtitle": "Bootstrap 4 간격 sp-0..5 (Row·Stack·Grid 의 gap 1~5)",
+      "viewport": "700x270"
+    },
+    {
+      "path": "preview/iconography.html",
+      "group": "Brand",
+      "name": "Iconography",
+      "subtitle": "Font Awesome 5/6 Free — Icon name=\"fas fa-…\"",
+      "viewport": "700x140"
+    },
+    {
+      "path": "preview/logo.html",
+      "group": "Brand",
+      "name": "Logo",
+      "subtitle": "사이드바 상단 로고 + 이름 (Sidebar brand)",
+      "viewport": "700x110"
+    },
+    {
+      "path": "preview/alerts.html",
+      "group": "Components",
+      "name": "Alerts",
+      "subtitle": "Alert success·info·warning·danger",
+      "viewport": "700x240"
+    },
+    {
+      "path": "preview/badges.html",
+      "group": "Components",
+      "name": "Badges",
+      "subtitle": "Badge — 기본 · pill · soft",
+      "viewport": "700x280"
+    },
+    {
+      "path": "preview/breadcrumb.html",
+      "group": "Components",
+      "name": "Breadcrumb",
+      "subtitle": "Breadcrumb — 경로, --breadcrumb 토큰",
+      "viewport": "700x120"
+    },
+    {
+      "path": "preview/buttons-outline.html",
+      "group": "Components",
+      "name": "Buttons — Outline",
+      "subtitle": "Button outline — 올리면 채워짐",
+      "viewport": "700x110"
+    },
+    {
+      "path": "preview/buttons-solid.html",
+      "group": "Components",
+      "name": "Buttons — Solid",
+      "subtitle": "Button variant 8색 + default·link · size lg·기본·sm·xs",
+      "viewport": "700x160"
+    },
+    {
+      "path": "preview/card.html",
+      "group": "Components",
+      "name": "Card",
+      "subtitle": "Card — 머리·본문·아래, accent 위 색 막대, tools",
+      "viewport": "700x200"
+    },
+    {
+      "path": "preview/drawer.html",
+      "group": "Components",
+      "name": "Drawer — Form",
+      "subtitle": "Drawer 720px 오른쪽, 이름표 120px 2열 폼, 취소→삭제→저장",
+      "viewport": "860x560"
+    },
+    {
+      "path": "preview/dropdown.html",
+      "group": "Components",
+      "name": "Dropdown",
+      "subtitle": "Dropdown — 항목·고른 항목·구분선·위험 (--dropdown 토큰)",
+      "viewport": "700x280"
+    },
+    {
+      "path": "preview/empty-state.html",
+      "group": "Components",
+      "name": "Empty State",
+      "subtitle": "EmptyState — 데이터 없음 안내, --empty 토큰",
+      "viewport": "700x260"
+    },
+    {
+      "path": "preview/forms.html",
+      "group": "Components",
+      "name": "Form Controls",
+      "subtitle": "Input · Select · Checkbox · Radio · FormField",
+      "viewport": "700x200"
+    },
+    {
+      "path": "preview/info-box.html",
+      "group": "Components",
+      "name": "Info Box",
+      "subtitle": "InfoBox — 아이콘 + 이름 + 숫자",
+      "viewport": "700x220"
+    },
+    {
+      "path": "preview/inspection-buttons.html",
+      "group": "Components",
+      "name": "Buttons — Inspection Status",
+      "subtitle": "InspectionButton pass·fail·pending — 테두리, 올리거나 고르면 채워짐",
+      "viewport": "700x160"
+    },
+    {
+      "path": "preview/modal.html",
+      "group": "Components",
+      "name": "Modal",
+      "subtitle": "Modal — 가운데 폼 모달, 취소 → 삭제 → 저장",
+      "viewport": "700x420"
+    },
+    {
+      "path": "preview/navbar.html",
+      "group": "Components",
+      "name": "Navbar",
+      "subtitle": "Navbar — 흰 상단바, 알림 배지",
+      "viewport": "700x80"
+    },
+    {
+      "path": "preview/pagination.html",
+      "group": "Components",
+      "name": "Pagination",
+      "subtitle": "Pagination — 가운데, 현재 쪽 #007bff",
+      "viewport": "700x110"
+    },
+    {
+      "path": "preview/progress.html",
+      "group": "Components",
+      "name": "Progress Bars",
+      "subtitle": "Progress 기본·sm, tone",
+      "viewport": "700x200"
+    },
+    {
+      "path": "preview/sidebar.html",
+      "group": "Components",
+      "name": "Sidebar",
+      "subtitle": "Sidebar — 어두운 사이드바, 고른 메뉴 흰 바탕, 하위 메뉴",
+      "viewport": "700x380"
+    },
+    {
+      "path": "preview/skeleton.html",
+      "group": "Components",
+      "name": "Skeleton",
+      "subtitle": "Skeleton line·title·circle·button — --skeleton 토큰",
+      "viewport": "700x330"
+    },
+    {
+      "path": "preview/small-box.html",
+      "group": "Components",
+      "name": "Small Box (KPI)",
+      "subtitle": "SmallBox — 대시보드 KPI 타일",
+      "viewport": "700x170"
+    },
+    {
+      "path": "preview/table.html",
+      "group": "Components",
+      "name": "Table",
+      "subtitle": "Table — 머리·줄무늬·올림·구분선, Tag 상태",
+      "viewport": "700x300"
+    },
+    {
+      "path": "preview/tags.html",
+      "group": "Components",
+      "name": "Tags",
+      "subtitle": "Tag — 기본은 회색 #6c757d · soft",
+      "viewport": "700x230"
+    },
+    {
+      "path": "preview/toggle.html",
+      "group": "Components",
+      "name": "Toggle / Switch",
+      "subtitle": "Toggle 꺼짐·켜짐·비활성 — --toggle 토큰",
+      "viewport": "700x160"
+    },
+    {
+      "path": "preview/toolbar.html",
+      "group": "Components",
+      "name": "Search Toolbar",
+      "subtitle": "PageHeader + Toolbar — 제목·총 건수·검색·버튼",
+      "viewport": "700x180"
+    },
+    {
+      "path": "preview/tooltip.html",
+      "group": "Components",
+      "name": "Tooltip",
+      "subtitle": "Tooltip 위·아래 — --tooltip 토큰 (견본은 open 으로 항상 표시)",
+      "viewport": "700x200"
+    },
+    {
+      "path": "preview/view-mode.html",
+      "group": "Components",
+      "name": "Detail ↔ Edit (View-mode-first)",
+      "subtitle": "Descriptions 읽기 전용 → FormField 편집 전환",
+      "viewport": "960x480"
+    },
+    {
+      "path": "ui_kits/adminlte/index.html",
+      "group": "UI Kit — Adminlte",
+      "name": "AdminLTE Dashboard",
+      "subtitle": "관리자 틀 전체 — Sidebar + Navbar + KPI 타일 + 표 + 카드 (CompanyUI 요소만 사용)",
+      "viewport": "1600x900"
+    }
+  ]
+}

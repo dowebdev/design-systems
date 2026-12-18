@@ -1,33 +1,24 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Table" subtitle="Header, stripes, hover, borders" viewport="700x300" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Table</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin: 20px; background: #fff; font-family: var(--font-body); color: #212529; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  thead th { background: #f8f9fa; font-weight: 600; padding: 8px 12px; text-align: left; border-bottom: 2px solid #dee2e6; color: #1f2d3d; }
-  tbody td { padding: 8px 12px; border-bottom: 1px solid #dee2e6; }
-  tbody tr:nth-child(even) { background: #fafafa; }
-  tbody tr:hover { background: #f8f9fa; }
-  .tag { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 4px; color: #fff; }
-  .tag-success { background: #28a745; }
-  .tag-warning { background: #ffc107; color: #1f2d3d; }
-  .tag-default { background: #6c757d; }
-</style>
-</head>
-<body>
-  <table>
-    <thead><tr><th>#</th><th>이름</th><th>역할</th><th>상태</th><th>가입일</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td>김민준</td><td>관리자</td><td><span class="tag tag-success">활성</span></td><td>2026-01-12</td></tr>
-      <tr><td>2</td><td>이서연</td><td>편집자</td><td><span class="tag tag-warning">대기</span></td><td>2026-02-03</td></tr>
-      <tr><td>3</td><td>박지호</td><td>뷰어</td><td><span class="tag tag-default">비활성</span></td><td>2026-02-21</td></tr>
-      <tr><td>4</td><td>최수아</td><td>편집자</td><td><span class="tag tag-success">활성</span></td><td>2026-03-08</td></tr>
-    </tbody>
-  </table>
-</body>
-</html>
+<!-- @dsCard group="Components" name="Table" subtitle="Table — 머리·줄무늬·올림·구분선, Tag 상태" viewport="700x300" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Table</title><script src="_card.js"></script></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Table, Tag } = ui;
+  const status = { 활성: "success", 대기: "warning", 비활성: "default" };
+  return h(Table, {
+    rowKey: "id",
+    columns: [
+      { key: "id", title: "#" }, { key: "name", title: "이름" }, { key: "role", title: "역할" },
+      { key: "status", title: "상태", render: (r) => h(Tag, { tone: status[r.status] }, r.status) },
+      { key: "joined", title: "가입일" },
+    ],
+    rows: [
+      { id: 1, name: "김민준", role: "관리자", status: "활성", joined: "2026-01-12" },
+      { id: 2, name: "이서연", role: "편집자", status: "대기", joined: "2026-02-03" },
+      { id: 3, name: "박지호", role: "뷰어", status: "비활성", joined: "2026-02-21" },
+      { id: 4, name: "최수아", role: "편집자", status: "활성", joined: "2026-03-08" },
+    ],
+  });
+});
+</script></body></html>

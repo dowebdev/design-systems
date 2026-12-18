@@ -1,54 +1,16 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Tags" subtitle="Solid (default = gray) + soft variants" viewport="700x230" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Tags</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin: 20px; background: #fff; font-family: var(--font-body); color: #212529; }
-  .label { font-size: 12px; color: #6c757d; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .04em; margin: 14px 0 8px; }
-  .label:first-child { margin-top: 0; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  /* Solid tag — checklist: 12px / weight 700 / 3px 8px / radius 4px / no border. Default = #6c757d gray. */
-  .tag { font-size: var(--tag-font-size); font-weight: var(--tag-font-weight); padding: var(--tag-padding); border-radius: var(--tag-radius); color: #fff; border: 0; display: inline-block; line-height: 1.4; }
-  .tag-default { background: var(--tag-default-bg); }
-  .tag-primary { background: var(--primary); }
-  .tag-success { background: var(--success); }
-  .tag-info    { background: var(--info); }
-  .tag-warning { background: var(--warning); color: #1f2d3d; }
-  .tag-danger  { background: var(--danger); }
-  .tag-purple  { background: var(--purple); }
-  /* Soft tag — light bg + dark text, weight 500 */
-  .tag-soft { font-size: var(--tag-font-size); font-weight: var(--tag-soft-font-weight); padding: var(--tag-padding); border-radius: var(--tag-radius); display: inline-block; line-height: 1.4; }
-  .soft-primary { background: var(--tag-soft-primary-bg); color: var(--tag-soft-primary-text); }
-  .soft-success { background: var(--tag-soft-success-bg); color: var(--tag-soft-success-text); }
-  .soft-info    { background: var(--tag-soft-info-bg);    color: var(--tag-soft-info-text); }
-  .soft-warning { background: var(--tag-soft-warning-bg); color: var(--tag-soft-warning-text); }
-  .soft-danger  { background: var(--tag-soft-danger-bg);  color: var(--tag-soft-danger-text); }
-  .soft-secondary { background: var(--tag-soft-secondary-bg); color: var(--tag-soft-secondary-text); }
-</style>
-</head>
-<body>
-  <div class="label">Solid · default is gray #6c757d (not Ant's light default)</div>
-  <div class="row">
-    <span class="tag tag-default">기본</span>
-    <span class="tag tag-primary">Primary</span>
-    <span class="tag tag-success">활성</span>
-    <span class="tag tag-info">진행중</span>
-    <span class="tag tag-warning">대기</span>
-    <span class="tag tag-danger">오류</span>
-    <span class="tag tag-purple">Purple</span>
-  </div>
-  <div class="label">Soft · light bg + dark text, weight 500</div>
-  <div class="row">
-    <span class="tag-soft soft-secondary">기본</span>
-    <span class="tag-soft soft-primary">Primary</span>
-    <span class="tag-soft soft-success">활성</span>
-    <span class="tag-soft soft-info">진행중</span>
-    <span class="tag-soft soft-warning">대기</span>
-    <span class="tag-soft soft-danger">오류</span>
-  </div>
-</body>
-</html>
+<!-- @dsCard group="Components" name="Tags" subtitle="Tag — 기본은 회색 #6c757d · soft" viewport="700x230" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Tags</title><script src="_card.js"></script></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Stack, Row, Tag } = ui;
+  const solid = [["default", "기본"], ["primary", "Primary"], ["success", "활성"], ["info", "진행중"], ["warning", "대기"], ["danger", "오류"], ["purple", "Purple"]];
+  const soft = [["secondary", "기본"], ["primary", "Primary"], ["success", "활성"], ["info", "진행중"], ["warning", "대기"], ["danger", "오류"]];
+  return h(Stack, { gap: 3 },
+    labeled(h, ui, "Solid · tone 없으면 회색 (Ant 기본 연한색 아님)",
+      h(Row, { gap: 2, wrap: true }, h(Tag, null, "기본"), solid.slice(1).map(([t, l]) => h(Tag, { key: t, tone: t }, l)))),
+    labeled(h, ui, "Soft · 연한 바탕 + 진한 글자, 굵기 500",
+      h(Row, { gap: 2, wrap: true }, soft.map(([t, l]) => h(Tag, { key: t, tone: t, soft: true }, l)))));
+});
+</script></body></html>

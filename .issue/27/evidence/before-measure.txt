@@ -1,0 +1,4 @@
+1280 guide main x=200 w=880 max=880px padTop=40px | h1 x=224 y=132 size=32px | 로고 x=24
+1280 list  main x=0 w=1280 max=1280px padTop=56px | h1 x=24 y=113 size=36px | 로고 x=24
+375 guide main x=0 w=375 max=880px padTop=28px | h1 x=16 y=120 size=32px | 로고 x=12
+375 list  main x=0 w=375 max=1280px padTop=32px | h1 x=16 y=89 size=28px | 로고 x=12

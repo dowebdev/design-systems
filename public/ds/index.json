@@ -8,7 +8,16 @@
       "version": "792f243b4200",
       "site": "https://design.doweb.kr/design-system/admin-basic/",
       "components": 14
+    },
+    {
+      "slug": "admin-company",
+      "name": "관리자 디자인 Company",
+      "category": "관리자",
+      "summary": "정보가 빽빽하고 실무적인 전통 관리자 화면. 사내 업무 관리자, 관제 모니터링, 데이터가 많은 목록과 폼에 맞습니다.",
+      "version": "a9bb0c46d028",
+      "site": "https://design.doweb.kr/design-system/admin-company/",
+      "components": 37
     }
   ],
-  "generatedAt": "2026-12-17T04:04:48.628Z"
+  "generatedAt": "2026-12-18T04:03:19.504Z"
 }

@@ -14,10 +14,10 @@
       "name": "관리자 디자인 Company",
       "category": "관리자",
       "summary": "정보가 빽빽하고 실무적인 전통 관리자 화면. 사내 업무 관리자, 관제 모니터링, 데이터가 많은 목록과 폼에 맞습니다.",
-      "version": "8c837264a0b0",
+      "version": "3b991ce2694c",
       "site": "https://design.doweb.kr/design-system/admin-company/",
       "components": 37
     }
   ],
-  "generatedAt": "2026-12-18T04:19:41.493Z"
+  "generatedAt": "2026-12-18T07:06:20.397Z"
 }

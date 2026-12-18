@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Pagination" subtitle="Pagination — 가운데, 현재 쪽 #007bff" viewport="700x110" -->
+<!-- @dsCard group="Components" name="Pagination" subtitle="Pagination — 가운데, 현재 쪽 #007bff · 버튼(onChange) / 주소로 가는 링크(href, PHP·그누보드 목록)" viewport="700x190" -->
 <html lang="ko"><head><meta charset="UTF-8"><title>Pagination</title><script src="_card.js"></script></head>
 <body><div id="root"></div>
 <script>
 card(({ h, ui }) => {
   const [page, setPage] = React.useState(1);
-  return h(ui.Pagination, { page, totalPages: 5, onChange: setPage });
+  return h(ui.Stack, { gap: 3 },
+    h(ui.Text, { size: "xs", tone: "muted" }, "버튼 — onChange 로 쪽을 바꾸는 화면(React 상태)"),
+    h(ui.Pagination, { page, totalPages: 5, onChange: setPage }),
+    h(ui.Text, { size: "xs", tone: "muted" }, "링크 — href(page) 로 주소를 만드는 화면(PHP·그누보드 목록). 못 누르는 칸은 span"),
+    h(ui.Pagination, { page: 1, totalPages: 5, href: (n) => "?page=" + n }));
 });
 </script></body></html>

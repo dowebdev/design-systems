@@ -210,12 +210,15 @@ body.c-root { margin: 0; }
   display: flex; align-items: center; justify-content: center; min-width: var(--pagination-size); height: var(--pagination-size);
   margin-left: -1px; padding: 0 var(--sp-2); font-family: inherit; font-size: var(--fs-ui); color: var(--primary);
   background: var(--white); border: var(--pagination-border); cursor: pointer;
+  /* <button> 과 주소로 가는 <a>·못 누르는 <span aria-disabled> 가 같은 모양이 되도록 줄 높이·밑줄을 정한다 */
+  line-height: normal; text-decoration: none;
 }
 .c-pagination li:first-child .c-page { margin-left: 0; border-radius: var(--pagination-radius) 0 0 var(--pagination-radius); }
 .c-pagination li:last-child .c-page { border-radius: 0 var(--pagination-radius) var(--pagination-radius) 0; }
-.c-page:hover:not(:disabled) { background: var(--pagination-hover-bg); }
+.c-page:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--pagination-hover-bg); }
+.c-page:hover { color: var(--primary); text-decoration: none; } /* <a> 의 기본 올림 색·밑줄을 덮는다. 현재 쪽·못 누르는 칸 색은 아래 규칙이 정한다 */
 .c-page[aria-current="page"] { position: relative; z-index: 1; background: var(--pagination-active-bg); border-color: var(--pagination-active-bg); color: var(--pagination-active-text); }
-.c-page:disabled { color: var(--gray-500); cursor: default; }
+.c-page:disabled, .c-page[aria-disabled="true"] { color: var(--gray-500); cursor: default; }
 
 /* ─── 목록 머리·도구 줄 ─────────────────────────── */
 .c-page-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: var(--toolbar-margin-bottom); }
@@ -322,7 +325,8 @@ body.c-root { margin: 0; }
 .c-sidebar__search button { padding: 0 14px; color: var(--white); background: var(--sidebar-search-bg); border: 1px solid var(--sidebar-search-border); border-radius: 0 var(--radius) var(--radius) 0; cursor: pointer; }
 .c-sidebar__nav { margin: 0; padding: var(--sp-2) var(--sp-2) var(--sp-3); list-style: none; }
 .c-sidebar__section { padding: 12px 12px 6px; font-size: var(--fs-ui); color: var(--sidebar-text-muted); text-transform: uppercase; letter-spacing: 0.02em; }
-.c-nav-item { display: flex; align-items: center; gap: 10px; width: 100%; margin: 2px 0; padding: var(--sp-2) 12px; font-family: inherit; font-size: var(--fs-ui); text-align: left; color: var(--sidebar-text); background: transparent; border: 0; border-radius: var(--sidebar-item-radius); cursor: pointer; user-select: none; }
+.c-nav-item { display: flex; align-items: center; gap: 10px; width: 100%; margin: 2px 0; padding: var(--sp-2) 12px; font-family: inherit; font-size: var(--fs-ui); text-align: left; color: var(--sidebar-text); background: transparent; border: 0; border-radius: var(--sidebar-item-radius); cursor: pointer; user-select: none; line-height: normal; text-decoration: none; }
+/* 주소로 가는 메뉴는 같은 클래스의 <a> 로 쓴다 - 줄 높이·밑줄을 위에서 맞춰 <button> 과 같은 모양 */
 .c-nav-item:hover { background: var(--sidebar-hover-bg); color: var(--white); text-decoration: none; }
 .c-nav-item[aria-current="page"] { background: var(--sidebar-active-bg); color: var(--sidebar-active-text); box-shadow: var(--sidebar-active-shadow); }
 .c-nav-item__icon { width: 20px; text-align: center; font-size: var(--sidebar-icon-size); }

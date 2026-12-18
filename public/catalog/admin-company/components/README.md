@@ -68,14 +68,14 @@ warning·light 는 진한 글자, 나머지는 흰 글자가 자동으로 붙는
 | `FormGrid` · `FormActions` | 폼 격자 `cols` 1·2·3 · 버튼 줄(오른쪽 정렬, 취소/목록으로 → 삭제 → 저장) |
 | `Table` | `columns`(`key` `title` `align` `render`) `rows` `rowKey`, 줄무늬·올림 기본 켬(`striped` `hover`), `onRowClick`, 빈 목록이면 `empty`(기본 EmptyState) |
 | `Descriptions` | 상세 보기(읽기 전용 표). `items`(`label` `value` `full`) `columns` 1·2 |
-| `Pagination` | `page` `totalPages` `onChange`, 보일 번호 수 `window`(기본 5) |
+| `Pagination` | `page` `totalPages` `onChange`, 보일 번호 수 `window`(기본 5). 주소로 가는 목록(PHP·그누보드)은 `href(page)` → 칸이 `<a class="c-page">`, 못 누르는 칸은 `<span class="c-page" aria-disabled="true">` |
 | `PageHeader` · `Toolbar` | 목록 머리(제목 + 총 건수 + `actions`) · 도구 줄(`search` = SearchInput 속성, 버튼은 children 오른쪽) |
 | `Dropdown` | `label` `variant` `items`(`label` `icon` `active` `danger` `divider` `onClick`) |
 | `Breadcrumb` | `items`(`label` `href` `icon`) - 마지막이 지금 화면 |
 | `Modal` | 필드 6개 이하 폼(480px). `open` `title` `onClose` `footer`. 가운데, 머리·아래 구분선 없음 |
 | `Drawer` | 필드 7개 이상 폼(720px, 오른쪽). `open` `title` `onClose` `footer`, `destroyOnClose`(기본 켬 - 닫히면 내용 초기화) |
 | `AdminLayout` | 관리자 틀. `sidebar` `navbar` `header` `footer`, 본문은 children, `collapsed` |
-| `Sidebar` | `brand`(`name` `logo`) `user`(`name` `avatar`) `search`, `sections`(`title` `items`), `activeKey` `onSelect`. 항목은 `key` `label` `icon` `badge` `children`. 하위 항목이 지금 화면이면 부모가 펼쳐진다 |
+| `Sidebar` | `brand`(`name` `logo`) `user`(`name` `avatar`) `search`, `sections`(`title` `items`), `activeKey` `onSelect`. 항목은 `key` `label` `icon` `href` `badge` `children`. `href` 가 있으면 주소로 가는 `<a class="c-nav-item">`(모양은 버튼과 같음). 하위 항목이 지금 화면이면 부모가 펼쳐진다 |
 | `Navbar` · `Footer` | 상단바 `left` `right`(`label` `icon` `badge` `onClick`) · 하단 `left` `right` |
 | `ContentHeader` · `PageBox` | 본문 머리(제목 + 경로) · 일반 페이지 흰 상자(대시보드는 쓰지 않음) |
 | `Avatar` | 둥근 사진 `size` sm 32·md 40 |

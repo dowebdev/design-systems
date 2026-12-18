@@ -1,42 +1,14 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Toggle / Switch" subtitle="Off, on, disabled — uses --toggle tokens" viewport="700x160" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Toggle</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin: 24px; background: #fff; font-family: var(--font-body); color: #212529; }
-  .row { display: flex; gap: 40px; align-items: center; }
-  .field { display: flex; flex-direction: column; gap: 8px; align-items: center; }
-  .field .cap { font-size: 13px; color: #6c757d; }
-  .switch {
-    width: var(--toggle-width); height: var(--toggle-height);
-    border-radius: var(--toggle-radius);
-    background: var(--toggle-bg);
-    position: relative; cursor: pointer;
-    transition: background var(--toggle-transition);
-  }
-  .switch::after {
-    content: ""; position: absolute;
-    top: var(--toggle-thumb-offset); left: var(--toggle-thumb-offset);
-    width: var(--toggle-thumb-size); height: var(--toggle-thumb-size);
-    border-radius: 50%; background: var(--toggle-thumb-bg);
-    box-shadow: var(--toggle-thumb-shadow);
-    transition: transform var(--toggle-transition);
-  }
-  .switch.on { background: var(--toggle-bg-checked); }
-  .switch.on::after { transform: translateX(calc(var(--toggle-width) - var(--toggle-thumb-size) - var(--toggle-thumb-offset) * 2)); }
-  .switch.disabled { background: var(--toggle-bg-disabled); cursor: not-allowed; }
-  .switch.disabled::after { box-shadow: none; }
-</style>
-</head>
-<body>
-  <div class="row">
-    <div class="field"><div class="switch"></div><span class="cap">Off</span></div>
-    <div class="field"><div class="switch on"></div><span class="cap">On</span></div>
-    <div class="field"><div class="switch disabled"></div><span class="cap">Disabled</span></div>
-  </div>
-</body>
-</html>
+<!-- @dsCard group="Components" name="Toggle / Switch" subtitle="Toggle 꺼짐·켜짐·비활성 — --toggle 토큰" viewport="700x160" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Toggle</title><script src="_card.js"></script></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Row, Toggle } = ui;
+  const [on, setOn] = React.useState(true);
+  return h(Row, { gap: 5, align: "center" },
+    h(Toggle, { checked: false, label: "꺼짐" }),
+    h(Toggle, { checked: on, onChange: setOn, label: on ? "켜짐 (눌러 보기)" : "꺼짐 (눌러 보기)" }),
+    h(Toggle, { checked: false, disabled: true, label: "비활성" }));
+});
+</script></body></html>

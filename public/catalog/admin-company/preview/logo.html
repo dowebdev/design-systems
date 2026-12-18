@@ -1,19 +1,7 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Brand" name="Logo" subtitle="AdminLTE 3 wordmark" viewport="700x110" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Logo</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin:0; padding: 24px; background: #343a40; font-family: var(--font-body); display:flex; align-items:center; gap:14px; }
-  .logo { width: 33px; height: 33px; border-radius: 50%; background-image:url(../assets/AdminLTELogo.png); background-size:cover; opacity:0.8; box-shadow: 0 6px 6px rgba(0,0,0,0.23), 0 10px 20px rgba(0,0,0,0.19); }
-  .name { font-family: var(--font-body); font-weight: 300; font-size: 20px; color: rgba(255,255,255,0.8); }
-</style>
-</head>
-<body>
-  <div class="logo"></div>
-  <span class="name">AdminLTE 3</span>
-</body>
-</html>
+<!-- @dsCard group="Brand" name="Logo" subtitle="사이드바 상단 로고 + 이름 (Sidebar brand)" viewport="700x110" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Logo</title><script src="_card.js"></script><link rel="stylesheet" href="_tokens.css"></head>
+<body><div id="root"></div>
+<script>
+card(({ h }) => h("div", { className: "t-brand" }, h("img", { src: "../assets/AdminLTELogo.png", alt: "" }), h("span", null, "AdminLTE 3")), { pad: 0 });
+</script></body></html>

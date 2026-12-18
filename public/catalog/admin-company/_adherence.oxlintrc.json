@@ -1,4 +1,5 @@
 {
+  "$comment": "생성됨 — tools/build-meta.mjs. 원본은 components/company-ui.js 의 __props",
   "plugins": [
     "react",
     "import"
@@ -7,18 +8,26 @@
     "react/forbid-elements": [
       "warn",
       {
-        "forbid": []
-      }
-    ],
-    "no-restricted-imports": [
-      "warn",
-      {
-        "patterns": [
+        "forbid": [
           {
-            "group": [
-              "ui_kits/adminlte/**"
-            ],
-            "message": "Import design-system components from 'index.js', not component internals."
+            "element": "button",
+            "message": "Button·InspectionButton 을 쓴다"
+          },
+          {
+            "element": "input",
+            "message": "Input·Checkbox·Radio·SearchInput 을 쓴다"
+          },
+          {
+            "element": "select",
+            "message": "Select 를 쓴다"
+          },
+          {
+            "element": "textarea",
+            "message": "Textarea 를 쓴다"
+          },
+          {
+            "element": "table",
+            "message": "Table·Descriptions 를 쓴다"
           }
         ]
       }
@@ -27,506 +36,308 @@
       "warn",
       {
         "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
-        "message": "Raw hex color — use a design-system color token via var()."
+        "message": "색 코드를 직접 쓰지 않는다 — colors_and_type.css 토큰을 var() 로 쓴다."
       },
       {
         "selector": "Literal[value=/\\b\\d+px\\b/]",
-        "message": "Raw px value — use a design-system spacing token via var()."
+        "message": "px 값을 직접 쓰지 않는다 — 요소 속성(gap·pad·size)이나 토큰을 쓴다."
       },
       {
-        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Font Awesome 6 Brands|Font Awesome 6 Free|Font Awesome 5 Brands|Font Awesome 5 Free|Pretendard))/i]",
-        "message": "Font not provided by the design system. Available: Font Awesome 6 Brands, Font Awesome 6 Free, Font Awesome 5 Brands, Font Awesome 5 Free, Pretendard."
+        "selector": "JSXAttribute[name.name='style']",
+        "message": "style 을 쓰지 않는다 — 요소 속성으로 모양을 고른다(components/README.md)."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|outline|size|block|children|icon|onClick|key|ref|className|style|children)$/]",
-        "message": "<Button> doesn't accept that prop. Declared props: variant, outline, size, block, children, icon, onClick."
+        "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|gap|key|ref)$/]",
+        "message": "<Icon> 에 없는 속성이다. 쓸 수 있는 속성: name, gap."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|secondary|success|info|warning|danger|light|dark)$/]",
-        "message": "<Button> variant must be one of 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'light' | 'dark'."
+        "selector": "JSXOpeningElement[name.name='Row'] > JSXAttribute > JSXIdentifier[name!=/^(?:as|gap|align|justify|wrap|grow|pad|mt|span|children|key|ref)$/]",
+        "message": "<Row> 에 없는 속성이다. 쓸 수 있는 속성: as, gap, align, justify, wrap, grow, pad, mt, span, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Row'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:start|center|end|baseline|stretch)$/]",
+        "message": "<Row> align 는 'start' | 'center' | 'end' | 'baseline' | 'stretch' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Row'] > JSXAttribute[name.name='justify'] > Literal[value!=/^(?:start|center|end|between)$/]",
+        "message": "<Row> justify 는 'start' | 'center' | 'end' | 'between' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Row'] > JSXAttribute[name.name='span'] > Literal[value!=/^(?:all)$/]",
+        "message": "<Row> span 는 'all' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Stack'] > JSXAttribute > JSXIdentifier[name!=/^(?:as|gap|align|justify|wrap|grow|pad|mt|span|children|key|ref)$/]",
+        "message": "<Stack> 에 없는 속성이다. 쓸 수 있는 속성: as, gap, align, justify, wrap, grow, pad, mt, span, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Stack'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:start|center|end|baseline|stretch)$/]",
+        "message": "<Stack> align 는 'start' | 'center' | 'end' | 'baseline' | 'stretch' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Stack'] > JSXAttribute[name.name='justify'] > Literal[value!=/^(?:start|center|end|between)$/]",
+        "message": "<Stack> justify 는 'start' | 'center' | 'end' | 'between' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Stack'] > JSXAttribute[name.name='span'] > Literal[value!=/^(?:all)$/]",
+        "message": "<Stack> span 는 'all' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Grid'] > JSXAttribute > JSXIdentifier[name!=/^(?:as|cols|gap|align|pad|mt|children|key|ref)$/]",
+        "message": "<Grid> 에 없는 속성이다. 쓸 수 있는 속성: as, cols, gap, align, pad, mt, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Grid'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:start|center|end|stretch)$/]",
+        "message": "<Grid> align 는 'start' | 'center' | 'end' | 'stretch' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Col'] > JSXAttribute > JSXIdentifier[name!=/^(?:span|mt|children|key|ref)$/]",
+        "message": "<Col> 에 없는 속성이다. 쓸 수 있는 속성: span, mt, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Text'] > JSXAttribute > JSXIdentifier[name!=/^(?:as|size|tone|weight|mono|caps|strike|children|key|ref)$/]",
+        "message": "<Text> 에 없는 속성이다. 쓸 수 있는 속성: as, size, tone, weight, mono, caps, strike, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Text'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:h1|h2|h3|h4|h5|h6|base|ui|sm|xs)$/]",
+        "message": "<Text> size 는 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'base' | 'ui' | 'sm' | 'xs' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Text'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:muted|heading|body|danger|success|primary)$/]",
+        "message": "<Text> tone 는 'muted' | 'heading' | 'body' | 'danger' | 'success' | 'primary' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Text'] > JSXAttribute[name.name='weight'] > Literal[value!=/^(?:light|regular|semibold|bold)$/]",
+        "message": "<Text> weight 는 'light' | 'regular' | 'semibold' | 'bold' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|outline|size|block|icon|disabled|type|title|ariaLabel|onClick|children|key|ref)$/]",
+        "message": "<Button> 에 없는 속성이다. 쓸 수 있는 속성: variant, outline, size, block, icon, disabled, type, title, ariaLabel, onClick, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|secondary|success|info|warning|danger|light|dark|default|link)$/]",
+        "message": "<Button> variant 는 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'light' | 'dark' | 'default' | 'link' 중 하나."
       },
       {
         "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:lg|sm|xs)$/]",
-        "message": "<Button> size must be one of 'lg' | 'sm' | 'xs'."
+        "message": "<Button> size 는 'lg' | 'sm' | 'xs' 중 하나."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|accent|tools|children|footer|key|ref|className|style|children)$/]",
-        "message": "<Card> doesn't accept that prop. Declared props: title, accent, tools, children, footer."
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='type'] > Literal[value!=/^(?:button|submit|reset)$/]",
+        "message": "<Button> type 는 'button' | 'submit' | 'reset' 중 하나."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute[name.name='accent'] > Literal[value!=/^(?:primary|success|info|warning|danger)$/]",
-        "message": "<Card> accent must be one of 'primary' | 'success' | 'info' | 'warning' | 'danger'."
+        "selector": "JSXOpeningElement[name.name='InspectionButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:status|selected|size|disabled|onClick|children|key|ref)$/]",
+        "message": "<InspectionButton> 에 없는 속성이다. 쓸 수 있는 속성: status, selected, size, disabled, onClick, children."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Drawer'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|title|width|onClose|children|footer|destroyOnClose|key|ref|className|style|children)$/]",
-        "message": "<Drawer> doesn't accept that prop. Declared props: open, title, width, onClose, children, footer, destroyOnClose."
+        "selector": "JSXOpeningElement[name.name='InspectionButton'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:pass|fail|pending)$/]",
+        "message": "<InspectionButton> status 는 'pass' | 'fail' | 'pending' 중 하나."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Sidebar'] > JSXAttribute > JSXIdentifier[name!=/^(?:activeItem|key|ref|className|style|children)$/]",
-        "message": "<Sidebar> doesn't accept that prop. Declared props: activeItem."
+        "selector": "JSXOpeningElement[name.name='InspectionButton'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|xs)$/]",
+        "message": "<InspectionButton> size 는 'sm' | 'xs' 중 하나."
       },
       {
-        "selector": "JSXOpeningElement[name.name='SmallBox'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|color|icon|suffix|key|ref|className|style|children)$/]",
-        "message": "<SmallBox> doesn't accept that prop. Declared props: value, label, color, icon, suffix."
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|pill|soft|children|key|ref)$/]",
+        "message": "<Badge> 에 없는 속성이다. 쓸 수 있는 속성: tone, pill, soft, children."
       },
       {
-        "selector": "JSXOpeningElement[name.name='SmallBox'] > JSXAttribute[name.name='color'] > Literal[value!=/^(?:info|success|warning|danger|primary)$/]",
-        "message": "<SmallBox> color must be one of 'info' | 'success' | 'warning' | 'danger' | 'primary'."
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:primary|secondary|success|info|warning|danger|light|dark|purple|default)$/]",
+        "message": "<Badge> tone 는 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'light' | 'dark' | 'purple' | 'default' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|soft|icon|children|key|ref)$/]",
+        "message": "<Tag> 에 없는 속성이다. 쓸 수 있는 속성: tone, soft, icon, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:primary|secondary|success|info|warning|danger|light|dark|purple|default)$/]",
+        "message": "<Tag> tone 는 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'light' | 'dark' | 'purple' | 'default' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Alert'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|title|children|key|ref)$/]",
+        "message": "<Alert> 에 없는 속성이다. 쓸 수 있는 속성: tone, title, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Alert'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:success|info|warning|danger)$/]",
+        "message": "<Alert> tone 는 'success' | 'info' | 'warning' | 'danger' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|icon|accent|tools|extra|onCollapse|onClose|variant|flush|footer|children|key|ref)$/]",
+        "message": "<Card> 에 없는 속성이다. 쓸 수 있는 속성: title, icon, accent, tools, extra, onCollapse, onClose, variant, flush, footer, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute[name.name='accent'] > Literal[value!=/^(?:primary|secondary|success|info|warning|danger|light|dark|purple|default)$/]",
+        "message": "<Card> accent 는 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'light' | 'dark' | 'purple' | 'default' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:section)$/]",
+        "message": "<Card> variant 는 'section' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SmallBox'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|suffix|label|tone|icon|more|href|onMore|key|ref)$/]",
+        "message": "<SmallBox> 에 없는 속성이다. 쓸 수 있는 속성: value, suffix, label, tone, icon, more, href, onMore."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SmallBox'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:primary|secondary|success|info|warning|danger|light|dark|purple|default)$/]",
+        "message": "<SmallBox> tone 는 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'light' | 'dark' | 'purple' | 'default' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InfoBox'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|tone|label|value|key|ref)$/]",
+        "message": "<InfoBox> 에 없는 속성이다. 쓸 수 있는 속성: icon, tone, label, value."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InfoBox'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:primary|secondary|success|info|warning|danger|light|dark|purple|default)$/]",
+        "message": "<InfoBox> tone 는 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'light' | 'dark' | 'purple' | 'default' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Progress'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|tone|size|label|key|ref)$/]",
+        "message": "<Progress> 에 없는 속성이다. 쓸 수 있는 속성: value, tone, size, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Progress'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:primary|secondary|success|info|warning|danger|light|dark|purple|default)$/]",
+        "message": "<Progress> tone 는 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'light' | 'dark' | 'purple' | 'default' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Progress'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm)$/]",
+        "message": "<Progress> size 는 'sm' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Skeleton'] > JSXAttribute > JSXIdentifier[name!=/^(?:shape|width|key|ref)$/]",
+        "message": "<Skeleton> 에 없는 속성이다. 쓸 수 있는 속성: shape, width."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Skeleton'] > JSXAttribute[name.name='shape'] > Literal[value!=/^(?:line|title|circle|button)$/]",
+        "message": "<Skeleton> shape 는 'line' | 'title' | 'circle' | 'button' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EmptyState'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|message|action|key|ref)$/]",
+        "message": "<EmptyState> 에 없는 속성이다. 쓸 수 있는 속성: icon, message, action."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tooltip'] > JSXAttribute > JSXIdentifier[name!=/^(?:text|placement|open|children|key|ref)$/]",
+        "message": "<Tooltip> 에 없는 속성이다. 쓸 수 있는 속성: text, placement, open, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tooltip'] > JSXAttribute[name.name='placement'] > Literal[value!=/^(?:top|bottom)$/]",
+        "message": "<Tooltip> placement 는 'top' | 'bottom' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|name|type|value|defaultValue|placeholder|readOnly|disabled|invalid|onChange|onKeyDown|key|ref)$/]",
+        "message": "<Input> 에 없는 속성이다. 쓸 수 있는 속성: id, name, type, value, defaultValue, placeholder, readOnly, disabled, invalid, onChange, onKeyDown."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Textarea'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|name|rows|value|defaultValue|placeholder|readOnly|disabled|invalid|onChange|key|ref)$/]",
+        "message": "<Textarea> 에 없는 속성이다. 쓸 수 있는 속성: id, name, rows, value, defaultValue, placeholder, readOnly, disabled, invalid, onChange."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|name|options|value|defaultValue|disabled|invalid|onChange|key|ref)$/]",
+        "message": "<Select> 에 없는 속성이다. 쓸 수 있는 속성: id, name, options, value, defaultValue, disabled, invalid, onChange."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Checkbox'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|value|checked|defaultChecked|disabled|onChange|children|key|ref)$/]",
+        "message": "<Checkbox> 에 없는 속성이다. 쓸 수 있는 속성: name, value, checked, defaultChecked, disabled, onChange, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Radio'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|value|checked|defaultChecked|disabled|onChange|children|key|ref)$/]",
+        "message": "<Radio> 에 없는 속성이다. 쓸 수 있는 속성: name, value, checked, defaultChecked, disabled, onChange, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Toggle'] > JSXAttribute > JSXIdentifier[name!=/^(?:checked|disabled|onChange|label|key|ref)$/]",
+        "message": "<Toggle> 에 없는 속성이다. 쓸 수 있는 속성: checked, disabled, onChange, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SearchInput'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|defaultValue|placeholder|onChange|onKeyDown|key|ref)$/]",
+        "message": "<SearchInput> 에 없는 속성이다. 쓸 수 있는 속성: value, defaultValue, placeholder, onChange, onKeyDown."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FormField'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|htmlFor|layout|labelWidth|full|required|help|error|children|key|ref)$/]",
+        "message": "<FormField> 에 없는 속성이다. 쓸 수 있는 속성: label, htmlFor, layout, labelWidth, full, required, help, error, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FormField'] > JSXAttribute[name.name='layout'] > Literal[value!=/^(?:stack|inline)$/]",
+        "message": "<FormField> layout 는 'stack' | 'inline' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FormGrid'] > JSXAttribute > JSXIdentifier[name!=/^(?:cols|children|key|ref)$/]",
+        "message": "<FormGrid> 에 없는 속성이다. 쓸 수 있는 속성: cols, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FormActions'] > JSXAttribute > JSXIdentifier[name!=/^(?:mt|children|key|ref)$/]",
+        "message": "<FormActions> 에 없는 속성이다. 쓸 수 있는 속성: mt, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Table'] > JSXAttribute > JSXIdentifier[name!=/^(?:columns|rows|rowKey|striped|hover|onRowClick|empty|key|ref)$/]",
+        "message": "<Table> 에 없는 속성이다. 쓸 수 있는 속성: columns, rows, rowKey, striped, hover, onRowClick, empty."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Descriptions'] > JSXAttribute > JSXIdentifier[name!=/^(?:items|columns|key|ref)$/]",
+        "message": "<Descriptions> 에 없는 속성이다. 쓸 수 있는 속성: items, columns."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Pagination'] > JSXAttribute > JSXIdentifier[name!=/^(?:page|totalPages|onChange|window|key|ref)$/]",
+        "message": "<Pagination> 에 없는 속성이다. 쓸 수 있는 속성: page, totalPages, onChange, window."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PageHeader'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|count|actions|key|ref)$/]",
+        "message": "<PageHeader> 에 없는 속성이다. 쓸 수 있는 속성: title, count, actions."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Toolbar'] > JSXAttribute > JSXIdentifier[name!=/^(?:search|children|key|ref)$/]",
+        "message": "<Toolbar> 에 없는 속성이다. 쓸 수 있는 속성: search, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Dropdown'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|variant|items|open|inline|key|ref)$/]",
+        "message": "<Dropdown> 에 없는 속성이다. 쓸 수 있는 속성: label, variant, items, open, inline."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Dropdown'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|secondary|success|info|warning|danger|light|dark|default)$/]",
+        "message": "<Dropdown> variant 는 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'light' | 'dark' | 'default' 중 하나."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Breadcrumb'] > JSXAttribute > JSXIdentifier[name!=/^(?:items|key|ref)$/]",
+        "message": "<Breadcrumb> 에 없는 속성이다. 쓸 수 있는 속성: items."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Modal'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|title|onClose|footer|inline|children|key|ref)$/]",
+        "message": "<Modal> 에 없는 속성이다. 쓸 수 있는 속성: open, title, onClose, footer, inline, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Drawer'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|title|onClose|footer|destroyOnClose|inline|children|key|ref)$/]",
+        "message": "<Drawer> 에 없는 속성이다. 쓸 수 있는 속성: open, title, onClose, footer, destroyOnClose, inline, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Sidebar'] > JSXAttribute > JSXIdentifier[name!=/^(?:brand|user|search|sections|activeKey|onSelect|static|key|ref)$/]",
+        "message": "<Sidebar> 에 없는 속성이다. 쓸 수 있는 속성: brand, user, search, sections, activeKey, onSelect, static."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Navbar'] > JSXAttribute > JSXIdentifier[name!=/^(?:left|right|key|ref)$/]",
+        "message": "<Navbar> 에 없는 속성이다. 쓸 수 있는 속성: left, right."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Footer'] > JSXAttribute > JSXIdentifier[name!=/^(?:left|right|key|ref)$/]",
+        "message": "<Footer> 에 없는 속성이다. 쓸 수 있는 속성: left, right."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ContentHeader'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|breadcrumb|key|ref)$/]",
+        "message": "<ContentHeader> 에 없는 속성이다. 쓸 수 있는 속성: title, breadcrumb."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PageBox'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|key|ref)$/]",
+        "message": "<PageBox> 에 없는 속성이다. 쓸 수 있는 속성: children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AdminLayout'] > JSXAttribute > JSXIdentifier[name!=/^(?:sidebar|navbar|header|footer|collapsed|children|key|ref)$/]",
+        "message": "<AdminLayout> 에 없는 속성이다. 쓸 수 있는 속성: sidebar, navbar, header, footer, collapsed, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Avatar'] > JSXAttribute > JSXIdentifier[name!=/^(?:src|alt|size|key|ref)$/]",
+        "message": "<Avatar> 에 없는 속성이다. 쓸 수 있는 속성: src, alt, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Avatar'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
+        "message": "<Avatar> size 는 'sm' | 'md' 중 하나."
       }
-    ]
-  },
-  "overrides": [
-    {
-      "files": [
-        "**/index.js"
-      ],
-      "rules": {
-        "no-restricted-imports": "off"
-      }
-    }
-  ],
-  "x-omelette": {
-    "components": {
-      "Button": {
-        "replaces": []
-      },
-      "Card": {
-        "replaces": []
-      },
-      "Drawer": {
-        "replaces": []
-      },
-      "Footer": {
-        "replaces": []
-      },
-      "Navbar": {
-        "replaces": []
-      },
-      "Sidebar": {
-        "replaces": []
-      },
-      "SmallBox": {
-        "replaces": []
-      }
-    },
-    "tokens": [
-      "--app-bg",
-      "--black",
-      "--blue",
-      "--border-color",
-      "--border-color-light",
-      "--breadcrumb-font-size",
-      "--breadcrumb-link",
-      "--breadcrumb-separator",
-      "--breadcrumb-text",
-      "--btn-font-size",
-      "--btn-font-size-sm",
-      "--btn-font-weight",
-      "--btn-padding",
-      "--btn-padding-sm",
-      "--btn-radius",
-      "--btn-radius-sm",
-      "--content-bg",
-      "--cyan",
-      "--danger",
-      "--danger-hover",
-      "--dark",
-      "--drawer-width",
-      "--dropdown-bg",
-      "--dropdown-border",
-      "--dropdown-divider",
-      "--dropdown-item-active-bg",
-      "--dropdown-item-active-text",
-      "--dropdown-item-hover-bg",
-      "--dropdown-item-padding",
-      "--dropdown-radius",
-      "--dropdown-shadow",
-      "--empty-icon-color",
-      "--empty-icon-size",
-      "--empty-text-color",
-      "--empty-text-size",
-      "--font-body",
-      "--font-icon",
-      "--font-mono",
-      "--footer-bg",
-      "--footer-border",
-      "--footer-height",
-      "--form-item-margin-bottom",
-      "--form-label-padding-bottom",
-      "--form-max-width",
-      "--fs-base",
-      "--fs-h1",
-      "--fs-h2",
-      "--fs-h3",
-      "--fs-h4",
-      "--fs-h5",
-      "--fs-h6",
-      "--fs-lg",
-      "--fs-sm",
-      "--fs-ui",
-      "--fs-xs",
-      "--fuchsia",
-      "--fw-bold",
-      "--fw-light",
-      "--fw-regular",
-      "--fw-semibold",
-      "--gray-100",
-      "--gray-200",
-      "--gray-300",
-      "--gray-400",
-      "--gray-500",
-      "--gray-600",
-      "--gray-700",
-      "--gray-800",
-      "--gray-900",
-      "--green",
-      "--indigo",
-      "--info",
-      "--info-hover",
-      "--input-border",
-      "--input-focus-border",
-      "--insp-fail",
-      "--insp-pass",
-      "--insp-pending",
-      "--lh-base",
-      "--lh-heading",
-      "--lh-tight",
-      "--light",
-      "--lightblue",
-      "--lime",
-      "--maroon",
-      "--modal-body-padding",
-      "--modal-footer-padding",
-      "--modal-header-padding",
-      "--modal-radius",
-      "--modal-title-size",
-      "--modal-title-weight",
-      "--modal-width",
-      "--navbar-bg",
-      "--navbar-border",
-      "--navbar-height",
-      "--navy",
-      "--olive",
-      "--orange",
-      "--pagination-active-bg",
-      "--pagination-active-text",
-      "--pagination-border",
-      "--pagination-hover-bg",
-      "--pagination-radius",
-      "--pink",
-      "--primary",
-      "--primary-active",
-      "--primary-hover",
-      "--purple",
-      "--radius",
-      "--radius-circle",
-      "--radius-lg",
-      "--radius-pill",
-      "--radius-sm",
-      "--red",
-      "--secondary",
-      "--shadow",
-      "--shadow-card",
-      "--shadow-lg",
-      "--shadow-md",
-      "--shadow-navbar",
-      "--shadow-sm",
-      "--shadow-xl",
-      "--sidebar-active-bg",
-      "--sidebar-active-text",
-      "--sidebar-bg",
-      "--sidebar-collapsed-width",
-      "--sidebar-divider",
-      "--sidebar-hover-bg",
-      "--sidebar-item-margin",
-      "--sidebar-item-radius",
-      "--sidebar-scrollbar-thumb",
-      "--sidebar-scrollbar-width",
-      "--sidebar-search-bg",
-      "--sidebar-search-border",
-      "--sidebar-text",
-      "--sidebar-text-muted",
-      "--sidebar-width",
-      "--skeleton-bg",
-      "--skeleton-radius",
-      "--skeleton-shine",
-      "--sp-0",
-      "--sp-1",
-      "--sp-2",
-      "--sp-3",
-      "--sp-4",
-      "--sp-5",
-      "--success",
-      "--success-hover",
-      "--table-cell-padding",
-      "--table-header-bg",
-      "--table-header-border",
-      "--table-header-weight",
-      "--table-hover-bg",
-      "--table-row-border",
-      "--table-stripe-bg",
-      "--tag-default-bg",
-      "--tag-default-text",
-      "--tag-font-size",
-      "--tag-font-weight",
-      "--tag-padding",
-      "--tag-radius",
-      "--tag-soft-danger-bg",
-      "--tag-soft-danger-text",
-      "--tag-soft-dark-bg",
-      "--tag-soft-dark-text",
-      "--tag-soft-font-weight",
-      "--tag-soft-info-bg",
-      "--tag-soft-info-text",
-      "--tag-soft-primary-bg",
-      "--tag-soft-primary-text",
-      "--tag-soft-secondary-bg",
-      "--tag-soft-secondary-text",
-      "--tag-soft-success-bg",
-      "--tag-soft-success-text",
-      "--tag-soft-warning-bg",
-      "--tag-soft-warning-text",
-      "--teal",
-      "--text-body",
-      "--text-heading",
-      "--text-link",
-      "--text-link-hover",
-      "--text-muted",
-      "--toggle-bg",
-      "--toggle-bg-checked",
-      "--toggle-bg-disabled",
-      "--toggle-height",
-      "--toggle-radius",
-      "--toggle-thumb-bg",
-      "--toggle-thumb-offset",
-      "--toggle-thumb-shadow",
-      "--toggle-thumb-size",
-      "--toggle-transition",
-      "--toggle-width",
-      "--toolbar-gap",
-      "--toolbar-margin-bottom",
-      "--tooltip-bg",
-      "--tooltip-font-size",
-      "--tooltip-padding",
-      "--tooltip-radius",
-      "--tooltip-text",
-      "--warning",
-      "--warning-hover",
-      "--white",
-      "--yellow"
-    ],
-    "tokenKinds": {
-      "--primary": "color",
-      "--secondary": "color",
-      "--success": "color",
-      "--info": "color",
-      "--warning": "color",
-      "--danger": "color",
-      "--light": "color",
-      "--dark": "color",
-      "--primary-hover": "color",
-      "--primary-active": "color",
-      "--success-hover": "color",
-      "--danger-hover": "color",
-      "--info-hover": "color",
-      "--warning-hover": "color",
-      "--blue": "color",
-      "--indigo": "color",
-      "--purple": "color",
-      "--pink": "color",
-      "--red": "color",
-      "--orange": "color",
-      "--yellow": "color",
-      "--green": "color",
-      "--teal": "color",
-      "--cyan": "color",
-      "--lightblue": "color",
-      "--navy": "color",
-      "--olive": "color",
-      "--lime": "color",
-      "--fuchsia": "color",
-      "--maroon": "color",
-      "--white": "color",
-      "--gray-100": "color",
-      "--gray-200": "color",
-      "--gray-300": "color",
-      "--gray-400": "color",
-      "--gray-500": "color",
-      "--gray-600": "color",
-      "--gray-700": "color",
-      "--gray-800": "color",
-      "--gray-900": "color",
-      "--black": "color",
-      "--sidebar-bg": "color",
-      "--sidebar-hover-bg": "color",
-      "--sidebar-text": "font",
-      "--sidebar-text-muted": "font",
-      "--sidebar-active-bg": "color",
-      "--sidebar-active-text": "font",
-      "--sidebar-divider": "color",
-      "--sidebar-search-bg": "color",
-      "--sidebar-search-border": "color",
-      "--sidebar-item-radius": "radius",
-      "--sidebar-item-margin": "spacing",
-      "--sidebar-scrollbar-width": "spacing",
-      "--sidebar-scrollbar-thumb": "color",
-      "--app-bg": "color",
-      "--content-bg": "color",
-      "--navbar-bg": "color",
-      "--navbar-border": "color",
-      "--footer-bg": "color",
-      "--footer-border": "color",
-      "--text-body": "font",
-      "--text-muted": "font",
-      "--text-heading": "font",
-      "--text-link": "font",
-      "--text-link-hover": "font",
-      "--border-color": "color",
-      "--border-color-light": "color",
-      "--input-border": "color",
-      "--input-focus-border": "color",
-      "--font-body": "font",
-      "--font-mono": "font",
-      "--font-icon": "font",
-      "--fs-base": "spacing",
-      "--fs-ui": "spacing",
-      "--fs-h1": "spacing",
-      "--fs-h2": "spacing",
-      "--fs-h3": "spacing",
-      "--fs-h4": "spacing",
-      "--fs-h5": "spacing",
-      "--fs-h6": "spacing",
-      "--fs-sm": "spacing",
-      "--fs-xs": "spacing",
-      "--fs-lg": "spacing",
-      "--fw-light": "font",
-      "--fw-regular": "font",
-      "--fw-semibold": "font",
-      "--fw-bold": "font",
-      "--lh-base": "other",
-      "--lh-tight": "other",
-      "--lh-heading": "other",
-      "--sp-0": "spacing",
-      "--sp-1": "spacing",
-      "--sp-2": "spacing",
-      "--sp-3": "spacing",
-      "--sp-4": "spacing",
-      "--sp-5": "spacing",
-      "--radius-sm": "radius",
-      "--radius": "radius",
-      "--radius-lg": "radius",
-      "--radius-pill": "radius",
-      "--radius-circle": "radius",
-      "--shadow-sm": "shadow",
-      "--shadow": "shadow",
-      "--shadow-md": "shadow",
-      "--shadow-lg": "shadow",
-      "--shadow-xl": "shadow",
-      "--shadow-card": "shadow",
-      "--shadow-navbar": "shadow",
-      "--sidebar-width": "spacing",
-      "--sidebar-collapsed-width": "spacing",
-      "--navbar-height": "spacing",
-      "--footer-height": "spacing",
-      "--drawer-width": "spacing",
-      "--table-cell-padding": "spacing",
-      "--table-header-bg": "color",
-      "--table-header-weight": "font",
-      "--table-header-border": "other",
-      "--table-row-border": "other",
-      "--table-stripe-bg": "color",
-      "--table-hover-bg": "color",
-      "--tag-font-size": "font",
-      "--tag-font-weight": "font",
-      "--tag-padding": "spacing",
-      "--tag-radius": "radius",
-      "--tag-default-bg": "color",
-      "--tag-default-text": "font",
-      "--tag-soft-font-weight": "font",
-      "--tag-soft-primary-bg": "color",
-      "--tag-soft-primary-text": "font",
-      "--tag-soft-secondary-bg": "color",
-      "--tag-soft-secondary-text": "font",
-      "--tag-soft-success-bg": "color",
-      "--tag-soft-success-text": "font",
-      "--tag-soft-info-bg": "color",
-      "--tag-soft-info-text": "font",
-      "--tag-soft-warning-bg": "color",
-      "--tag-soft-warning-text": "font",
-      "--tag-soft-danger-bg": "color",
-      "--tag-soft-danger-text": "font",
-      "--tag-soft-dark-bg": "color",
-      "--tag-soft-dark-text": "font",
-      "--form-item-margin-bottom": "spacing",
-      "--form-label-padding-bottom": "spacing",
-      "--form-max-width": "spacing",
-      "--toggle-width": "spacing",
-      "--toggle-height": "spacing",
-      "--toggle-radius": "radius",
-      "--toggle-thumb-size": "spacing",
-      "--toggle-thumb-offset": "spacing",
-      "--toggle-bg": "color",
-      "--toggle-bg-checked": "color",
-      "--toggle-bg-disabled": "color",
-      "--toggle-thumb-bg": "color",
-      "--toggle-thumb-shadow": "shadow",
-      "--toggle-transition": "other",
-      "--modal-width": "spacing",
-      "--modal-radius": "radius",
-      "--modal-header-padding": "spacing",
-      "--modal-body-padding": "spacing",
-      "--modal-footer-padding": "spacing",
-      "--modal-title-size": "spacing",
-      "--modal-title-weight": "font",
-      "--pagination-border": "other",
-      "--pagination-radius": "radius",
-      "--pagination-active-bg": "color",
-      "--pagination-active-text": "font",
-      "--pagination-hover-bg": "color",
-      "--btn-padding": "spacing",
-      "--btn-padding-sm": "spacing",
-      "--btn-font-size": "font",
-      "--btn-font-size-sm": "font",
-      "--btn-radius": "radius",
-      "--btn-radius-sm": "radius",
-      "--btn-font-weight": "font",
-      "--insp-pass": "color",
-      "--insp-fail": "color",
-      "--insp-pending": "color",
-      "--tooltip-bg": "color",
-      "--tooltip-text": "font",
-      "--tooltip-font-size": "font",
-      "--tooltip-padding": "spacing",
-      "--tooltip-radius": "radius",
-      "--skeleton-bg": "color",
-      "--skeleton-shine": "color",
-      "--skeleton-radius": "radius",
-      "--dropdown-bg": "color",
-      "--dropdown-border": "other",
-      "--dropdown-shadow": "shadow",
-      "--dropdown-radius": "radius",
-      "--dropdown-item-padding": "spacing",
-      "--dropdown-item-hover-bg": "color",
-      "--dropdown-item-active-bg": "color",
-      "--dropdown-item-active-text": "font",
-      "--dropdown-divider": "color",
-      "--breadcrumb-font-size": "font",
-      "--breadcrumb-text": "font",
-      "--breadcrumb-link": "color",
-      "--breadcrumb-separator": "other",
-      "--toolbar-gap": "spacing",
-      "--toolbar-margin-bottom": "spacing",
-      "--empty-icon-size": "spacing",
-      "--empty-icon-color": "color",
-      "--empty-text-color": "font",
-      "--empty-text-size": "font"
-    },
-    "fontFamilies": [
-      "Font Awesome 5 Brands",
-      "Font Awesome 5 Free",
-      "Font Awesome 6 Brands",
-      "Font Awesome 6 Free",
-      "Pretendard"
     ]
   }
 }

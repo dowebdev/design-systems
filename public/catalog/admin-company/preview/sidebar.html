@@ -1,41 +1,22 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Sidebar" subtitle="Dark multi-level sidebar" viewport="700x380" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Sidebar</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin:0; background:#f4f6f9; font-family: var(--font-body); }
-  .sidebar { width: 250px; background:#343a40; color:#c2c7d0; min-height: 360px; padding-bottom: 12px; }
-  .brand { display:flex; align-items:center; gap:10px; padding: 12px 16px; border-bottom: 1px solid #4b545c; }
-  .brand img { width:33px; height:33px; border-radius:50%; opacity:0.8; }
-  .brand span { color: rgba(255,255,255,0.8); font-weight:300; font-size: 18px; }
-  .user { display:flex; gap: 10px; align-items:center; padding: 12px 16px; border-bottom: 1px solid #4f5962; }
-  .user img { width:32px; height:32px; border-radius:50%; }
-  .user span { font-size: 14px; color:#c2c7d0; }
-  .nav { padding: 8px; }
-  .item { display:flex; align-items:center; gap:10px; padding: 8px 12px; border-radius: 4px; font-size: 14px; color:#c2c7d0; cursor:pointer; margin: 2px 0; }
-  .item:hover { background: #494e53; color:#fff; }
-  .item.active { background:rgba(255,255,255,0.9); color:#343a40; box-shadow: 0 1px 2px rgba(0,0,0,0.24), 0 1px 3px rgba(0,0,0,0.12); }
-  .item i { width:18px; text-align:center; font-size: 16px; }
-  .badge { margin-left:auto; font-size: 11px; padding: 2px 6px; background:#17a2b8; color:#fff; border-radius: 10rem; }
-  .badge.red { background:#dc3545; }
-</style>
-</head>
-<body>
-  <div class="sidebar">
-    <div class="brand"><img src="../assets/AdminLTELogo.png"><span>AdminLTE 3</span></div>
-    <div class="user"><img src="../assets/user2-160x160.jpg"><span>Alexander Pierce</span></div>
-    <div class="nav">
-      <div class="item active"><i class="fas fa-tachometer-alt"></i>Dashboard</div>
-      <div class="item"><i class="fas fa-th"></i>Widgets <span class="badge red">New</span></div>
-      <div class="item"><i class="fas fa-copy"></i>Layout <span class="badge">6</span></div>
-      <div class="item"><i class="fas fa-chart-pie"></i>Charts</div>
-      <div class="item"><i class="fas fa-tree"></i>UI Elements</div>
-      <div class="item"><i class="fas fa-edit"></i>Forms</div>
-    </div>
-  </div>
-</body>
-</html>
+<!-- @dsCard group="Components" name="Sidebar" subtitle="Sidebar — 어두운 사이드바, 고른 메뉴 흰 바탕, 하위 메뉴" viewport="700x380" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Sidebar</title><script src="_card.js"></script></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const [active, setActive] = React.useState("dash");
+  return h("div", { className: "c-row" }, h(ui.Sidebar, {
+    static: true, activeKey: active, onSelect: setActive,
+    brand: { name: "관리자", logo: "../assets/AdminLTELogo.png" },
+    user: { name: "홍길동", avatar: "../assets/user2-160x160.jpg" },
+    sections: [{ items: [
+      { key: "dash", label: "대시보드", icon: "fas fa-tachometer-alt" },
+      { key: "member", label: "회원 관리", icon: "fas fa-users", badge: { text: "New", tone: "danger" }, children: [
+        { key: "member-list", label: "회원 목록" }, { key: "member-grade", label: "등급 설정" }] },
+      { key: "order", label: "주문", icon: "fas fa-copy", badge: { text: "6", tone: "info" } },
+      { key: "stats", label: "통계", icon: "fas fa-chart-pie" },
+      { key: "setting", label: "설정", icon: "fas fa-cog" },
+    ] }],
+  }));
+}, { bg: "app", pad: 0 });
+</script></body></html>

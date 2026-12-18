@@ -1,27 +1,14 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Info Box" subtitle="Icon + label + number widget" viewport="700x220" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Info Box</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin: 20px; background: #f4f6f9; font-family: var(--font-body); }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .info-box { display: flex; min-height: 80px; background:#fff; border-radius:0.25rem; box-shadow:0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); overflow: hidden; }
-  .info-box-icon { width: 70px; display:flex; align-items:center; justify-content:center; font-size: 30px; color:#fff; }
-  .info-box-content { padding: 5px 10px; flex: 1; display:flex; flex-direction:column; justify-content:center; }
-  .info-box-text { text-transform: uppercase; font-size: 14px; font-weight: 700; color: #6c757d; }
-  .info-box-number { font-size: 1.5rem; font-weight: 700; color: #1f2d3d; }
-</style>
-</head>
-<body>
-  <div class="grid">
-    <div class="info-box"><div class="info-box-icon" style="background:#dc3545">♥</div><div class="info-box-content"><span class="info-box-text">Likes</span><span class="info-box-number">1,410</span></div></div>
-    <div class="info-box"><div class="info-box-icon" style="background:#28a745">★</div><div class="info-box-content"><span class="info-box-text">Bookmarks</span><span class="info-box-number">410</span></div></div>
-    <div class="info-box"><div class="info-box-icon" style="background:#ffc107;color:#1f2d3d">📁</div><div class="info-box-content"><span class="info-box-text">Uploads</span><span class="info-box-number">13,648</span></div></div>
-    <div class="info-box"><div class="info-box-icon" style="background:#17a2b8">⚑</div><div class="info-box-content"><span class="info-box-text">Comments</span><span class="info-box-number">93,139</span></div></div>
-  </div>
-</body>
-</html>
+<!-- @dsCard group="Components" name="Info Box" subtitle="InfoBox — 아이콘 + 이름 + 숫자" viewport="700x220" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Info Box</title><script src="_card.js"></script></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const { Grid, InfoBox } = ui;
+  return h(Grid, { cols: 2, gap: 3 },
+    h(InfoBox, { tone: "danger", icon: "fas fa-heart", label: "좋아요", value: "1,410" }),
+    h(InfoBox, { tone: "success", icon: "fas fa-star", label: "북마크", value: "410" }),
+    h(InfoBox, { tone: "warning", icon: "fas fa-folder", label: "업로드", value: "13,648" }),
+    h(InfoBox, { tone: "info", icon: "fas fa-flag", label: "댓글", value: "93,139" }));
+}, { bg: "app" });
+</script></body></html>

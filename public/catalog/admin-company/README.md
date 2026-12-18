@@ -13,24 +13,30 @@ A recreation of the **AdminLTE v3** admin dashboard design system — Bootstrap 
 
 - `README.md` — this file
 - `CHECKLIST.md` — **application & verification checklist (read first)**
-- `colors_and_type.css` — design tokens (CSS variables for colors, compact admin type, spacing, shadows, radii, plus table/tag/form/modal/pagination/button token sets)
+- `styles.css` — **single entry point**: fonts + tokens + `components/ui.css`
+- `colors_and_type.css` — design tokens (CSS variables for colors, compact admin type, spacing, shadows, radii, plus table/tag/form/modal/pagination/button/component token sets). The only source of values
+- `components/` — **element styles and React elements** (see below). Usage table: `components/README.md` (Korean)
 - `fonts/` — `fonts.css` loads Pretendard (9 weights) + Font Awesome 6 Free, all vendored locally (woff2 + CSS)
 - `assets/` — logo (`AdminLTELogo.png`), sample avatar (`user2-160x160.jpg`)
-- `preview/` — small HTML cards rendered in the Design System tab
-- `ui_kits/adminlte/` — full UI kit recreation (Dashboard v1)
+- `preview/` — 36 sample cards. Each card is drawn only with `components/` elements via `preview/_card.js` (token cards add `preview/_tokens.css`)
+- `ui_kits/adminlte/index.html` — full admin dashboard assembled only from `components/` elements
+- `tools/build-meta.mjs` — regenerates `_ds_manifest.json` (card list read by the design-system site) and `_adherence.oxlintrc.json` (prop lint rules)
 - `SKILL.md` — agent skill manifest
 
 ## Components
 
-React components exposed on `window.Company_019ddd` (source in `ui_kits/adminlte/`):
+Element styles live in **one place**: `components/ui.css` (classes start with `c-`, values come only from tokens).
+React elements live in `components/company-ui.js` — no build step; browsers get `window.CompanyUI`, bundlers `import` it. Types: `components/company-ui.d.ts`.
 
-- **Sidebar** — dark sidebar with brand, user panel, search, and nav sections
-- **Navbar** — light top navbar
-- **Footer** — page footer (copyright + version)
-- **SmallBox** — KPI tile (`.small-box`)
-- **Card** — card with optional accent top border and footer
-- **Button** — Bootstrap 4 + AdminLTE button system
-- **Drawer** — right-side form drawer (720px) for 7+ field forms; footer buttons 취소 → 삭제 → 저장
+- **Layout & text** — Row, Stack, Grid, Col, Text, Icon
+- **Buttons** — Button (8 colors + default + link, outline, lg·sm·xs), InspectionButton (pass·fail·pending)
+- **Display** — Badge, Tag, Alert, Card, SmallBox, InfoBox, Progress, Skeleton, EmptyState, Tooltip
+- **Forms** — Input, Textarea, Select, Checkbox, Radio, Toggle, SearchInput, FormField, FormGrid, FormActions
+- **Lists** — Table, Descriptions, Pagination, PageHeader, Toolbar, Dropdown, Breadcrumb
+- **Overlays** — Modal (≤6 fields, 480px), Drawer (≥7 fields, 720px; footer 취소 → 삭제 → 저장)
+- **Admin shell** — AdminLayout, Sidebar, Navbar, Footer, ContentHeader, PageBox, Avatar
+
+Menus, user names and copy are props — nothing is hard-coded. If a shape is missing, add a prop/element to `components/` (and its README table) instead of styling a screen, then run `node tools/build-meta.mjs`.
 
 See `preview/view-mode.html` for the **detail ↔ edit (view-mode-first)** pattern and `preview/drawer.html` for the drawer form.
 

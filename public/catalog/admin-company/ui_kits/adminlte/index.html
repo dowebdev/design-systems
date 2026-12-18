@@ -1,254 +1,111 @@
 <!DOCTYPE html>
-<!-- @dsCard group="UI Kit — Adminlte" name="AdminLTE Dashboard v1" subtitle="Full UI kit — sidebar + navbar + KPI tiles + cards" viewport="1600x900" -->
-<html lang="en">
+<!-- @dsCard group="UI Kit — Adminlte" name="AdminLTE Dashboard" subtitle="관리자 틀 전체 — Sidebar + Navbar + KPI 타일 + 표 + 카드 (CompanyUI 요소만 사용)" viewport="1600x900" -->
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>AdminLTE Dashboard v1</title>
-<link rel="stylesheet" href="../../fonts/fonts.css">
-<link rel="stylesheet" href="../../colors_and_type.css">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--app-bg); font-family: var(--font-body); color: var(--text-body); }
-  .layout { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
-
-  /* Sidebar */
-  .sidebar { background: var(--sidebar-bg); color: var(--sidebar-text); box-shadow: 0 14px 28px rgba(0,0,0,.25), 0 10px 10px rgba(0,0,0,.22); position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; }
-  .sidebar::-webkit-scrollbar { width: var(--sidebar-scrollbar-width); } .sidebar::-webkit-scrollbar-thumb { background: var(--sidebar-scrollbar-thumb); }
-  .sidebar .brand { display:flex; align-items:center; gap:10px; padding: 12px 16px; border-bottom: 1px solid var(--sidebar-divider); }
-  .sidebar .brand img { width: 33px; height: 33px; border-radius: 50%; opacity: 0.8; box-shadow: 0 6px 6px rgba(0,0,0,.23), 0 10px 20px rgba(0,0,0,.19); }
-  .sidebar .brand span { color: rgba(255,255,255,0.8); font-weight: var(--fw-light); font-size: 20px; }
-  .sidebar .user-panel { display:flex; gap:10px; align-items:center; padding: 12px 16px; border-bottom: 1px solid var(--sidebar-divider); }
-  .sidebar .user-panel img { width: 32px; height: 32px; border-radius: 50%; box-shadow: var(--shadow-sm); }
-  .sidebar .user-panel span { font-size: var(--fs-ui); color: var(--sidebar-text); }
-  .sidebar .search { display: flex; padding: 10px 8px; gap: 0; }
-  .sidebar .search input { flex: 1; background: var(--sidebar-search-bg); border: 1px solid var(--sidebar-search-border); border-right: 0; color: var(--white); padding: 7px 10px; border-radius: var(--radius) 0 0 var(--radius); font-family: inherit; font-size: var(--fs-ui); outline: none; }
-  .sidebar .search input::placeholder { color: #939ba2; }
-  .sidebar .search button { background: var(--sidebar-search-bg); border: 1px solid var(--sidebar-search-border); color: var(--white); padding: 0 14px; border-radius: 0 var(--radius) var(--radius) 0; cursor: pointer; }
-  .sidebar .nav { padding: 0 8px 16px; }
-  .sidebar .nav-section { padding: 12px 12px 6px; font-size: var(--fs-ui); color: var(--sidebar-text-muted); text-transform: uppercase; letter-spacing: 0.02em; }
-  .sidebar .nav-item { display:flex; align-items:center; gap:10px; padding: 8px 12px; border-radius: var(--sidebar-item-radius); font-size: var(--fs-ui); color: var(--sidebar-text); cursor: pointer; user-select: none; margin: 2px 0; }
-  .sidebar .nav-item:hover { background: var(--sidebar-hover-bg); color: var(--white); }
-  .sidebar .nav-item.active { background: var(--sidebar-active-bg); color: var(--sidebar-active-text); }
-  .sidebar .nav-item.active-light { background: var(--sidebar-active-bg); color: var(--sidebar-active-text); }
-  .sidebar .nav-item i { width: 20px; text-align: center; font-size: 17.6px; }
-  .sidebar .nav-item .chevron { margin-left: auto; font-size: 14px; }
-  .sidebar .nav-item .badge { margin-left: auto; font-size: var(--tag-font-size); font-weight: var(--tag-font-weight); padding: 2px 6px; color: var(--white); border-radius: var(--tag-radius); }
-  .sidebar .nav-item.child { padding-left: 30px; font-size: 14px; }
-  .sidebar .nav-item.child i { font-size: 11px; }
-  .sidebar .nav-children { margin-bottom: 4px; }
-
-  /* Navbar */
-  .main { display: flex; flex-direction: column; min-height: 100vh; }
-  .navbar { background: var(--navbar-bg); height: var(--navbar-height); display: flex; align-items: center; padding: 0 16px; gap: 8px; box-shadow: var(--shadow-navbar); border-bottom: 1px solid var(--navbar-border); }
-  .navbar .nav-left, .navbar .nav-right { display: flex; align-items: center; gap: 6px; list-style: none; padding: 0; margin: 0; }
-  .navbar .nav-right { margin-left: auto; }
-  .navbar a { color: var(--text-heading); font-size: 15px; padding: 8px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; position: relative; }
-  .navbar a:hover { color: var(--primary); text-decoration: none; }
-  .navbar .nb-badge { position: absolute; top: 4px; right: 2px; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 10rem; }
-  .navbar .nb-badge.red { background: var(--danger); color: var(--white); }
-  .navbar .nb-badge.yellow { background: var(--warning); color: var(--text-heading); }
-
-  /* Content header */
-  .content-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px 6px; }
-  .content-header h1 { margin: 0; font-size: 1.8rem; font-weight: var(--fw-regular); color: var(--text-heading); }
-  .breadcrumb { font-size: var(--breadcrumb-font-size); color: var(--breadcrumb-text); }
-  .breadcrumb a { color: var(--breadcrumb-link); cursor: pointer; }
-
-  /* Content */
-  .content { padding: 8px 24px 24px; flex: 1; }
-  .row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
-  .col-3 { grid-column: span 3; }
-  .col-6 { grid-column: span 6; }
-  .col-8 { grid-column: span 8; }
-  .col-4 { grid-column: span 4; }
-
-  /* Small box */
-  .small-box { border-radius: var(--radius); color: var(--white); position: relative; overflow: hidden; box-shadow: var(--shadow-card); }
-  .small-box-inner { padding: 10px 14px; }
-  .small-box h3 { font-size: 2.2rem; font-weight: 700; margin: 0; line-height: 1.1; }
-  .small-box p { margin: 0; font-size: 16px; }
-  .small-box-icon { position: absolute; right: 10px; top: 8px; font-size: 70px; opacity: 0.18; }
-  .small-box-footer { display: block; padding: 6px 0; text-align: center; color: rgba(255,255,255,0.9); font-size: 13px; cursor: pointer; }
-
-  /* Card */
-  .card { background: var(--content-bg); border: 0; border-radius: var(--radius); box-shadow: var(--shadow-card); margin-bottom: 18px; }
-  .card-header { padding: 0.75rem 1.25rem; border-bottom: 1px solid rgba(0,0,0,.125); display: flex; align-items: center; justify-content: space-between; }
-  .card-title { font-size: 1.1rem; font-weight: var(--fw-regular); margin: 0; color: var(--text-heading); display: flex; align-items: center; gap: 6px; }
-  .card-tools { display: flex; gap: 2px; }
-  .card-tools button { background: transparent; border: 0; color: var(--text-muted); cursor: pointer; padding: 4px 8px; }
-  .card-tools button:hover { color: var(--text-heading); }
-  .card-body { padding: 1.25rem; }
-  .card-footer { padding: 0.75rem 1.25rem; background: var(--light); border-top: 1px solid rgba(0,0,0,.125); }
-
-  /* To-do list */
-  .todo-list { list-style: none; padding: 0; margin: 0; }
-  .todo-list li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-color-light); border-left: 0; border-right: 0; margin-top: -1px; }
-  .todo-list li:hover { background: var(--light); }
-  .todo-list .grip { color: var(--gray-500); cursor: grab; }
-  .todo-list .text { flex: 1; }
-  .todo-list .done { text-decoration: line-through; color: var(--text-muted); }
-  .todo-list .badge { font-size: var(--tag-font-size); font-weight: var(--tag-font-weight); padding: var(--tag-padding); border-radius: var(--tag-radius); color: var(--white); }
-  .badge-warning { background: var(--warning); color: var(--text-heading); }
-  .badge-success { background: var(--success); }
-  .badge-danger { background: var(--danger); }
-  .badge-info { background: var(--info); }
-  .badge-primary { background: var(--primary); }
-
-  /* Direct chat */
-  .chat { display: flex; flex-direction: column; gap: 14px; padding: 4px 0; }
-  .msg { display: flex; gap: 8px; }
-  .msg.right { flex-direction: row-reverse; }
-  .msg img { width: 40px; height: 40px; border-radius: 50%; }
-  .msg-body { max-width: 70%; }
-  .msg-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
-  .msg-meta .name { font-weight: var(--fw-bold); color: var(--text-heading); }
-  .msg-meta .time { color: var(--text-muted); }
-  .msg-text { background: #d2d6de; padding: 8px 12px; border-radius: var(--radius); font-size: var(--fs-ui); }
-  .msg.right .msg-text { background: var(--primary); color: var(--white); }
-
-  /* Footer */
-  .footer { background: var(--footer-bg); padding: 14px 24px; border-top: 1px solid var(--footer-border); display: flex; justify-content: space-between; font-size: var(--fs-ui); color: var(--text-muted); }
-  .footer a { color: var(--text-link); }
-
-  /* Buttons (used in toolbar) */
-  .btn { border: 1px solid transparent; padding: 0.375rem 0.75rem; font-size: 1rem; line-height: 1.5; border-radius: 0.25rem; cursor: pointer; font-family: inherit; }
-  .btn-primary { background: var(--primary); color: var(--white); border-color: var(--primary); }
-  .btn-sm { padding: 0.25rem 0.5rem; font-size: 0.875rem; }
-
-  /* Calendar widget */
-  .calendar { background: var(--success); color: var(--white); border-radius: var(--radius); padding: 14px; }
-  .calendar .head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 6px; }
-  .calendar table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .calendar th { font-weight: 400; padding: 4px; opacity: 0.85; }
-  .calendar td { text-align: center; padding: 4px; border-radius: 50%; }
-  .calendar td.today { background: var(--success-hover); font-weight: var(--fw-bold); }
-  .calendar td.muted { opacity: 0.5; }
-</style>
+<title>관리자 대시보드 — Company</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../../components/company-ui.js"></script>
 </head>
-<body>
+<body class="c-root">
 <div id="root"></div>
+<script>
+/* 이 화면은 스타일을 적지 않는다. 모양은 components/ui.css, 요소는 components/company-ui.js 에서 온다. */
+const h = React.createElement;
+const ui = window.CompanyUI;
+const { AdminLayout, Sidebar, Navbar, Footer, ContentHeader, Grid, Col, Stack, SmallBox, InfoBox, Card, Table, Tag,
+        Toolbar, Button, Pagination, Progress, Row, Text, Checkbox } = ui;
 
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-
-<script src="../../_ds_bundle.js"></script>
-
-<script type="text/babel">
-const { Sidebar, Navbar, Footer, SmallBox, Card, Button } = window.Company_019ddd;
+const ORDERS = [
+  { no: "OR-24081", customer: "김민준", item: "공기압축기 정기 점검", amount: "1,200,000", status: "완료" },
+  { no: "OR-24082", customer: "이서연", item: "냉각탑 부품 교체", amount: "860,000", status: "진행중" },
+  { no: "OR-24083", customer: "박지호", item: "컨베이어 벨트 교체", amount: "2,430,000", status: "대기" },
+  { no: "OR-24084", customer: "최수아", item: "센서 교정", amount: "310,000", status: "완료" },
+  { no: "OR-24085", customer: "정우진", item: "전력 계측 설치", amount: "1,780,000", status: "취소" },
+];
+const STATUS = { 완료: "success", 진행중: "info", 대기: "warning", 취소: "default" };
 
 function App() {
+  const [active, setActive] = React.useState("dash");
+  const [page, setPage] = React.useState(1);
   const [todos, setTodos] = React.useState([
-    { id: 1, text: "Design a nice theme", done: false, badge: { text: "2 mins", color: "danger" } },
-    { id: 2, text: "Make the theme responsive", done: true, badge: { text: "4 hours", color: "info" } },
-    { id: 3, text: "Let theme shine like a star", done: false, badge: { text: "1 day", color: "warning" } },
-    { id: 4, text: "Let theme shine like a star", done: false, badge: { text: "3 days", color: "success" } },
-    { id: 5, text: "Check messages and notifications", done: false, badge: { text: "1 week", color: "primary" } },
+    { id: 1, text: "월간 점검 보고서 작성", done: false, due: "오늘", tone: "danger" },
+    { id: 2, text: "신규 설비 등록 검토", done: true, due: "4시간", tone: "info" },
+    { id: 3, text: "협력사 계약 갱신", done: false, due: "1일", tone: "warning" },
+    { id: 4, text: "안전 교육 일정 공지", done: false, due: "3일", tone: "success" },
   ]);
-  const toggle = (id) => setTodos(todos.map(t => t.id === id ? { ...t, done: !t.done } : t));
+  const toggle = (id) => setTodos(todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
 
-  const [draft, setDraft] = React.useState("");
-  const [chat, setChat] = React.useState([
-    { side: "left", name: "Alexander Pierce", time: "23 Jan 2:00 pm", text: "Is this template really for free? That's unbelievable!", img: "../../assets/user2-160x160.jpg" },
-    { side: "right", name: "Sarah Bullock", time: "23 Jan 2:05 pm", text: "You better believe it!", img: "../../assets/user2-160x160.jpg" },
-    { side: "left", name: "Alexander Pierce", time: "23 Jan 5:37 pm", text: "Working with AdminLTE on a great new app! Wanna join?", img: "../../assets/user2-160x160.jpg" },
-  ]);
-  const send = () => {
-    if (!draft.trim()) return;
-    setChat([...chat, { side: "right", name: "You", time: "Just now", text: draft, img: "../../assets/user2-160x160.jpg" }]);
-    setDraft("");
-  };
-
-  return (
-    <div className="layout">
-      <Sidebar activeItem="Dashboard v1" />
-      <div className="main">
-        <Navbar />
-        <div className="content-header">
-          <h1>Dashboard</h1>
-          <div className="breadcrumb"><a>Home</a> / Dashboard v1</div>
-        </div>
-        <div className="content">
-          <div className="row">
-            <div className="col-3"><SmallBox value="150" label="New Orders" color="info" icon="fas fa-shopping-cart" /></div>
-            <div className="col-3"><SmallBox value="53" suffix="%" label="Bounce Rate" color="success" icon="fas fa-chart-bar" /></div>
-            <div className="col-3"><SmallBox value="44" label="User Registrations" color="warning" icon="fas fa-user-plus" /></div>
-            <div className="col-3"><SmallBox value="65" label="Unique Visitors" color="danger" icon="fas fa-chart-pie" /></div>
-          </div>
-
-          <div className="row" style={{ marginTop: 18 }}>
-            <div className="col-8">
-              <Card title={<><i className="fas fa-comments"></i> Direct Chat</>} accent="primary">
-                <div className="chat">
-                  {chat.map((m, i) => (
-                    <div key={i} className={`msg ${m.side === "right" ? "right" : ""}`}>
-                      <img src={m.img} alt="" />
-                      <div className="msg-body">
-                        <div className="msg-meta"><span className="name">{m.name}</span><span className="time">{m.time}</span></div>
-                        <div className="msg-text">{m.text}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
-                  <input
-                    value={draft}
-                    onChange={(e) => setDraft(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && send()}
-                    placeholder="Type Message ..."
-                    style={{ flex: 1, padding: "var(--btn-padding)", border: "1px solid var(--input-border)", borderRadius: "var(--radius)", fontFamily: "inherit", fontSize: 16 }}
-                  />
-                  <button className="btn btn-primary" onClick={send}>Send</button>
-                </div>
-              </Card>
-
-              <Card title={<><i className="fas fa-check"></i> To Do List</>} accent="info"
-                footer={<button className="btn btn-primary btn-sm" style={{ float: "right" }}><i className="fas fa-plus"></i> Add item</button>}>
-                <ul className="todo-list">
-                  {todos.map(t => (
-                    <li key={t.id}>
-                      <i className="fas fa-grip-vertical grip"></i>
-                      <input type="checkbox" checked={t.done} onChange={() => toggle(t.id)} />
-                      <span className={`text ${t.done ? "done" : ""}`}>{t.text}</span>
-                      <span className={`badge badge-${t.badge.color}`}><i className="far fa-clock" style={{ marginRight: 4 }}></i>{t.badge.text}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            </div>
-
-            <div className="col-4">
-              <Card title={<><i className="fas fa-map-marker-alt"></i> Visitors</>} accent="primary">
-                <div style={{ background: "var(--primary)", color: "var(--white)", padding: "30px 16px", borderRadius: "var(--radius)", textAlign: "center" }}>
-                  <i className="fas fa-globe-americas" style={{ fontSize: 80, opacity: 0.6 }}></i>
-                  <div style={{ marginTop: 12, opacity: 0.9 }}>Visitors map placeholder</div>
-                </div>
-              </Card>
-              <Card title={<><i className="fas fa-calendar-alt"></i> Calendar</>}>
-                <div className="calendar">
-                  <div className="head"><span>‹</span><span>October 2023</span><span>›</span></div>
-                  <table>
-                    <thead><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr></thead>
-                    <tbody>
-                      <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
-                      <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
-                      <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
-                      <tr><td>22</td><td className="today">23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
-                      <tr><td>29</td><td>30</td><td>31</td><td className="muted">1</td><td className="muted">2</td><td className="muted">3</td><td className="muted">4</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </Card>
-            </div>
-          </div>
-        </div>
-        <Footer />
-      </div>
-    </div>
+  return h(AdminLayout, {
+    sidebar: h(Sidebar, {
+      activeKey: active, onSelect: setActive, search: "메뉴 검색",
+      brand: { name: "관리자", logo: "../../assets/AdminLTELogo.png" },
+      user: { name: "홍길동", avatar: "../../assets/user2-160x160.jpg" },
+      sections: [
+        { items: [
+          { key: "dash", label: "대시보드", icon: "fas fa-tachometer-alt" },
+          { key: "order", label: "주문 관리", icon: "fas fa-shopping-cart", badge: { text: "5", tone: "info" }, children: [
+            { key: "order-list", label: "주문 목록" }, { key: "order-cancel", label: "취소·환불" }] },
+          { key: "member", label: "회원 관리", icon: "fas fa-users" },
+          { key: "equip", label: "설비 관리", icon: "fas fa-cogs", badge: { text: "New", tone: "danger" } },
+        ] },
+        { title: "운영", items: [
+          { key: "stats", label: "통계", icon: "fas fa-chart-pie" },
+          { key: "notice", label: "공지사항", icon: "fas fa-bullhorn" },
+          { key: "setting", label: "설정", icon: "fas fa-cog" },
+        ] },
+      ],
+    }),
+    navbar: h(Navbar, {
+      left: [{ key: "menu", icon: "fas fa-bars", ariaLabel: "메뉴 접기" }, { key: "home", label: "홈" }],
+      right: [
+        { key: "search", icon: "fas fa-search", ariaLabel: "검색" },
+        { key: "noti", icon: "fas fa-bell", ariaLabel: "알림", badge: { text: "15", tone: "warning" } },
+        { key: "full", icon: "fas fa-expand-arrows-alt", ariaLabel: "전체 화면" },
+      ],
+    }),
+    header: h(ContentHeader, { title: "대시보드", breadcrumb: [{ label: "홈" }, { label: "대시보드" }] }),
+    footer: h(Footer, { left: "Copyright © 우리기획. All rights reserved.", right: h("b", null, "Version 1.0") }),
+  },
+    h(Grid, { cols: 4, gap: 3 },
+      h(SmallBox, { tone: "info", value: "150", label: "신규 주문", icon: "fas fa-shopping-cart", more: "자세히" }),
+      h(SmallBox, { tone: "success", value: "53", suffix: "%", label: "처리율", icon: "fas fa-chart-bar", more: "자세히" }),
+      h(SmallBox, { tone: "warning", value: "44", label: "신규 가입", icon: "fas fa-user-plus", more: "자세히" }),
+      h(SmallBox, { tone: "danger", value: "65", label: "미처리 문의", icon: "fas fa-chart-pie", more: "자세히" })),
+    h(Grid, { cols: 12, gap: 3, mt: 3 },
+      h(Col, { span: 8 },
+        h(Stack, { gap: 3 },
+          h(Card, { title: "최근 주문", icon: "fas fa-list", accent: "primary", tools: true,
+            footer: h(Pagination, { page, totalPages: 8, onChange: setPage }) },
+            h(Toolbar, { search: { placeholder: "주문번호, 고객명 검색" } },
+              h(Button, { variant: "default", icon: "fas fa-download" }, "내려받기"),
+              h(Button, { icon: "fas fa-plus" }, "주문 등록")),
+            h(Table, { rowKey: "no", columns: [
+              { key: "no", title: "주문번호" }, { key: "customer", title: "고객" }, { key: "item", title: "내용" },
+              { key: "amount", title: "금액", align: "right" },
+              { key: "status", title: "상태", render: (r) => h(Tag, { tone: STATUS[r.status] }, r.status) },
+            ], rows: ORDERS })),
+          h(Card, { title: "할 일", icon: "fas fa-check", accent: "info", tools: true },
+            h(Table, { striped: false, rowKey: "id", columns: [
+              { key: "text", title: "할 일", render: (t) => h(Checkbox, { checked: t.done, onChange: () => toggle(t.id) }, h(Text, { strike: t.done, tone: t.done ? "muted" : undefined }, t.text)) },
+              { key: "due", title: "기한", align: "right", render: (t) => h(Tag, { tone: t.tone, icon: "far fa-clock" }, t.due) },
+            ], rows: todos })))),
+      h(Col, { span: 4 },
+        h(Stack, { gap: 3 },
+          h(InfoBox, { tone: "info", icon: "fas fa-server", label: "가동 설비", value: "128" }),
+          h(InfoBox, { tone: "warning", icon: "fas fa-tools", label: "점검 예정", value: "17" }),
+          h(InfoBox, { tone: "danger", icon: "fas fa-exclamation-triangle", label: "장애", value: "2" }),
+          h(Card, { title: "처리 현황", icon: "fas fa-tasks" },
+            h(Stack, { gap: 2 }, [["주문 처리", 72, "success"], ["문의 응답", 45, "info"], ["점검 완료", 88, "primary"], ["환불 처리", 20, "danger"]].map(([label, v, tone]) =>
+              h(Stack, { key: label, gap: 1 },
+                h(Row, { justify: "between" }, h(Text, { size: "sm" }, label), h(Text, { size: "sm", tone: "muted" }, v + "%")),
+                h(Progress, { value: v, tone, size: "sm", label }))))))))
   );
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
 </script>
 </body>
 </html>

@@ -1,44 +1,16 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Dropdown" subtitle="Open menu — items, active, divider (--dropdown tokens)" viewport="700x280" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Dropdown</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin: 24px; background: #fff; font-family: var(--font-body); color: #212529; }
-  .trigger { display: inline-flex; align-items: center; gap: 8px; background: #007bff; color: #fff; border: 0; padding: 0.375rem 0.75rem; border-radius: var(--radius); font-family: inherit; font-size: 14px; margin-bottom: 8px; }
-  .menu {
-    width: 220px;
-    background: var(--dropdown-bg);
-    border: var(--dropdown-border);
-    box-shadow: var(--dropdown-shadow);
-    border-radius: var(--dropdown-radius);
-    padding: 6px 0;
-  }
-  .item {
-    display: flex; align-items: center; gap: 10px;
-    padding: var(--dropdown-item-padding);
-    font-size: 14px; color: #212529; cursor: pointer;
-  }
-  .item i { width: 16px; text-align: center; color: #6c757d; }
-  .item:hover { background: var(--dropdown-item-hover-bg); }
-  .item.active { background: var(--dropdown-item-active-bg); color: var(--dropdown-item-active-text); }
-  .item.active i { color: #fff; }
-  .divider { height: 1px; background: var(--dropdown-divider); margin: 6px 0; }
-  .item.danger { color: #dc3545; }
-  .item.danger i { color: #dc3545; }
-</style>
-</head>
-<body>
-  <button class="trigger">Actions <i class="fas fa-angle-down"></i></button>
-  <div class="menu">
-    <div class="item active"><i class="fas fa-user"></i>프로필 보기</div>
-    <div class="item"><i class="fas fa-pen"></i>수정</div>
-    <div class="item"><i class="fas fa-copy"></i>복제</div>
-    <div class="divider"></div>
-    <div class="item danger"><i class="fas fa-trash"></i>삭제</div>
-  </div>
-</body>
-</html>
+<!-- @dsCard group="Components" name="Dropdown" subtitle="Dropdown — 항목·고른 항목·구분선·위험 (--dropdown 토큰)" viewport="700x280" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Dropdown</title><script src="_card.js"></script></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => h(ui.Dropdown, {
+  label: "작업", inline: true,
+  items: [
+    { key: "view", label: "프로필 보기", icon: "fas fa-user", active: true },
+    { key: "edit", label: "수정", icon: "fas fa-pen" },
+    { key: "copy", label: "복제", icon: "fas fa-copy" },
+    { divider: true },
+    { key: "del", label: "삭제", icon: "fas fa-trash", danger: true },
+  ],
+}));
+</script></body></html>

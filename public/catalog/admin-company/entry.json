@@ -26,6 +26,11 @@
     {
       "file": "CHECKLIST.md",
       "label": "체크리스트"
+    },
+    {
+      "file": "components/README.md",
+      "label": "요소·속성 사용표",
+      "group": "레퍼런스"
     }
   ]
 }

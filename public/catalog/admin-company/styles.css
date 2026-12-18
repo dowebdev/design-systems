@@ -1,5 +1,6 @@
-/* AdminLTE Design System — single entry point.
- * Import this one file and you get fonts + all design tokens.
+/* 관리자 디자인(Company) — 진입점 하나.
+ * 이 파일 하나만 불러오면 글꼴 + 토큰 + 요소 모양이 들어온다.
  */
 @import url("./fonts/fonts.css");
 @import url("./colors_and_type.css");
+@import url("./components/ui.css");

@@ -1,33 +1,12 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Colors" name="Gray Scale" subtitle="100→900 + black/white" viewport="700x130" -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Gray Scale</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body { margin: 0; padding: 20px; background: #fff; font-family: var(--font-body); }
-  .grid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 0; border-radius: 4px; overflow: hidden; }
-  .swatch { padding: 14px 8px; color: #fff; min-height: 70px; display: flex; flex-direction: column; justify-content: space-between; }
-  .swatch .name { font-weight: 700; font-size: 11px; }
-  .swatch .hex { font-family: var(--font-mono); font-size: 10px; opacity: 0.85; }
-  .dark-text { color: #212529; }
-</style>
-</head>
-<body>
-  <div class="grid">
-    <div class="swatch dark-text" style="background:#ffffff;border:1px solid #dee2e6"><div class="name">white</div><div class="hex">#ffffff</div></div>
-    <div class="swatch dark-text" style="background:#f8f9fa"><div class="name">100</div><div class="hex">#f8f9fa</div></div>
-    <div class="swatch dark-text" style="background:#e9ecef"><div class="name">200</div><div class="hex">#e9ecef</div></div>
-    <div class="swatch dark-text" style="background:#dee2e6"><div class="name">300</div><div class="hex">#dee2e6</div></div>
-    <div class="swatch dark-text" style="background:#ced4da"><div class="name">400</div><div class="hex">#ced4da</div></div>
-    <div class="swatch dark-text" style="background:#adb5bd"><div class="name">500</div><div class="hex">#adb5bd</div></div>
-    <div class="swatch" style="background:#6c757d"><div class="name">600</div><div class="hex">#6c757d</div></div>
-    <div class="swatch" style="background:#495057"><div class="name">700</div><div class="hex">#495057</div></div>
-    <div class="swatch" style="background:#343a40"><div class="name">800</div><div class="hex">#343a40</div></div>
-    <div class="swatch" style="background:#212529"><div class="name">900</div><div class="hex">#212529</div></div>
-    <div class="swatch" style="background:#000000"><div class="name">black</div><div class="hex">#000000</div></div>
-  </div>
-</body>
-</html>
+<!-- @dsCard group="Colors" name="Gray Scale" subtitle="회색 100→900 + 흰색·검정 (값은 토큰에서 읽음)" viewport="700x130" -->
+<html lang="ko"><head><meta charset="UTF-8"><title>Gray Scale</title><script src="_card.js"></script><link rel="stylesheet" href="_tokens.css"></head>
+<body><div id="root"></div>
+<script>
+card(({ h, ui }) => {
+  const names = ["white", "gray-100", "gray-200", "gray-300", "gray-400", "gray-500", "gray-600", "gray-700", "gray-800", "gray-900", "black"];
+  return h("div", { className: "t-strip", style: { "--count": names.length } }, names.map((n, i) =>
+    h("div", { key: n, className: "t-swatch t-swatch--flat" + (i <= 5 ? " t-swatch--ink" : ""), style: { "--swatch": "var(--" + n + ")" } },
+      h("span", { className: "t-swatch__name" }, n.replace("gray-", "")), h("span", { className: "t-swatch__value" }, tok("--" + n)))));
+}, { pad: 3 });
+</script></body></html>

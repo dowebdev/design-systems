@@ -269,12 +269,16 @@ function tool_list_systems() {
     $lines[] = '   미리보기: ' . $s['site'];
   }
   if (!count($index['systems'])) $lines[] = '(아직 MCP 로 제공되는 디자인 시스템이 없습니다)';
+  // 비대화 실행(예: codex exec)에서도 임의로 고르고 진행하지 않도록 멈춤 지시를 결과 안에 둔다 (#15)
+  $lines[] = '';
+  $lines[] = '[다음 행동] 여기서 멈추고, 위 목록을 사용자에게 보여 주며 "어느 스타일로 할까요?" 라고 물어보세요. 사용자가 이름을 이미 말했어도, 목록이 하나뿐이어도 "이 스타일로 할까요?" 라고 확인받으세요.';
+  $lines[] = '사용자의 답을 받기 전에는 get_design_system·get_install·get_component 를 부르거나 파일·화면을 만들지 마세요. 답을 받을 수 없는 실행이라면 목록과 질문으로 응답을 끝내세요.';
   return tool_result(implode("\n", $lines), array('systems' => $index['systems']));
 }
 
 function tool_get_system($args) {
   $m = require_system($args);
-  $lines = array($m['name'] . ' (버전 ' . $m['version'] . ')', $m['summary'], '미리보기: ' . $m['site'], '', '## 규칙');
+  $lines = array($m['name'] . ' (버전 ' . $m['version'] . ')', $m['summary'], '미리보기: ' . $m['site'], '', '(사용자가 이 스타일을 고르거나 확인했을 때만 이어서 진행하세요. 아직이면 멈추고 list_design_systems 목록을 보여 주며 물어보세요.)', '', '## 규칙');
   foreach ($m['rules'] as $r) $lines[] = '- ' . $r;
   $lines[] = '- 강조색: ' . $m['accent']['how'];
   $lines[] = '- 아이콘: ' . $m['icons']['name'] . ' — ' . $m['icons']['usage'];

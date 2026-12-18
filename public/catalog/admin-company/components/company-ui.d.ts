@@ -64,7 +64,8 @@ export function FormActions(p: { mt?: 1 | 2 | 3 | 4; children?: ReactNode }): El
 export interface Column<R> { key: string; title: ReactNode; align?: "left" | "center" | "right"; render?: (row: R) => ReactNode }
 export function Table<R = Record<string, ReactNode>>(p: { columns: Column<R>[]; rows: R[]; rowKey?: keyof R & string; striped?: boolean; hover?: boolean; onRowClick?: (row: R) => void; empty?: ReactNode }): El;
 export function Descriptions(p: { items: { label: string; value: ReactNode; full?: boolean }[]; columns?: 1 | 2 }): El;
-export function Pagination(p: { page: number; totalPages: number; onChange?: (page: number) => void; window?: number }): El;
+/** href(page) 를 주면 칸이 주소로 가는 <a> 가 된다 (못 누르는 칸은 <span aria-disabled>) */
+export function Pagination(p: { page: number; totalPages: number; onChange?: (page: number) => void; window?: number; href?: (page: number) => string }): El;
 export function PageHeader(p: { title: ReactNode; count?: ReactNode; actions?: ReactNode }): El;
 export function Toolbar(p: { search?: Parameters<typeof SearchInput>[0]; children?: ReactNode }): El;
 export interface DropdownItem { key?: string; label?: ReactNode; icon?: string; active?: boolean; danger?: boolean; divider?: boolean; onClick?: () => void }
@@ -76,7 +77,8 @@ export function Modal(p: { open: boolean; title?: ReactNode; onClose?: () => voi
 export function Drawer(p: { open: boolean; title?: ReactNode; onClose?: () => void; footer?: ReactNode; destroyOnClose?: boolean; inline?: boolean; children?: ReactNode }): El;
 
 // ─── 관리자 틀 ───
-export interface NavItem { key: string; label: ReactNode; icon?: string; badge?: { text: ReactNode; tone?: Tone }; children?: NavItem[] }
+/** href 가 있으면 주소로 가는 <a class="c-nav-item"> (모양은 버튼과 같다) */
+export interface NavItem { key: string; label: ReactNode; icon?: string; href?: string; badge?: { text: ReactNode; tone?: Tone }; children?: NavItem[] }
 export function Sidebar(p: {
   brand?: { name: ReactNode; logo?: string }; user?: { name: ReactNode; avatar?: string }; search?: boolean | string;
   sections: { title?: ReactNode; items: NavItem[] }[]; activeKey?: string; onSelect?: (key: string) => void; static?: boolean;

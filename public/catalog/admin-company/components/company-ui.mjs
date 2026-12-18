@@ -226,14 +226,21 @@ function Descriptions(p) {
     }));
   })));
 }
-/** 페이지 넘김. page(1부터), totalPages, onChange(page), window(보일 번호 수, 기본 5) */
+/** 페이지 넘김. page(1부터), totalPages, onChange(page), window(보일 번호 수, 기본 5)
+ *  href(page) 를 주면 칸이 주소로 가는 <a> 가 된다(PHP·그누보드 목록 등). 못 누르는 칸은 <span aria-disabled="true"> */
 function Pagination(p) {
   var total = Math.max(1, p.totalPages || 1), page = Math.min(Math.max(1, p.page || 1), total), win = p.window || 5;
   var start = Math.max(1, Math.min(page - Math.floor(win / 2), total - win + 1)), nums = [];
   for (var n = start; n <= Math.min(total, start + win - 1); n++) nums.push(n);
   function go(n) { return function () { if (p.onChange) p.onChange(n); }; }
   function cell(key, label, n, opts) {
-    return h("li", { key: key }, h("button", { type: "button", className: "c-page", onClick: go(n), disabled: opts.disabled, "aria-current": opts.current ? "page" : undefined, "aria-label": opts.aria }, label));
+    var common = { className: "c-page", "aria-current": opts.current ? "page" : undefined, "aria-label": opts.aria };
+    if (typeof p.href === "function") {
+      return h("li", { key: key }, opts.disabled
+        ? h("span", Object.assign({ "aria-disabled": "true" }, common), label)
+        : h("a", Object.assign({ href: p.href(n), onClick: p.onChange ? go(n) : undefined }, common), label));
+    }
+    return h("li", { key: key }, h("button", Object.assign({ type: "button", onClick: go(n), disabled: opts.disabled }, common), label));
   }
   return h("nav", { "aria-label": "페이지" }, h("ul", { className: "c-pagination" },
     cell("prev", "«", page - 1, { disabled: page === 1, aria: "이전" }),
@@ -305,14 +312,17 @@ function Drawer(p) {
 // ─── 관리자 틀 ─────────────────────────────────────
 
 /** 어두운 사이드바. brand { name, logo }, user { name, avatar }, search(true 또는 placeholder), sections [{ title, items }], activeKey, onSelect(key)
- *  item = { key, label, icon, badge: { text, tone }, children: [item] }  - 하위 항목이 activeKey 면 부모가 펼쳐진다 */
+ *  item = { key, label, icon, href, badge: { text, tone }, children: [item] }  - 하위 항목이 activeKey 면 부모가 펼쳐진다
+ *  href 가 있는 항목은 주소로 가는 <a class="c-nav-item"> 로 그린다(모양은 <button> 과 같다) */
 function Sidebar(p) {
   function hasActive(it) { return it.key === p.activeKey || (it.children || []).some(hasActive); }
   function item(it, child) {
     var kids = it.children || [], open = kids.length > 0 && hasActive(it);
+    var link = typeof it.href === "string" && it.href !== "";
     return h("li", { key: it.key },
-      h("button", {
-        type: "button", className: "c-nav-item", onClick: function () { if (p.onSelect) p.onSelect(it.key); },
+      h(link ? "a" : "button", {
+        type: link ? undefined : "button", href: link ? it.href : undefined, className: "c-nav-item",
+        onClick: function () { if (p.onSelect) p.onSelect(it.key); },
         "aria-current": it.key === p.activeKey ? "page" : undefined, "aria-expanded": kids.length ? open : undefined,
       },
         h("i", { className: cx("c-nav-item__icon", it.icon || (child ? "far fa-circle" : "fas fa-circle")), "aria-hidden": "true" }),
@@ -391,7 +401,7 @@ var PROPS = {
   FormActions: { mt: [1, 2, 3, 4], children: null },
   Table: { columns: null, rows: null, rowKey: null, striped: null, hover: null, onRowClick: null, empty: null },
   Descriptions: { items: null, columns: [1, 2] },
-  Pagination: { page: null, totalPages: null, onChange: null, window: null },
+  Pagination: { page: null, totalPages: null, onChange: null, window: null, href: null },
   PageHeader: { title: null, count: null, actions: null },
   Toolbar: { search: null, children: null },
   Dropdown: { label: null, variant: TONES.slice(0, 8).concat(["default"]), items: null, open: null, inline: null },

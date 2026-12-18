@@ -275,8 +275,8 @@
         "message": "<Descriptions> 에 없는 속성이다. 쓸 수 있는 속성: items, columns."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Pagination'] > JSXAttribute > JSXIdentifier[name!=/^(?:page|totalPages|onChange|window|key|ref)$/]",
-        "message": "<Pagination> 에 없는 속성이다. 쓸 수 있는 속성: page, totalPages, onChange, window."
+        "selector": "JSXOpeningElement[name.name='Pagination'] > JSXAttribute > JSXIdentifier[name!=/^(?:page|totalPages|onChange|window|href|key|ref)$/]",
+        "message": "<Pagination> 에 없는 속성이다. 쓸 수 있는 속성: page, totalPages, onChange, window, href."
       },
       {
         "selector": "JSXOpeningElement[name.name='PageHeader'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|count|actions|key|ref)$/]",

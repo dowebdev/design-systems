@@ -4,12 +4,12 @@
   "kind": "design-system",
   "category": "관리자",
   "summary": "정보가 빽빽하고 실무적인 전통 관리자 화면. 사내 업무 관리자, 관제 모니터링, 데이터가 많은 목록과 폼에 맞습니다.",
-  "version": "8c837264a0b0",
-  "generatedAt": "2026-12-18T04:19:41.485Z",
+  "version": "3b991ce2694c",
+  "generatedAt": "2026-12-18T07:06:20.388Z",
   "source": {
-    "commit": "08c249a72de98b27bd79d86835100cd02c99829a",
-    "syncedFromHead": "fadfa13e87d3c2aaca6c097039e0ada2e48c3d6a",
-    "committedAt": "2026-12-18T13:17:17+09:00"
+    "commit": "ac5fcb9c7393cda67b3c0033b8233076b351a40d",
+    "syncedFromHead": "1dcf67b9f7d5fb8117c1c826dc594707a65859a6",
+    "committedAt": "2026-12-18T16:04:13+09:00"
   },
   "site": "https://design.doweb.kr/design-system/admin-company/",
   "rootClass": "c-root",
@@ -37,6 +37,7 @@
     "폼: 필드 6개 이하는 모달(480px), 7개 이상은 오른쪽 드로어(720px), 페이지 폼은 c-form-grid 2~3열에 왼쪽 이름표(inline). 버튼 줄 순서는 취소/목록 → 삭제 → 저장 (예시: modal, drawer, forms)",
     "상세 화면은 읽기 전용 설명 표(c-desc)로 먼저 보이고 편집 버튼으로 폼으로 바꾼다 (예시: view-mode)",
     "표는 c-table(줄무늬·올림 기본), 목록 머리는 c-page-header, 표 위 도구 줄은 c-toolbar, 페이지 넘김은 c-pagination 구조를 그대로 쓴다 (예시: table, toolbar, pagination). 데이터가 없으면 c-empty",
+    "주소로 이동하는 화면(PHP·그누보드 등)은 사이드바 메뉴를 <a class=\"c-nav-item\" href> (예시: sidebar), 페이지 넘김을 <a class=\"c-page\" href> · 못 누르는 칸 <span class=\"c-page\" aria-disabled=\"true\"> (예시: pagination 의 링크 줄)로 쓴다. 모양은 버튼과 같다. 하위 메뉴를 여닫는 부모 항목만 <button>",
     "모달·드로어·드롭다운·토글·툴팁처럼 동작이 있는 요소는 모양(마크업·클래스)만 예시대로 두고, 여닫기·선택 같은 동작은 프로젝트 방식대로 붙인다. 상태 클래스는 예시의 이름을 쓴다",
     "다크 모드가 없다. 다크 테마·흰색/검정 반전을 만들지 않는다",
     "예시의 로고·사진(assets/ 이미지)과 메뉴·사용자·문구는 자리 표시용이다. 프로젝트의 로고·사진·데이터로 바꾸고 이미지 경로를 그대로 가져가지 않는다",
@@ -91,8 +92,8 @@
         {
           "path": "components/ui.css",
           "url": "https://design.doweb.kr/catalog/admin-company/components/ui.css",
-          "sha256": "33eeaf025343ee71d4fe24c5c0731ebaff2f14497a516c17476cf7aefd48fe35",
-          "bytes": 34740
+          "sha256": "739d23b8e8b75f836109ff3a6fd73184861f722ec910a043e35d30c93e12f542",
+          "bytes": 35348
         },
         {
           "path": "fonts/fonts.css",
@@ -205,32 +206,32 @@
         {
           "path": "components/ui.css",
           "url": "https://design.doweb.kr/catalog/admin-company/components/ui.css",
-          "sha256": "33eeaf025343ee71d4fe24c5c0731ebaff2f14497a516c17476cf7aefd48fe35",
-          "bytes": 34740
+          "sha256": "739d23b8e8b75f836109ff3a6fd73184861f722ec910a043e35d30c93e12f542",
+          "bytes": 35348
         },
         {
           "path": "components/company-ui.mjs",
           "url": "https://design.doweb.kr/catalog/admin-company/components/company-ui.mjs",
-          "sha256": "0e4543183cfc132532188bf77babc7213797539b76c74d532b7a007bcf424936",
-          "bytes": 29031
+          "sha256": "e4f1e347edadbaf6b7ff1d2170d16914fde393d2b1456cd525e795ac20e48f47",
+          "bytes": 29774
         },
         {
           "path": "components/company-ui.d.ts",
           "url": "https://design.doweb.kr/catalog/admin-company/components/company-ui.d.ts",
-          "sha256": "ca071b1e2dc5151e5a69f87d32150a524f64e9fdac8e5b25d7ff60bdd75a243d",
-          "bytes": 8105
+          "sha256": "f16d10532d72b0cfbf1e4a10f4c55a825a818a4ab046e511d8389a9be40e4185",
+          "bytes": 8360
         },
         {
           "path": "components/company-ui.d.mts",
           "url": "https://design.doweb.kr/catalog/admin-company/components/company-ui.d.mts",
-          "sha256": "6af2b5d5927077e9f033150e9436135ab9b845aef2f5a3e842b664111d8a3e1b",
-          "bytes": 8174
+          "sha256": "1dbf65689c8591186e8bc450e09bd5b1ce04761e74a07751a325e3280caab638",
+          "bytes": 8429
         },
         {
           "path": "components/README.md",
           "url": "https://design.doweb.kr/catalog/admin-company/components/README.md",
-          "sha256": "f4937c17d55a08b98e83a4adde36b913a01643a8741b022b32d247ebcd2652d4",
-          "bytes": 8708
+          "sha256": "081f9376fa35cd1fadee1b5bb6c01049d0b735269a7191274d3b0bf1855f2a09",
+          "bytes": 8966
         },
         {
           "path": "fonts/fonts.css",
@@ -709,10 +710,10 @@
       "id": "pagination",
       "name": "Pagination",
       "group": "Components",
-      "subtitle": "Pagination — 가운데, 현재 쪽 #007bff",
+      "subtitle": "Pagination — 가운데, 현재 쪽 #007bff · 버튼(onChange) / 주소로 가는 링크(href, PHP·그누보드 목록)",
       "viewport": {
         "width": 700,
-        "height": 110
+        "height": 190
       },
       "html": "https://design.doweb.kr/ds/admin-company/components/pagination.html",
       "reference": {
@@ -739,7 +740,7 @@
       "id": "sidebar",
       "name": "Sidebar",
       "group": "Components",
-      "subtitle": "Sidebar — 어두운 사이드바, 고른 메뉴 흰 바탕, 하위 메뉴",
+      "subtitle": "Sidebar — 어두운 사이드바, 고른 메뉴 흰 바탕, 하위 메뉴 · 주소로 가는 메뉴는 href(링크), 하위 메뉴를 여닫는 부모는 버튼",
       "viewport": {
         "width": 700,
         "height": 380

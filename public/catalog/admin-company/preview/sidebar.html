@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Sidebar" subtitle="Sidebar — 어두운 사이드바, 고른 메뉴 흰 바탕, 하위 메뉴" viewport="700x380" -->
+<!-- @dsCard group="Components" name="Sidebar" subtitle="Sidebar — 어두운 사이드바, 고른 메뉴 흰 바탕, 하위 메뉴 · 주소로 가는 메뉴는 href(링크), 하위 메뉴를 여닫는 부모는 버튼" viewport="700x380" -->
 <html lang="ko"><head><meta charset="UTF-8"><title>Sidebar</title><script src="_card.js"></script></head>
 <body><div id="root"></div>
 <script>
@@ -10,12 +10,12 @@ card(({ h, ui }) => {
     brand: { name: "관리자", logo: "../assets/AdminLTELogo.png" },
     user: { name: "홍길동", avatar: "../assets/user2-160x160.jpg" },
     sections: [{ items: [
-      { key: "dash", label: "대시보드", icon: "fas fa-tachometer-alt" },
+      { key: "dash", href: "#dash", label: "대시보드", icon: "fas fa-tachometer-alt" },
       { key: "member", label: "회원 관리", icon: "fas fa-users", badge: { text: "New", tone: "danger" }, children: [
-        { key: "member-list", label: "회원 목록" }, { key: "member-grade", label: "등급 설정" }] },
-      { key: "order", label: "주문", icon: "fas fa-copy", badge: { text: "6", tone: "info" } },
-      { key: "stats", label: "통계", icon: "fas fa-chart-pie" },
-      { key: "setting", label: "설정", icon: "fas fa-cog" },
+        { key: "member-list", href: "#member-list", label: "회원 목록" }, { key: "member-grade", href: "#member-grade", label: "등급 설정" }] },
+      { key: "order", href: "#order", label: "주문", icon: "fas fa-copy", badge: { text: "6", tone: "info" } },
+      { key: "stats", href: "#stats", label: "통계", icon: "fas fa-chart-pie" },
+      { key: "setting", href: "#setting", label: "설정", icon: "fas fa-cog" },
     ] }],
   }));
 }, { bg: "app", pad: 0 });

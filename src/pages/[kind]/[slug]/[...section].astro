@@ -90,7 +90,7 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
           {/* 문서 글 복사·원문은 보조 기능이라 개요에서는 빼고, 문서 페이지에서만 작은 글자 링크로 둔다 (#15) */}
           {page.type === 'doc' && !overview && (
             <>
-              <button class="quiet" type="button" data-copy-url={raw(page.file!)} data-copy-label="Markdown" title="이 문서의 글만 복사합니다. AI 로 화면을 만들 때는 'AI로 쓰기'(MCP)를 쓰세요">글 복사</button>
+              <button class="quiet" type="button" data-copy-url={raw(page.file!)} data-copy-label="Markdown" title="이 문서의 글만 복사합니다. AI 로 화면을 만들 때는 상단 메뉴 '사용법'(MCP)을 보세요">글 복사</button>
               <a class="quiet" href={raw(page.file!)} target="_blank" rel="noopener">원문 ↗</a>
             </>
           )}
@@ -120,7 +120,7 @@ const siblings = (await getCatalog()).filter((e) => e.kind === entry.kind && e.s
               <span class="ai-note-text">{ds
                 ? `Claude Code·Codex 에서 "우리기획 디자인 시스템으로 …" 이라고 하면 이 스타일을 고를 수 있습니다 · 견본 ${ds.components.length}개`
                 : '아직 AI(MCP) 스타일 목록에 없습니다. 사이트에서 모양을 참고하세요'}</span>
-              <span class="ai-note-go">AI로 쓰는 법 →</span>
+              <span class="ai-note-go">사용법 →</span>
             </a>
           )}
           <dl class="facts">

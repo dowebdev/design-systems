@@ -1,0 +1,5 @@
+# /catalog/ 아래 원본 파일(디자인 시스템 문서·CSS·견본)은 모두 UTF-8 이다.
+# 서버가 .md 를 charset 없이 text/markdown 으로 보내 브라우저가 한글을 깨뜨리던 문제(#3)를 막는다.
+# 이 파일은 /catalog/ 폴더에만 적용된다. 서버 루트 .htaccess(404 설정)는 영향 없음. 본문 바이트는 그대로라 MCP 체크섬도 그대로다.
+AddType "text/markdown; charset=utf-8" .md
+AddCharset UTF-8 .md .txt .json .css .js .mjs .ts .tsx .jsx .html .svg .csv .yml .yaml

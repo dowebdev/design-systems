@@ -1,0 +1,881 @@
+{
+  "slug": "admin-company",
+  "name": "관리자 디자인 Company",
+  "kind": "design-system",
+  "category": "관리자",
+  "summary": "정보가 빽빽하고 실무적인 전통 관리자 화면. 사내 업무 관리자, 관제 모니터링, 데이터가 많은 목록과 폼에 맞습니다.",
+  "version": "a9bb0c46d028",
+  "generatedAt": "2026-12-18T04:03:19.492Z",
+  "source": {
+    "commit": "5f3cd264f94431bda5783d6f52f1bdd233351142",
+    "syncedFromHead": "d26f1d8074996a0024ddaec93503020508e8e0a4",
+    "committedAt": "2026-12-18T13:01:17+09:00"
+  },
+  "site": "https://design.doweb.kr/design-system/admin-company/",
+  "rootClass": "c-root",
+  "themes": [
+    {
+      "id": "light",
+      "attr": null
+    }
+  ],
+  "icons": {
+    "name": "Font Awesome 6 Free",
+    "css": "따로 연결하지 않는다 — 진입 CSS(styles.css)가 fonts/fonts.css → fonts/fontawesome.css 를 불러온다 (fa-*.woff2 3개를 함께 받을 것)",
+    "usage": "<i class=\"fas fa-plus\"></i> (fas 채움 · far 선 · fab 브랜드, 무료 아이콘만. 이름은 fontawesome.com). React 요소는 icon=\"fas fa-plus\" 처럼 클래스 전체를 넣는다"
+  },
+  "accent": {
+    "how": "이 디자인 시스템에는 강조색 토큰이 없다(바꾸지 않는다). 고객사 색을 위해 --primary 같은 토큰을 덮거나 새 색을 만들지 말고, 색은 요소의 tone·variant 값(primary·secondary·success·info·warning·danger·light·dark·purple·default) 중에서 고른다. 다크 모드도 없다(라이트만)"
+  },
+  "rules": [
+    "모양은 이 디자인 시스템 CSS 가 정한다. 새 CSS·색 코드·px 간격·그림자를 쓰지 않는다. 받은 CSS 파일은 고치지 않는다",
+    "버튼·배지·태그·알림·카드·KPI 타일(small-box)·정보 상자·입력·표·설명 표·페이지 넘김·도구 줄·드롭다운·모달·드로어·사이드바·상단바는 get_component 예시의 마크업과 클래스(c-…)를 그대로 쓴다. 비슷한 모양을 새로 만들지 않는다",
+    "배치·간격은 예시의 클래스로 정한다: c-row · c-stack · c-grid, 간격 c-gap-1~5 (4·8·16·24·48px). style 이 꼭 필요하면 토큰 변수만 쓴다: 간격 var(--sp-1~5), 글자 var(--fs-ui|base|sm|xs|h1~h6), 색 var(--text-body|text-muted|text-heading|border-color) · var(--primary|success|warning|danger|info …)",
+    "색은 tone 묶음(primary·secondary·success·info·warning·danger·light·dark·purple·default)만 쓴다. 확장 색(--teal·--orange 등)은 태그·배지·장식에만 쓴다",
+    "관리자 틀은 어두운 사이드바 | 상단바 + 본문 + 하단 구조(c-layout · c-sidebar · c-navbar · c-content-header · c-footer)를 그대로 쓴다 (예시: adminlte, sidebar, navbar). 기준 폭은 1920px 데스크톱이다",
+    "UI 요소 글자는 14px(--fs-ui)가 기준이다. 16px(--fs-base)은 긴 본문 글에만 쓴다",
+    "폼: 필드 6개 이하는 모달(480px), 7개 이상은 오른쪽 드로어(720px), 페이지 폼은 c-form-grid 2~3열에 왼쪽 이름표(inline). 버튼 줄 순서는 취소/목록 → 삭제 → 저장 (예시: modal, drawer, forms)",
+    "상세 화면은 읽기 전용 설명 표(c-desc)로 먼저 보이고 편집 버튼으로 폼으로 바꾼다 (예시: view-mode)",
+    "표는 c-table(줄무늬·올림 기본), 목록 머리는 c-page-header, 표 위 도구 줄은 c-toolbar, 페이지 넘김은 c-pagination 구조를 그대로 쓴다 (예시: table, toolbar, pagination). 데이터가 없으면 c-empty",
+    "모달·드로어·드롭다운·토글·툴팁처럼 동작이 있는 요소는 모양(마크업·클래스)만 예시대로 두고, 여닫기·선택 같은 동작은 프로젝트 방식대로 붙인다. 상태 클래스는 예시의 이름을 쓴다",
+    "다크 모드가 없다. 다크 테마·흰색/검정 반전을 만들지 않는다",
+    "예시의 로고·사진(assets/ 이미지)과 메뉴·사용자·문구는 자리 표시용이다. 프로젝트의 로고·사진·데이터로 바꾸고 이미지 경로를 그대로 가져가지 않는다",
+    "Ant Design 앱에 입힐 때는 요소 대신 components/README.md 의 'Ant Design 앱에 입힐 때' 대응표대로 ConfigProvider 토큰·CSS 덮어쓰기로 옮기고, 사이트의 CHECKLIST.md 로 하나씩 확인한다",
+    "프로젝트에 원래 있던 CSS 가 디자인 시스템 모양을 덮으면(기준 캡처와 다르면) 그 기존 규칙의 범위를 줄인다. 디자인 시스템 CSS 를 고치지 않는다"
+  ],
+  "questions": [
+    {
+      "id": "mode",
+      "ask": "새 화면을 만들까요, 기존 화면에 디자인을 입힐까요?",
+      "options": [
+        "새 화면",
+        "기존 화면 입히기"
+      ]
+    },
+    {
+      "id": "target",
+      "ask": "어느 화면(파일·주소)이 대상인가요? 새 화면이면 어떤 화면인가요? (예: 관제 대시보드, 설비 목록, 점검 상세, 설정)"
+    },
+    {
+      "id": "stack",
+      "ask": "프로젝트 기술이 무엇인가요? (모르면 AI 가 파일을 보고 판단)",
+      "options": [
+        "AI 가 판단",
+        "React",
+        "React + Ant Design",
+        "PHP·그누보드",
+        "워드프레스",
+        "순수 HTML",
+        "기타"
+      ]
+    }
+  ],
+  "install": {
+    "css": {
+      "label": "어느 기술이든 (PHP·그누보드·워드프레스·HTML·Vue … 와 React 도 가능)",
+      "entry": "styles.css",
+      "files": [
+        {
+          "path": "styles.css",
+          "url": "https://design.doweb.kr/catalog/admin-company/styles.css",
+          "sha256": "4fe04a61ce8d57a1c45d9ed0ac0356acf7955a274fca64e28c564106a511d7ac",
+          "bytes": 252
+        },
+        {
+          "path": "colors_and_type.css",
+          "url": "https://design.doweb.kr/catalog/admin-company/colors_and_type.css",
+          "sha256": "4ee91511a05aead5436b8c738446716ad9462088062ea4479f90b4b541c6d70b",
+          "bytes": 14691
+        },
+        {
+          "path": "components/ui.css",
+          "url": "https://design.doweb.kr/catalog/admin-company/components/ui.css",
+          "sha256": "33eeaf025343ee71d4fe24c5c0731ebaff2f14497a516c17476cf7aefd48fe35",
+          "bytes": 34740
+        },
+        {
+          "path": "fonts/fonts.css",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/fonts.css",
+          "sha256": "0d58c7ad55d183c7d33e57eae2290d61f30044daf915a48b3cfcef010d2640b3",
+          "bytes": 1745
+        },
+        {
+          "path": "fonts/fontawesome.css",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/fontawesome.css",
+          "sha256": "3907301279a58cf57134724d3981da2885645b0dc590eb32425051f38bb3526e",
+          "bytes": 99963
+        },
+        {
+          "path": "fonts/fa-solid-900.woff2",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/fa-solid-900.woff2",
+          "sha256": "886c86112a804ef1ddd1cb206af4c8c40e34b73c26652ca231404aa35a6b30d9",
+          "bytes": 150020
+        },
+        {
+          "path": "fonts/fa-regular-400.woff2",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/fa-regular-400.woff2",
+          "sha256": "9169d8be7a8177e5a92a4d04b6de7f6504b938573bf4da5889871c4f376d3849",
+          "bytes": 24488
+        },
+        {
+          "path": "fonts/fa-brands-400.woff2",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/fa-brands-400.woff2",
+          "sha256": "faae6fc0aa94cc5bde5076647c817a23206096a1cbeda10d1c6f3d89d6163ed1",
+          "bytes": 109808
+        },
+        {
+          "path": "fonts/Pretendard-Thin.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-Thin.otf",
+          "sha256": "635354dcdcc133318be74f9a83cb59d29652c56d463bcd34e20a8cd6e01f3af9",
+          "bytes": 1487484
+        },
+        {
+          "path": "fonts/Pretendard-ExtraLight.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-ExtraLight.otf",
+          "sha256": "e2837078f57079de2742e83c394a70b8a80b9662bc8ff4e96e7b791d6bd7cdbb",
+          "bytes": 1544180
+        },
+        {
+          "path": "fonts/Pretendard-Light.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-Light.otf",
+          "sha256": "51418ee96ef96e9059db88d7da82f24fada1f4aca70d5157c878ea6b460dd343",
+          "bytes": 1599968
+        },
+        {
+          "path": "fonts/Pretendard-Regular.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-Regular.otf",
+          "sha256": "3ffbacde6ab8411f1d2db54bb9b1f0b3ee2a738932033722cf0388c06aed1c93",
+          "bytes": 1574352
+        },
+        {
+          "path": "fonts/Pretendard-Medium.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-Medium.otf",
+          "sha256": "d39e50e4bb52b4993b6a4eeb821a171254745bd824446af01e1f616b89fface0",
+          "bytes": 1584068
+        },
+        {
+          "path": "fonts/Pretendard-SemiBold.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-SemiBold.otf",
+          "sha256": "c89bc43027dc7cde5726e96223376f8eec09302b2fc1f8147fd5b57cfc376118",
+          "bytes": 1583704
+        },
+        {
+          "path": "fonts/Pretendard-Bold.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-Bold.otf",
+          "sha256": "2e91915fab54df71cc9598ebf608b2bdb54c6fe3c066ac61dff0bc44fca71cc7",
+          "bytes": 1576660
+        },
+        {
+          "path": "fonts/Pretendard-ExtraBold.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-ExtraBold.otf",
+          "sha256": "c35fe941b7568d52a96010561540e47f9d3948dfde66ba25bc1908233e0a40cd",
+          "bytes": 1568512
+        },
+        {
+          "path": "fonts/Pretendard-Black.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-Black.otf",
+          "sha256": "94628b0bcea8936b6e5c30d98d685eb9bbaffb0fe2ed255542ecc656c248e021",
+          "bytes": 1559552
+        }
+      ],
+      "steps": [
+        "파일 목록을 폴더 구조 그대로 프로젝트의 정적 폴더(예: assets/woori-admin-company/)에 받는다. @import·글꼴 상대 경로가 맞도록 구조를 바꾸지 않는다",
+        "페이지 <head> 에 진입 CSS(styles.css) 하나만 연결한다. 글꼴·Font Awesome 아이콘·토큰·요소 모양이 모두 들어온다. 프로젝트의 다른 CSS 보다 먼저 둔다",
+        "관리자 화면의 가장 바깥 요소(보통 <body>)에 class=\"c-root\" 와 바탕 클래스(c-bg-app = 회색 앱 바탕, 관리자 틀이면 이것 · c-bg-white)를 붙인다",
+        "클래스는 모두 c- 로 시작해 Bootstrap·AdminLTE 원본 CSS 와 이름이 겹치지 않는다. 다만 colors_and_type.css 가 body·제목 태그의 기본 글자 모양을 정하므로 기존 CSS 와 함께 쓰면 기준 캡처로 확인한다"
+      ]
+    },
+    "react": {
+      "label": "React 18 이상 (Vite·Next.js 등)",
+      "entry": "styles.css",
+      "files": [
+        {
+          "path": "styles.css",
+          "url": "https://design.doweb.kr/catalog/admin-company/styles.css",
+          "sha256": "4fe04a61ce8d57a1c45d9ed0ac0356acf7955a274fca64e28c564106a511d7ac",
+          "bytes": 252
+        },
+        {
+          "path": "colors_and_type.css",
+          "url": "https://design.doweb.kr/catalog/admin-company/colors_and_type.css",
+          "sha256": "4ee91511a05aead5436b8c738446716ad9462088062ea4479f90b4b541c6d70b",
+          "bytes": 14691
+        },
+        {
+          "path": "components/ui.css",
+          "url": "https://design.doweb.kr/catalog/admin-company/components/ui.css",
+          "sha256": "33eeaf025343ee71d4fe24c5c0731ebaff2f14497a516c17476cf7aefd48fe35",
+          "bytes": 34740
+        },
+        {
+          "path": "components/company-ui.js",
+          "url": "https://design.doweb.kr/catalog/admin-company/components/company-ui.js",
+          "sha256": "dba943aa60f930f3e383fde7716ef85c9f120822c9d34e868a1e803fd0e764cc",
+          "bytes": 30302
+        },
+        {
+          "path": "components/company-ui.d.ts",
+          "url": "https://design.doweb.kr/catalog/admin-company/components/company-ui.d.ts",
+          "sha256": "2cbea5dc62228a4a079701b8eb5b6e344f2f41ec26eb31f7f4d9640bc59cb808",
+          "bytes": 8104
+        },
+        {
+          "path": "components/README.md",
+          "url": "https://design.doweb.kr/catalog/admin-company/components/README.md",
+          "sha256": "26d9a39f1c7ae3bd70224ade92fd8705fa72d25b4dc69a071bfb8d9613dfcba9",
+          "bytes": 8147
+        },
+        {
+          "path": "fonts/fonts.css",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/fonts.css",
+          "sha256": "0d58c7ad55d183c7d33e57eae2290d61f30044daf915a48b3cfcef010d2640b3",
+          "bytes": 1745
+        },
+        {
+          "path": "fonts/fontawesome.css",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/fontawesome.css",
+          "sha256": "3907301279a58cf57134724d3981da2885645b0dc590eb32425051f38bb3526e",
+          "bytes": 99963
+        },
+        {
+          "path": "fonts/fa-solid-900.woff2",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/fa-solid-900.woff2",
+          "sha256": "886c86112a804ef1ddd1cb206af4c8c40e34b73c26652ca231404aa35a6b30d9",
+          "bytes": 150020
+        },
+        {
+          "path": "fonts/fa-regular-400.woff2",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/fa-regular-400.woff2",
+          "sha256": "9169d8be7a8177e5a92a4d04b6de7f6504b938573bf4da5889871c4f376d3849",
+          "bytes": 24488
+        },
+        {
+          "path": "fonts/fa-brands-400.woff2",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/fa-brands-400.woff2",
+          "sha256": "faae6fc0aa94cc5bde5076647c817a23206096a1cbeda10d1c6f3d89d6163ed1",
+          "bytes": 109808
+        },
+        {
+          "path": "fonts/Pretendard-Thin.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-Thin.otf",
+          "sha256": "635354dcdcc133318be74f9a83cb59d29652c56d463bcd34e20a8cd6e01f3af9",
+          "bytes": 1487484
+        },
+        {
+          "path": "fonts/Pretendard-ExtraLight.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-ExtraLight.otf",
+          "sha256": "e2837078f57079de2742e83c394a70b8a80b9662bc8ff4e96e7b791d6bd7cdbb",
+          "bytes": 1544180
+        },
+        {
+          "path": "fonts/Pretendard-Light.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-Light.otf",
+          "sha256": "51418ee96ef96e9059db88d7da82f24fada1f4aca70d5157c878ea6b460dd343",
+          "bytes": 1599968
+        },
+        {
+          "path": "fonts/Pretendard-Regular.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-Regular.otf",
+          "sha256": "3ffbacde6ab8411f1d2db54bb9b1f0b3ee2a738932033722cf0388c06aed1c93",
+          "bytes": 1574352
+        },
+        {
+          "path": "fonts/Pretendard-Medium.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-Medium.otf",
+          "sha256": "d39e50e4bb52b4993b6a4eeb821a171254745bd824446af01e1f616b89fface0",
+          "bytes": 1584068
+        },
+        {
+          "path": "fonts/Pretendard-SemiBold.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-SemiBold.otf",
+          "sha256": "c89bc43027dc7cde5726e96223376f8eec09302b2fc1f8147fd5b57cfc376118",
+          "bytes": 1583704
+        },
+        {
+          "path": "fonts/Pretendard-Bold.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-Bold.otf",
+          "sha256": "2e91915fab54df71cc9598ebf608b2bdb54c6fe3c066ac61dff0bc44fca71cc7",
+          "bytes": 1576660
+        },
+        {
+          "path": "fonts/Pretendard-ExtraBold.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-ExtraBold.otf",
+          "sha256": "c35fe941b7568d52a96010561540e47f9d3948dfde66ba25bc1908233e0a40cd",
+          "bytes": 1568512
+        },
+        {
+          "path": "fonts/Pretendard-Black.otf",
+          "url": "https://design.doweb.kr/catalog/admin-company/fonts/Pretendard-Black.otf",
+          "sha256": "94628b0bcea8936b6e5c30d98d685eb9bbaffb0fe2ed255542ecc656c248e021",
+          "bytes": 1559552
+        }
+      ],
+      "steps": [
+        "파일을 폴더 구조 그대로 앱의 한 폴더(예: src/design/company/)에 받는다",
+        "앱 진입점에서 styles.css 를 import 한다 (글꼴·아이콘·토큰·요소 모양이 함께 들어온다)",
+        "import { AdminLayout, Sidebar, Card, Table, Button } from \"@/design/company/components/company-ui.js\" 로 요소를 쓴다. 타입은 company-ui.d.ts, 요소·속성은 components/README.md 사용표. 각 요소가 만드는 HTML 은 get_component 의 예시와 같다",
+        "요소는 style 을 받지 않는다. 모양은 속성(variant·tone·size·gap 등)으로만 고른다. 관리자 화면 가장 바깥에 class=\"c-root\" 를 붙인다"
+      ]
+    }
+  },
+  "componentsTable": "https://design.doweb.kr/catalog/admin-company/components/README.md",
+  "tokensCss": "https://design.doweb.kr/catalog/admin-company/colors_and_type.css",
+  "tokens": [],
+  "components": [
+    {
+      "id": "colors-extended",
+      "name": "Extended Palette",
+      "group": "Colors",
+      "subtitle": "확장 색 16개 — 태그·배지·장식용 (값은 토큰에서 읽음)",
+      "viewport": {
+        "width": 700,
+        "height": 200
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/colors-extended.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/colors-extended-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/colors-extended.html"
+    },
+    {
+      "id": "colors-grays",
+      "name": "Gray Scale",
+      "group": "Colors",
+      "subtitle": "회색 100→900 + 흰색·검정 (값은 토큰에서 읽음)",
+      "viewport": {
+        "width": 700,
+        "height": 130
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/colors-grays.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/colors-grays-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/colors-grays.html"
+    },
+    {
+      "id": "colors-semantic",
+      "name": "Semantic Colors",
+      "group": "Colors",
+      "subtitle": "Bootstrap 4 의미 색 8개 (값은 토큰에서 읽음)",
+      "viewport": {
+        "width": 700,
+        "height": 200
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/colors-semantic.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/colors-semantic-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/colors-semantic.html"
+    },
+    {
+      "id": "colors-sidebar",
+      "name": "Sidebar Theme",
+      "group": "Colors",
+      "subtitle": "어두운 사이드바 토큰 (고른 메뉴는 흰 바탕 + 진한 글자)",
+      "viewport": {
+        "width": 700,
+        "height": 130
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/colors-sidebar.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/colors-sidebar-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/colors-sidebar.html"
+    },
+    {
+      "id": "type-body",
+      "name": "Body Type",
+      "group": "Type",
+      "subtitle": "본문 16 · 흐린 글자 14 · 고정폭",
+      "viewport": {
+        "width": 700,
+        "height": 230
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/type-body.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/type-body-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/type-body.html"
+    },
+    {
+      "id": "type-headings",
+      "name": "Headings",
+      "group": "Type",
+      "subtitle": "h1–h6 · Pretendard SemiBold · 관리자용 작은 단계 (Text size)",
+      "viewport": {
+        "width": 700,
+        "height": 330
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/type-headings.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/type-headings-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/type-headings.html"
+    },
+    {
+      "id": "type-weights",
+      "name": "Pretendard Weights",
+      "group": "Type",
+      "subtitle": "Pretendard 굵기 9단계",
+      "viewport": {
+        "width": 700,
+        "height": 360
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/type-weights.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/type-weights-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/type-weights.html"
+    },
+    {
+      "id": "radii-shadows",
+      "name": "Radii & Shadows",
+      "group": "Spacing",
+      "subtitle": "둥글기 + 그림자 토큰",
+      "viewport": {
+        "width": 700,
+        "height": 280
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/radii-shadows.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/radii-shadows-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/radii-shadows.html"
+    },
+    {
+      "id": "spacing",
+      "name": "Spacing Scale",
+      "group": "Spacing",
+      "subtitle": "Bootstrap 4 간격 sp-0..5 (Row·Stack·Grid 의 gap 1~5)",
+      "viewport": {
+        "width": 700,
+        "height": 270
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/spacing.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/spacing-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/spacing.html"
+    },
+    {
+      "id": "iconography",
+      "name": "Iconography",
+      "group": "Brand",
+      "subtitle": "Font Awesome 5/6 Free — Icon name=\"fas fa-…\"",
+      "viewport": {
+        "width": 700,
+        "height": 140
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/iconography.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/iconography-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/iconography.html"
+    },
+    {
+      "id": "logo",
+      "name": "Logo",
+      "group": "Brand",
+      "subtitle": "사이드바 상단 로고 + 이름 (Sidebar brand)",
+      "viewport": {
+        "width": 700,
+        "height": 110
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/logo.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/logo-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/logo.html"
+    },
+    {
+      "id": "alerts",
+      "name": "Alerts",
+      "group": "Components",
+      "subtitle": "Alert success·info·warning·danger",
+      "viewport": {
+        "width": 700,
+        "height": 240
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/alerts.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/alerts-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/alerts.html"
+    },
+    {
+      "id": "badges",
+      "name": "Badges",
+      "group": "Components",
+      "subtitle": "Badge — 기본 · pill · soft",
+      "viewport": {
+        "width": 700,
+        "height": 280
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/badges.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/badges-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/badges.html"
+    },
+    {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "group": "Components",
+      "subtitle": "Breadcrumb — 경로, --breadcrumb 토큰",
+      "viewport": {
+        "width": 700,
+        "height": 120
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/breadcrumb.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/breadcrumb-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/breadcrumb.html"
+    },
+    {
+      "id": "buttons-outline",
+      "name": "Buttons — Outline",
+      "group": "Components",
+      "subtitle": "Button outline — 올리면 채워짐",
+      "viewport": {
+        "width": 700,
+        "height": 110
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/buttons-outline.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/buttons-outline-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/buttons-outline.html"
+    },
+    {
+      "id": "buttons-solid",
+      "name": "Buttons — Solid",
+      "group": "Components",
+      "subtitle": "Button variant 8색 + default·link · size lg·기본·sm·xs",
+      "viewport": {
+        "width": 700,
+        "height": 160
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/buttons-solid.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/buttons-solid-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/buttons-solid.html"
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "group": "Components",
+      "subtitle": "Card — 머리·본문·아래, accent 위 색 막대, tools",
+      "viewport": {
+        "width": 700,
+        "height": 200
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/card.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/card-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/card.html"
+    },
+    {
+      "id": "drawer",
+      "name": "Drawer — Form",
+      "group": "Components",
+      "subtitle": "Drawer 720px 오른쪽, 이름표 120px 2열 폼, 취소→삭제→저장",
+      "viewport": {
+        "width": 860,
+        "height": 560
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/drawer.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/drawer-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/drawer.html"
+    },
+    {
+      "id": "dropdown",
+      "name": "Dropdown",
+      "group": "Components",
+      "subtitle": "Dropdown — 항목·고른 항목·구분선·위험 (--dropdown 토큰)",
+      "viewport": {
+        "width": 700,
+        "height": 280
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/dropdown.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/dropdown-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/dropdown.html"
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty State",
+      "group": "Components",
+      "subtitle": "EmptyState — 데이터 없음 안내, --empty 토큰",
+      "viewport": {
+        "width": 700,
+        "height": 260
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/empty-state.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/empty-state-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/empty-state.html"
+    },
+    {
+      "id": "forms",
+      "name": "Form Controls",
+      "group": "Components",
+      "subtitle": "Input · Select · Checkbox · Radio · FormField",
+      "viewport": {
+        "width": 700,
+        "height": 200
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/forms.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/forms-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/forms.html"
+    },
+    {
+      "id": "info-box",
+      "name": "Info Box",
+      "group": "Components",
+      "subtitle": "InfoBox — 아이콘 + 이름 + 숫자",
+      "viewport": {
+        "width": 700,
+        "height": 220
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/info-box.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/info-box-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/info-box.html"
+    },
+    {
+      "id": "inspection-buttons",
+      "name": "Buttons — Inspection Status",
+      "group": "Components",
+      "subtitle": "InspectionButton pass·fail·pending — 테두리, 올리거나 고르면 채워짐",
+      "viewport": {
+        "width": 700,
+        "height": 160
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/inspection-buttons.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/inspection-buttons-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/inspection-buttons.html"
+    },
+    {
+      "id": "modal",
+      "name": "Modal",
+      "group": "Components",
+      "subtitle": "Modal — 가운데 폼 모달, 취소 → 삭제 → 저장",
+      "viewport": {
+        "width": 700,
+        "height": 420
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/modal.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/modal-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/modal.html"
+    },
+    {
+      "id": "navbar",
+      "name": "Navbar",
+      "group": "Components",
+      "subtitle": "Navbar — 흰 상단바, 알림 배지",
+      "viewport": {
+        "width": 700,
+        "height": 80
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/navbar.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/navbar-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/navbar.html"
+    },
+    {
+      "id": "pagination",
+      "name": "Pagination",
+      "group": "Components",
+      "subtitle": "Pagination — 가운데, 현재 쪽 #007bff",
+      "viewport": {
+        "width": 700,
+        "height": 110
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/pagination.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/pagination-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/pagination.html"
+    },
+    {
+      "id": "progress",
+      "name": "Progress Bars",
+      "group": "Components",
+      "subtitle": "Progress 기본·sm, tone",
+      "viewport": {
+        "width": 700,
+        "height": 200
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/progress.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/progress-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/progress.html"
+    },
+    {
+      "id": "sidebar",
+      "name": "Sidebar",
+      "group": "Components",
+      "subtitle": "Sidebar — 어두운 사이드바, 고른 메뉴 흰 바탕, 하위 메뉴",
+      "viewport": {
+        "width": 700,
+        "height": 380
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/sidebar.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/sidebar-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/sidebar.html"
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "group": "Components",
+      "subtitle": "Skeleton line·title·circle·button — --skeleton 토큰",
+      "viewport": {
+        "width": 700,
+        "height": 330
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/skeleton.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/skeleton-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/skeleton.html"
+    },
+    {
+      "id": "small-box",
+      "name": "Small Box (KPI)",
+      "group": "Components",
+      "subtitle": "SmallBox — 대시보드 KPI 타일",
+      "viewport": {
+        "width": 700,
+        "height": 170
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/small-box.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/small-box-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/small-box.html"
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "group": "Components",
+      "subtitle": "Table — 머리·줄무늬·올림·구분선, Tag 상태",
+      "viewport": {
+        "width": 700,
+        "height": 300
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/table.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/table-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/table.html"
+    },
+    {
+      "id": "tags",
+      "name": "Tags",
+      "group": "Components",
+      "subtitle": "Tag — 기본은 회색 #6c757d · soft",
+      "viewport": {
+        "width": 700,
+        "height": 230
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/tags.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/tags-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/tags.html"
+    },
+    {
+      "id": "toggle",
+      "name": "Toggle / Switch",
+      "group": "Components",
+      "subtitle": "Toggle 꺼짐·켜짐·비활성 — --toggle 토큰",
+      "viewport": {
+        "width": 700,
+        "height": 160
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/toggle.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/toggle-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/toggle.html"
+    },
+    {
+      "id": "toolbar",
+      "name": "Search Toolbar",
+      "group": "Components",
+      "subtitle": "PageHeader + Toolbar — 제목·총 건수·검색·버튼",
+      "viewport": {
+        "width": 700,
+        "height": 180
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/toolbar.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/toolbar-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/toolbar.html"
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "group": "Components",
+      "subtitle": "Tooltip 위·아래 — --tooltip 토큰 (견본은 open 으로 항상 표시)",
+      "viewport": {
+        "width": 700,
+        "height": 200
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/tooltip.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/tooltip-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/tooltip.html"
+    },
+    {
+      "id": "view-mode",
+      "name": "Detail ↔ Edit (View-mode-first)",
+      "group": "Components",
+      "subtitle": "Descriptions 읽기 전용 → FormField 편집 전환",
+      "viewport": {
+        "width": 960,
+        "height": 480
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/view-mode.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/view-mode-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/preview/view-mode.html"
+    },
+    {
+      "id": "adminlte",
+      "name": "AdminLTE Dashboard",
+      "group": "UI Kit — Adminlte",
+      "subtitle": "관리자 틀 전체 — Sidebar + Navbar + KPI 타일 + 표 + 카드 (CompanyUI 요소만 사용)",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "html": "https://design.doweb.kr/ds/admin-company/components/adminlte.html",
+      "reference": {
+        "light": "https://design.doweb.kr/ds/admin-company/reference/adminlte-light.png"
+      },
+      "preview": "https://design.doweb.kr/catalog/admin-company/ui_kits/adminlte/index.html"
+    }
+  ]
+}
